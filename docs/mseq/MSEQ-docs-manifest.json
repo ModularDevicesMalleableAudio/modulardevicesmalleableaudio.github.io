@@ -2,7 +2,7 @@
   "generator": "scripts/build_site_docs.py",
   "files": {
     "MSEQ-docs-ableton.md": "b28424ad5da7f899b93f2d14e0754b55ce31461baaa7dadb0f0b05474eaccef2",
-    "MSEQ-docs-arp-curves.md": "9d3be92e18bbf8e2e57607cf7d42190bf2961b8512129536c764bba549ad1104",
+    "MSEQ-docs-arp-curves.md": "ed5ca3e76f6f5e5c282ff25ed355e65dc667847d5c6927f682361b5e889629a2",
     "MSEQ-docs-autodrops.md": "dee3a2331d26bda6dbf26f75ea4be89a5551f6fcd124469376530d9dc34de587",
     "MSEQ-docs-boom-tsk.md": "573793b44ac3098ca013973e20ce8c3f2e1920701f62efec081ddbc78a1f7cf6",
     "MSEQ-docs-building-a-pattern.md": "2ff73455cdf0b4f9904a7b06d6c005726db960f99ce97a18747703f816072783",

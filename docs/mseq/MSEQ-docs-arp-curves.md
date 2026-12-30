@@ -120,46 +120,74 @@ Sliding needs the TB-03 slide view on for sequencer 9.
 ## Ratchets
 
 The editor has two more tabs, **Ratchet** and **Ratchet profile**, for the
-[ratchets](/documentation/MSEQ/ratchets) and their velocity profiles. A switch at the top picks
-which set you edit: one set is shared by every synth sequencer, the other is
-the TR-8's. Row 1 of each is fixed (None, Flat), and every other row can be
-reset to its shipped value.
+[ratchets](/documentation/MSEQ/ratchets) and their velocity profiles. The **Set** control at
+the top picks which set you edit: **Synths**, shared by every synth sequencer,
+or **TR-8**. On the Ratchet tab it has a third choice, **TR-8 fills**, for the
+TR-8's sustain fills. Row 1 of each set is fixed (None, Flat), so the tabs list
+rows 2 to 8.
+
+Both tabs work the same way: pick a row in the list, then edit it in the panel
+beside it (under it, on a phone). **Reset** in the panel puts the row back to
+its shipped value. It is greyed out while the row is as shipped, and a dot
+after a row's name in the list marks a row you have changed.
 
 ### The Ratchet tab
 
-<img src="/assets/mseq/arp-curve-ratchet.png" alt="The Ratchet tab with the Synths set chosen: Synths and TR-8 switches and a Gaps at tempo box of 128; row 1 None, fixed; rows 2 to 8, Double, Triplet, Burst, Triplet fill, Stutter, Triplet stutter and Roll, each with a rate dropdown, a hit count, an ∞ button and a gate percentage, followed by how far the roll runs, whether it follows swing, the gap between hits in ms, and Reset, Store, Recall and Library buttons; below them the Sustain and legato strip with sequencers 1 to 7 and 9 to 12 all on" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/arp-curve-ratchet.png" alt="The Ratchet tab with the Synths set chosen. Under the Curve tabs, a Set control reading Synths, TR-8 and TR-8 fills, and a Gaps at box of 128. On the left, rows 2 to 4, Double, Triplet and Burst, under the heading Stay in the step · swing, and rows 5 to 8, Triplet fill, Stutter, Triplet stutter and Roll, under Run on · straight; each has its colour, its rate and hit count, such as 1/32 × 2, and a timeline of its hits over four steps. Row 2, Double, is selected, and its panel on the right reads fills 1 step · follows swing above a larger timeline, gap 59 ms, hit 29 ms, at 128 BPM, then a Rate menu on 1/32, Hits 2 with an ∞ button, Gate 50%, and Library… and a greyed-out Reset. Below, the Sustain and legato strip with sequencers 1 to 7 and 9 to 12 all on, and a Preset slot card with slots 1 to 8, Recall and Store, which acts on row 2" style="display:block;margin-inline:auto">
 
 *The shipped Synths set. Rows 2 to 4 stay inside their step and follow swing;
 rows 5 to 8 run over 2 to 4 steps and play straight.*
 
-Each of rows 2 to 8 has:
+The list groups the rows by what their pad colour promises (see
+[Row colours](#row-colours)). Each row shows its colour, its rate and hit
+count, and a timeline of where its hits fall over four steps, the trig's own
+step shaded. A roll longer than four steps ends in **+N steps**, and an
+open-ended one in **→ trig**.
+
+The selected row's panel has:
 
 - a **rate**, from 1/64T to 1/8., straight, triplet (T), dotted (.) or
-  quintuplet (Q: five in the time of four, so 1/16Q is five hits to a beat);
+  quintuplet (Q: five in the time of four, so 1/16Q is five hits to every four
+  steps);
 - a **hit count**, 2 to 16, at most 16 steps long, or **∞** (see
   [Open-ended ratchets](#open-ended-ratchets));
-- a **gate**, 10% to 95% of the gap between hits, on the Synths set only.
+- a **gate**, 10% to 95% of the gap between hits, on the Synths set only. TR-8
+  voices are one-shots, so the TR-8 set hides it and its timelines draw each
+  hit as a thin line.
 
-Beside them the tab shows how far the roll runs and whether it follows swing
-or plays straight, the gap between hits and how long each hit sounds, at a
-tempo you type at the top and the clock division of the sequencer you are
-looking at. A gap under 20 ms is flagged, since that row then plays fewer hits.
-A row that stays inside its step follows swing: its hits stretch with the
-swung step. A row that runs on plays straight, so a 1/16 roll keeps even
-spacing against swung hats.
+Above them the panel says how far the roll runs and whether it follows swing
+or plays straight, and gives the gap between hits and how long each hit
+sounds, at the tempo in **Gaps at** and the clock division of the sequencer you
+are looking at (the TR-8 always plays Full). A row that stays inside its step
+follows swing: its hits stretch with the swung step. A row that runs on plays
+straight, so a 1/16 roll keeps even spacing against swung hats.
+
+The panel warns of a gap under 20 ms, since that row then plays fewer hits, and
+on the Synths set of hits under 10 ms, which some synths skip. A warning sign
+after a row in the list marks either. The panel also warns when a row no
+longer behaves as its colour promises (see [Row colours](#row-colours)).
 
 With the Synths set chosen, the **Sustain and legato** strip sets each synth
 sequencer: on, a ratchet on a sustain start or a LEGATO row plays its hits and
 then holds; off (Hold only), the long note ignores its ratchet. The ratchet
 stays stored, so switching back brings it back.
 
-With the TR-8 set chosen, the **Sustain fills** list sets each TR-8 voice's
-fill rate and profile. A fill of 1/16, Flat plays one even hit per step.
+Choose **TR-8 fills** and the tab shows one line per TR-8 voice: its fill's
+rate and profile, its **density** in hits per step, and the hits the fill
+plays over a 4-step sustain, drawn at each hit's level in the profile row's
+colour. A fill of 1/16, Flat plays one even hit per step. The profiles are the
+TR-8 set's, which you edit on **Ratchet profile** with TR-8 chosen. A voice
+whose fill differs from the shipped one shows a dot after its name and a
+**Reset**. Fills have no preset slots, so the preset card is hidden here.
 
-<img src="/assets/mseq/arp-curve-ratchet-tr8-fills.png" alt="The Sustain fills list on the TR-8 set: one row per drum voice, BD1 to RC, each with a rate dropdown, a profile dropdown such as 5 · Swell or 6 · Build, how many hits the fill plays over 4, 8 and 16 steps, and a Reset button" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/arp-curve-ratchet-tr8-fills.png" alt="The TR-8 fills view: a table with the columns Voice, Rate, Profile, Density and On a 4-step sustain, and one line per drum voice from BD1 to RC. BD1 reads 1/16, 5 · Swell, 1 per step, with four rising sand lines, one on each step; the toms LT, MT and HT read 1/16T, 1 · Flat, 3 per 2 steps, with six even grey lines; CH reads 1/32T, 3 · Fade, 3 per step, with twelve falling azure lines" style="display:block;margin-inline:auto">
 
 *The shipped fills: the snares and claps build, the toms stay flat, and the
 closed hat rolls fastest, at 1/32T.*
+
+Density gives a rate as hits per step, `3 per 2 steps` for 1/16T or
+`5 per 4 steps` for 1/16Q, and the rate menus name the quintuplet rates the
+same way.
 
 ### Open-ended ratchets
 
@@ -180,10 +208,13 @@ always peaks just before the next trig.
 
 ### The Ratchet profile tab
 
-Pick a row, then set its eight points, its mode and, for a Cycle profile, its
-**Length**. Previews show the profile over 2 to 16 hits.
+The list groups rows 2 to 8 as **Falls** (2 to 4), **Rises** (5 to 7) and
+**Cycles** (8), each with its colour, its mode and the profile drawn as bars.
+The selected row's panel holds its mode, its **Length** for a Cycle profile,
+its eight points as faders with number boxes, and previews of the profile over
+2 to 16 hits.
 
-<img src="/assets/mseq/arp-curve-ratchet-profile.png" alt="The Ratchet profile tab: a profile strip from 2 · Ghost to 8 · Alternate with Ghost chosen, a Stretch/Cycle mode switch on Stretch, a Length strip from 2 to 8 greyed out on 8, eight faders reading 106 then 53 seven times, and below them bar previews of the profile over 2, 3, 4, 6, 8 and 16 hits, each a tall first bar followed by short ones" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/arp-curve-ratchet-profile.png" alt="The Ratchet profile tab with the Synths set chosen. On the left, rows 2 to 4, Ghost, Fade and Decay, under Falls; rows 5 to 7, Swell, Build and Pickup, under Rises; and row 8, Alternate, Cycle 8, under Cycles, each with its colour and its profile as bars. Row 2, Ghost, is selected, and its panel reads Stretch, with a Stretch/Cycle mode switch on Stretch, a Length strip from 2 to 8 greyed out on 8, eight faders with boxes reading 106 then 53 seven times, bar previews over 2, 3, 4, 6, 8 and 16 hits, each a tall first bar followed by short ones, and Library… and a greyed-out Reset. Below, the Preset slot card, acting on row 2" style="display:block;margin-inline:auto">
 
 *Ghost: the first hit at the step's own velocity, the rest at half. The
 previews show how that stretches over 2 to 16 hits.*
@@ -204,17 +235,23 @@ played, and Stretch ignores the length.
 
 ### The library
 
-**Library…**, on each ratchet row and on the Ratchet profile tab, opens a
-read-only list of ratchets or profiles, grouped (in step, dotted, triplet,
-quintuplet, straight, open-ended; Stretch and Cycle profiles), each ratchet
-with a gate to start from and a profile it pairs with. Pick a row and press
-**Copy onto row**; the row takes the entry's values and you can edit them from
-there.
+**Library…** in the selected row's panel opens a read-only list of ratchets or
+profiles as a sheet over the page, its header naming the set and the row it
+copies onto. **Fits**, the default, lists only the entries that suit the row's
+colour, with the row's promise beside the filter; **All** lists every entry
+and dims the ones that do not fit, each saying what it does instead, such as
+`runs on`. Entries are grouped (shipped, in step, dotted, triplet, quintuplet,
+straight, open-ended; Stretch and Cycle profiles), each ratchet with a gate to
+start from, a timeline and the profile it pairs with.
 
-<img src="/assets/mseq/arp-curve-ratchet-library.png" alt="The Ratchet library with Copy onto row set to 2: the Shipped group lists Double, Triplet, Burst, Triplet fill, Stutter, Triplet stutter and Roll, each with its rate, hit count and gate, how far it runs and the profile it pairs with, and a Copy onto row 2 button; under Triplet fill, Stutter, Triplet stutter and Roll an orange line reads “Row 2 now runs past its step, but lights pink (stays in its step)”" style="display:block;margin-inline:auto">
+Tap an entry, then **Copy onto row** at the foot of the sheet. The row takes
+the entry's values, the sheet closes, and you can edit the row from there.
+**Close**, Esc or a tap outside the sheet closes it without copying.
 
-*Copying onto row 2, a row coloured as staying inside its step. Every entry
-that runs on carries a warning (see [Row colours](#row-colours)).*
+<img src="/assets/mseq/arp-curve-ratchet-library.png" alt="The Ratchet library sheet, headed Ratchet library · Synths row 2, with Close. Its filter reads Fits row 2 · 8 and All · 32, on Fits, beside a pale pink swatch and row 2 stays in its step. The Shipped group lists Double, Triplet and Burst, and the In step group Flam, Ruff, Swung double, Late double and Quint burst, each with its rate, hit count and gate, such as 1/32 × 2 · 50%, a timeline of its hits and the profile it pairs with, such as Flat or Fade. Double is picked, and the foot of the sheet reads Double, 1/32 × 2 · 50%, with a Copy onto row 2 button" style="display:block;margin-inline:auto">
+
+*Copying onto row 2, a row whose colour says it stays inside its step: Fits
+lists the 8 of the 32 ratchets that do.*
 
 Rows are named after the library entry they match. Copy Echo onto row 6 and it
 reads 6 · Echo; edit its gate and it keeps the name; change its rate and it
@@ -223,12 +260,35 @@ reads Custom.
 ### Row colours
 
 Pad colours belong to rows, not to what a row holds, so row 2 stays pale pink
-however you edit it. If an edit makes a row behave unlike its colour family
-(rows 2 to 4 stay inside their step, rows 5 to 8 run on; a falling profile
-that now rises or cycles), the row shows a warning, and the library says so
-before you copy. The edit is still kept. A ratchet runs on when its last hit
-lands in a later step, so 1/32. × 2 (hits at 0 and three quarters of the
-step) still stays inside its step.
+however you edit it. Each colour promises what its row does:
+
+| Row | Ratchet colour | Promise |
+|---|---|---|
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#2544d3;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>8</span> | blue | runs on |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#7a44bc;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>7</span> | purple | runs on |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#b476f8;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>6</span> | violet | runs on |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e9c6ff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>5</span> | lilac | runs on |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#de908a;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>4</span> | salmon | stays in its step |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#de5fe4;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>3</span> | orchid | stays in its step |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>2</span> | pale pink | stays in its step |
+
+| Row | Profile colour | Promise |
+|---|---|---|
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#38ff7e;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>8</span> | spring green | cycles |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#c36705;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>7</span> | burnt orange | rises |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e36303;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>6</span> | vivid orange | rises |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e9d981;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>5</span> | sand | rises |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#013ac0;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>4</span> | deep blue | falls |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#198efb;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>3</span> | azure | falls |
+| <span style="white-space:nowrap"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#63c5ff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>2</span> | sky blue | falls |
+
+If an edit makes a row behave unlike its colour, the panel says so, such as
+`runs on, but row 3 stays in its step`, the row's colour gets an outline in
+the list, and the library's Fits filter leaves out the entries that would do
+the same. The edit is still kept. A ratchet runs on when its last hit lands in
+a later step, so 1/32. × 2 (hits at 0 and three quarters of the step) still
+stays inside its step. A profile falls or rises by its last point against its
+first, so one that ends where it starts stays level.
 
 ---
 
@@ -239,6 +299,12 @@ copies the sequencer's curve into the selected slot, and **Recall** copies the
 slot into the sequencer. They are only copies: editing the curve afterwards
 leaves the preset alone, and editing the preset never changes a sequencer that
 recalled it.
+
+The ratchet tabs have their own eight slots for ratchets and eight for
+profiles, each shared by the Synths and TR-8 sets. **Store** and **Recall** in
+the preset card act on the selected row, and the card names it ("acts on
+row 2"). On a landscape phone the slots, **Store** and **Recall** sit at the
+foot of the row's panel instead, so they stay on screen.
 
 ---
 
