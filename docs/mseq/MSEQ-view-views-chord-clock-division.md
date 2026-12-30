@@ -31,6 +31,8 @@ triplet divisions.
 
 <img src="/assets/mseq/pad-map-25-chord-clock-division.svg" alt="Pad map of the chord clock division view from a capture of the rig. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 12 on the RHS LP, lit once in that sequencer&#x27;s colour on the row of its rate. Brackets beside the rows read every 1/16 on row 8, then every 1/8, every beat, every 1/2 bar, every bar on row 4, every 2 bars, every 4 bars, and every 8 bars on row 1. Every sequencer sits on row 4, the default" style="display:block;margin-inline:auto">
 
+A rate you press is pending until its next chord change: the new row's pad blinks in the sequencer's colour while the current rate's pad stays lit. The figure shows no pending change.
+
 ## Interaction
 
 A per-sequencer rate selector: one column per sequencer (LHS columns 1–7 =

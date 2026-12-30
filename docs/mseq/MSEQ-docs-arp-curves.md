@@ -40,7 +40,7 @@ ratchets, profiles and TR-8 fills set here.
 3. Pick a sequencer from the strip below it.
 4. Drag a point's fader, or type in the box under it.
 
-<img src="/assets/mseq/arp-curve-velo.png" alt="The arp curve editor on its Velocity tab: a Velocity/Duty toggle, a strip for sequencers 1–7 and 9–13, eight faders numbered 1 to 8, rising left to right, with number boxes reading 0, 21, 42, 64, 85, 106, 116, 127, the decoded multiplier beneath each, and a preset slot row with Recall and Store buttons" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/arp-curve-velo.png" alt="The arp curve editor on its Velocity tab: Velocity, Duty, Ratchet and Ratchet profile tabs, a strip for sequencers 1–7 and 9–13, eight faders numbered 1 to 8, rising left to right, with number boxes reading 0, 21, 42, 64, 85, 106, 116, 127, the decoded multiplier beneath each, and a preset slot row with Recall and Store buttons" style="display:block;margin-inline:auto">
 
 You hear the change as you drag, and it is kept when you let go.
 
@@ -127,6 +127,11 @@ reset to its shipped value.
 
 ### The Ratchet tab
 
+<img src="/assets/mseq/arp-curve-ratchet.png" alt="The Ratchet tab with the Synths set chosen: Synths and TR-8 switches and a Gaps at tempo box of 128; row 1 None, fixed; rows 2 to 8, Double, Triplet, Burst, Triplet fill, Stutter, Triplet stutter and Roll, each with a rate dropdown, a hit count, an ∞ button and a gate percentage, followed by how far the roll runs, whether it follows swing, the gap between hits in ms, and Reset, Store, Recall and Library buttons; below them the Sustain and legato strip with sequencers 1 to 7 and 9 to 12 all on" style="display:block;margin-inline:auto">
+
+*The shipped Synths set. Rows 2 to 4 stay inside their step and follow swing;
+rows 5 to 8 run over 2 to 4 steps and play straight.*
+
 Each of rows 2 to 8 has:
 
 - a **rate**, from 1/64T to 1/8., straight, triplet (T), dotted (.) or
@@ -151,6 +156,11 @@ stays stored, so switching back brings it back.
 With the TR-8 set chosen, the **Sustain fills** list sets each TR-8 voice's
 fill rate and profile. A fill of 1/16, Flat plays one even hit per step.
 
+<img src="/assets/mseq/arp-curve-ratchet-tr8-fills.png" alt="The Sustain fills list on the TR-8 set: one row per drum voice, BD1 to RC, each with a rate dropdown, a profile dropdown such as 5 · Swell or 6 · Build, how many hits the fill plays over 4, 8 and 16 steps, and a Reset button" style="display:block;margin-inline:auto">
+
+*The shipped fills: the snares and claps build, the toms stay flat, and the
+closed hat rolls fastest, at 1/32T.*
+
 ### Open-ended ratchets
 
 Press **∞** next to a row's hit count and the row has no fixed length: it
@@ -172,6 +182,11 @@ always peaks just before the next trig.
 
 Pick a row, then set its eight points, its mode and, for a Cycle profile, its
 **Length**. Previews show the profile over 2 to 16 hits.
+
+<img src="/assets/mseq/arp-curve-ratchet-profile.png" alt="The Ratchet profile tab: a profile strip from 2 · Ghost to 8 · Alternate with Ghost chosen, a Stretch/Cycle mode switch on Stretch, a Length strip from 2 to 8 greyed out on 8, eight faders reading 106 then 53 seven times, and below them bar previews of the profile over 2, 3, 4, 6, 8 and 16 hits, each a tall first bar followed by short ones" style="display:block;margin-inline:auto">
+
+*Ghost: the first hit at the step's own velocity, the rest at half. The
+previews show how that stretches over 2 to 16 hits.*
 
 A profile's points run from 0 to 127, and 106 is the step's own velocity (the
 100 in the [velocity profiles](/documentation/MSEQ/ratchets#velocity-profiles) table). A point
@@ -195,6 +210,11 @@ quintuplet, straight, open-ended; Stretch and Cycle profiles), each ratchet
 with a gate to start from and a profile it pairs with. Pick a row and press
 **Copy onto row**; the row takes the entry's values and you can edit them from
 there.
+
+<img src="/assets/mseq/arp-curve-ratchet-library.png" alt="The Ratchet library with Copy onto row set to 2: the Shipped group lists Double, Triplet, Burst, Triplet fill, Stutter, Triplet stutter and Roll, each with its rate, hit count and gate, how far it runs and the profile it pairs with, and a Copy onto row 2 button; under Triplet fill, Stutter, Triplet stutter and Roll an orange line reads “Row 2 now runs past its step, but lights pink (stays in its step)”" style="display:block;margin-inline:auto">
+
+*Copying onto row 2, a row coloured as staying inside its step. Every entry
+that runs on carries a warning (see [Row colours](#row-colours)).*
 
 Rows are named after the library entry they match. Copy Echo onto row 6 and it
 reads 6 · Echo; edit its gate and it keeps the name; change its rate and it

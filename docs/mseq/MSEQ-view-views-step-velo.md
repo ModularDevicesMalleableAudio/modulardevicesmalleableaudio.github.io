@@ -22,6 +22,10 @@ lowest setting and row 8 as the highest.
 
 <img src="/assets/mseq/pad-map-02-step-velo.svg" alt="Pad map of the step velocity view from a capture: steps 1 to 16 across both Launchpads, one lit pad per step at the height of its value, over slate columns on steps where a row trigs. Brackets beside rows 8 down to 1 give each row&#x27;s share of the velocity knob, from 100% on row 8 to 8% on row 1. A key gives the value colours by row" style="display:block;margin-inline:auto">
 
+Holding SHIFT switches the grid to the ratchet velocity layer:
+
+<img src="/assets/mseq/pad-map-02-step-velo-shift.svg" alt="Pad map of the step velocity view while SHIFT is held, from a capture of the rig, on the same trig pattern and row buttons as the figure above (slate columns on steps 1, 2, 5, 9 and 13), with a ratchet on steps 1, 2, 5, 7, 9 and 13. Brackets beside rows 8 down to 1 name the profile each row sets: Alternate, Pickup, Build, Swell, Decay, Fade, Ghost and Flat (unlit). Step 1 lights Ghost on row 2, step 5 Swell on row 5, step 9 Build on row 6 and step 13 Fade on row 3; step 2 keeps Flat and lights nothing over its slate column. Step 7&#x27;s ratchet, where no row trigs, lights tan on row 4, and an Alternate profile on step 11, which has no ratchet, lights dim on row 8. A key names the profile colours" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Columns are steps (LHS = 1–8, RHS = 9–16), rows are values (row 1 bottom =
@@ -35,7 +39,8 @@ velocity to that step instantly. No modifier needed.
 While SHIFT is held (alone or with REC ARM) the grid shows the **ratchet
 velocity layer** instead: each step's ratchet profile at its row (row 1 = Flat,
 which lights nothing), in the profile's colour, or in the shared dim colour on a
-step with no ratchet. See [Ratchets](/documentation/MSEQ/ratchets).
+step with no ratchet. A profile on a ratchet where no row plays lights
+trig-mute tan. See [Ratchets](/documentation/MSEQ/ratchets).
 
 ## Shortcuts
 

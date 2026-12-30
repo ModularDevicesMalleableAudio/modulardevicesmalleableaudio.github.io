@@ -76,7 +76,7 @@ again (tau=0). SHIFT + MUTE is the one-press panic reset.
 
 ### Behaviour
 
-**Off** sends each CC value the moment the step fires, so the parameter jumps.
+**Off** sends each CC value the moment the step plays, so the parameter jumps.
 
 **Manual levels 1 to 8** glide over a fixed time, from about 20 ms at level 1
 to about two seconds at level 8, doubling roughly every level. The whole

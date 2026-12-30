@@ -12,11 +12,27 @@ permalink: /documentation/MSEQ/octave-tree
 
 <h1>Octave tree</h1>
 
-The octave tree view lets you set the base octave per row of a given sequencer.
-It also allows the design of per-row octave patterns that evolve in eight 4-step
-chunks over two passes of the pattern. So each row on a sequencer can have a **base octave**
-different to the other rows and an additional **8-slot octave sequence** that
-shifts the row's pitch up or down during playback.
+The octave tree view sets the octave of each row of a sequencer. Each row has a
+**base octave**, and an **octave sequence** of eight slots that shifts the row
+up or down as the pattern plays. Each slot covers four steps, so the sequence
+takes two passes of the pattern to play through: two bars at Full, four at Half.
+
+The view is split across your two Launchpads. The left one sets each row's base
+octave ([Per-row octave setting](#per-row-octave-setting)), and the right one
+holds each row's octave sequence
+([Per-row octave sequencing](#per-row-octave-sequencing)).
+
+<figure class="fig-pair">
+<input type="radio" name="octave-01-chord-spread" id="octave-01-chord-spread-webapp" class="pick-webapp" checked>
+<label for="octave-01-chord-spread-webapp">webapp</label>
+<input type="radio" name="octave-01-chord-spread" id="octave-01-chord-spread-hardware" class="pick-hardware">
+<label for="octave-01-chord-spread-hardware">hardware</label>
+<img class="shot-webapp" src="/assets/mseq/octave-01-chord-spread.png" alt="The octave tree view across both Launchpads: on the left a mustard centre column labelled with each row&#x27;s note, one red pad left of centre on the bottom row and two green pads right of centre on the G3 row; on the right every pad labelled with its offset, the bottom row beginning +1, +2, +1, +2 and the G3 row holding −2 and −1">
+<img class="shot-hardware" src="/assets/mseq/hardware/octave-01-chord-spread.jpg" alt="The octave tree view across both Launchpads: on the left a mustard centre column labelled with each row&#x27;s note, one red pad left of centre on the bottom row and two green pads right of centre on the G3 row; on the right every pad labelled with its offset, the bottom row beginning +1, +2, +1, +2 and the G3 row holding −2 and −1, photographed on the hardware">
+</figure>
+
+*Base octaves on the left, octave sequences on the right. Each half is shown
+again in its own section below.*
 
 ---
 
@@ -32,6 +48,12 @@ each additional -ve octave modifier.
 So a row with three green cells sits three octaves up, and a row with two red
 cells sits two octaves down. It can go up to +4, and down to -3 (three columns
 to the left of centre, four to the right).
+
+<img src="/assets/mseq/octave-01-base-octaves.png" alt="The left Launchpad of the octave tree view: a mustard centre column labelled with each row&#x27;s note, one red pad left of centre on the bottom row labelled C2, and two green pads right of centre on the G3 row labelled G4 and G5" style="display:block;margin-inline:auto">
+
+*A C minor chord pulled apart: the root row dropped an octave to C2, the third
+stayed where it is, and the fifth lifted two octaves to G5. The label on the
+outermost pad is the note that row now plays.*
 
 | Cells lit | Meaning | Colour |
 |---|---|---|
@@ -79,24 +101,11 @@ different clock divisions can voice the same chord in different octaves at the
 same moment, and a sequencer on a triplet division never reaches slots 4 and 8
 of the chord row octaves either.
 
-The per row octave setting is the left hand side, and the octave sequencing
-is the right hand side of this image.
+<img src="/assets/mseq/octave-01-octave-sequences.png" alt="The right Launchpad of the octave tree view: every pad labelled with its offset, mostly unlit zeros; the bottom row begins +1, +2, +1, +2 in pale and olive green, and the fourth row from the bottom has −2 in burnt orange in slot 4 and −1 in pale yellow in slot 8" style="display:block;margin-inline:auto">
 
-<figure class="fig-pair">
-<input type="radio" name="octave-01-chord-spread" id="octave-01-chord-spread-webapp" class="pick-webapp" checked>
-<label for="octave-01-chord-spread-webapp">webapp</label>
-<input type="radio" name="octave-01-chord-spread" id="octave-01-chord-spread-hardware" class="pick-hardware">
-<label for="octave-01-chord-spread-hardware">hardware</label>
-<img class="shot-webapp" src="/assets/mseq/octave-01-chord-spread.png" alt="A row-octave grid: a mustard centre column labelled with each row&#x27;s note, one red pad left of centre on the bottom row labelled C2, and two green pads right of centre on the G3 row labelled G4 and G5; on the RHS LP the bottom row begins +1, +2, +1, +2, while the G3 row contains −2 and −1">
-<img class="shot-hardware" src="/assets/mseq/hardware/octave-01-chord-spread.jpg" alt="A row-octave grid: a mustard centre column labelled with each row&#x27;s note, one red pad left of centre on the bottom row labelled C2, and two green pads right of centre on the G3 row labelled G4 and G5; on the RHS LP the bottom row begins +1, +2, +1, +2, while the G3 row contains −2 and −1, photographed on the hardware">
-</figure>
-
-*The C minor chord from [Trigs](/documentation/MSEQ/trigs) pulled apart: the root row dropped an
-octave to C2, the third stayed where it is, and the fifth lifted two octaves to
-G5. The fill counts the base-octave shift, and the label on the outermost cell is
-the note that row will now play. The meta-sequencer on the right adds movement:
-the root row alternates +1 and +2 through its first four slots, while the G3 row
-drops by 2 in slot 4 and by 1 in slot 8.*
+*Octave sequences on the same chord. The root row alternates +1 and +2 through
+its first four slots, so it moves every four steps on the first pass. The fifth
+drops by 2 in slot 4 and by 1 in slot 8, at the end of each pass.*
 
 On the right-hand pad each row is one sequencer row, and each of its eight cells
 is one slot. Press a slot and its value cycles round. The colour tells you where

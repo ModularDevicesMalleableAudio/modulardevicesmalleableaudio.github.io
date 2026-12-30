@@ -12,16 +12,26 @@ permalink: /documentation/MSEQ/views/trig
 
 <h1>Trig</h1>
 
+
+
+<nav class="docs-contents" aria-label="On this page"><b>On this page:</b> <a href="#purpose">Purpose</a><span class="sep" aria-hidden="true"> · </span><a href="#layout">Layout</a><span class="sep" aria-hidden="true"> · </span><a href="#interaction">Interaction</a><span class="sep" aria-hidden="true"> · </span><a href="#shortcuts">Shortcuts</a></nav>
+
 ## Purpose
 
 The central editing surface and default view for every sequencer. Write
-which steps fire, set per-step percentage chance, mod trigs and their inverses,
+which steps play, set per-step percentage chance, mod trigs and their inverses,
 and sustain trigs, overlay Euclidean patterns, and set each row's play mode
 (`UNMUTED` / `LEGATO` / `DRONE` / `MUTED`).
 
 ## Layout
 
-<img src="/assets/mseq/pad-map-00-trig.svg" alt="Pad map of the trig view: steps 1 to 16 run across the LHS and RHS Launchpads, rows 1 to 8 from bottom to top, with the row mute buttons to the right outlined. Three note rows (C3 on row 1, D#3 on row 3, G3 on row 5) carry a teal-green trig on step 1, a tan trig mute on step 5, a green percentage-chance trig on step 9 and a pale pink 1:2 trig on step 13. A key under the grid names all fourteen trig status colours" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/pad-map-00-trig.svg" alt="Pad map of the trig view from a capture of the rig: steps 1 to 16 run across the LHS and RHS Launchpads, rows 1 to 8 from bottom to top, with the row mute buttons to the right outlined. Three note rows (C3 on row 1, D#3 on row 3, G3 on row 5) carry a teal-green trig on step 1, a tan trig mute on step 5, a green percentage-chance trig on step 9 and a pale pink 1:2 trig on step 13. Row 7 carries a Euclidean pattern of five hits, on steps 1, 4, 7, 10 and 13, in bright magenta because it is the selected row. All eight row buttons are unlit: every row is muted. A key under the grid names the fourteen trig status colours, the two Euclidean colours and the row button colours" style="display:block;margin-inline:auto">
+
+On sequencer 13 the rows are the TR-8's voices rather than notes, and row 1 of
+the main kit is boom-tsk's fixed pattern. The alt kit, rows 1 to 8: RS2, RS1,
+CP2, CP1, CH, OH, CC, RC.
+
+<img src="/assets/mseq/pad-map-00-trig-tr8.svg" alt="Pad map of the trig view on the TR-8 main kit, from a capture of the rig. Rows are bracketed as voices: boom-tsk on row 1, then BD2, BD1, SD2, SD1, LT, MT and HT on row 8. BD1 has teal trigs on steps 1, 5, 9 and 13, LT on steps 1 and 8, and MT on steps 1, 3 and 7. Row 1, outlined, shows boom-tsk&#x27;s fixed pattern while it is off: dark red kick pads on the beats and slate closed-hat pads on the off-eighths. Every row button is unlit" style="display:block;margin-inline:auto">
 
 ## Interaction
 
@@ -74,13 +84,13 @@ corresponding status; with no modifier a press toggles off ↔ on.
 |---|---|---|---|
 | Density | <span class="cell-label">P1 / P2 fader</span> 6 / 14 | <span class="cell-label">Action</span> Pulses in the selected row's Euclidean pattern (0–length) | <span class="cell-label">Modifiers</span> any |
 | Rotation | <span class="cell-label">P1 / P2 fader</span> 7 / 15 | <span class="cell-label">Action</span> Pattern start offset (same as 8B step press) | <span class="cell-label">Modifiers</span> any |
-| Length | <span class="cell-label">P1 / P2 fader</span> 8 / 16 | <span class="cell-label">Action</span> Pattern length 1–16. Clamps rotation; density is kept, and every step fires while density exceeds length | <span class="cell-label">Modifiers</span> any |
+| Length | <span class="cell-label">P1 / P2 fader</span> 8 / 16 | <span class="cell-label">Action</span> Pattern length 1–16. Clamps rotation; density is kept, and every step plays while density exceeds length | <span class="cell-label">Modifiers</span> any |
 
 ### Special case
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press row 1 (bottom row, H) | <span class="cell-label">Where</span> Row mutes, main TR-8 view | <span class="cell-label">Action</span> Boom-TSK toggle: fires a fixed 4-on-the-floor BD (steps 1/5/9/13) + off-beat CH (steps 3/7/11/15) pattern from row 1; immediately mutes every other row of sequencer 13 (main and alt) and force-unmutes the sequencer. No pattern or note array is written. Pressing again re-mutes row 1. | <span class="cell-label">Modifiers</span> none |
+| Press row 1 (bottom row, H) | <span class="cell-label">Where</span> Row mutes, main TR-8 view | <span class="cell-label">Action</span> Boom-TSK toggle: plays a fixed 4-on-the-floor BD (steps 1/5/9/13) + off-beat CH (steps 3/7/11/15) pattern from row 1; immediately mutes every other row of sequencer 13 (main and alt) and force-unmutes the sequencer. No pattern or note array is written. Pressing again re-mutes row 1. | <span class="cell-label">Modifiers</span> none |
 
 ## See also
 

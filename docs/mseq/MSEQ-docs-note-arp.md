@@ -13,7 +13,7 @@ permalink: /documentation/MSEQ/note-arp
 <h1>Note arps</h1>
 
 Note arps store an 8-step pitch pattern per sequencer row. Every time a row's
-trigger fires, the row plays the next note in its pattern, then wraps back to
+trigger plays, the row plays the next note in its pattern, then wraps back to
 the start when it reaches the end of the pattern's length.
 
 By default each row's pattern is one note long, and the eight rows form a

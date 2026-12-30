@@ -22,7 +22,7 @@ permalink: /documentation/MSEQ/
 - [Selecting sequencers and views](/documentation/MSEQ/selection)
 - [Trigs](/documentation/MSEQ/trigs)
 - [Building a pattern](/documentation/MSEQ/building-a-pattern)
-- [Step values](/documentation/MSEQ/step-views)
+- [Per-step sequencing views](/documentation/MSEQ/step-views)
 - [Ratchets](/documentation/MSEQ/ratchets)
 - [Octave tree](/documentation/MSEQ/octave-tree)
 - [Mutes and row states](/documentation/MSEQ/mutes)

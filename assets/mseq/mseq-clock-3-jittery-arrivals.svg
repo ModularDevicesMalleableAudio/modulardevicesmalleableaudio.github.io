@@ -80,5 +80,5 @@
 <text x="32" y="443" class="i">count.</text>
 <line x1="20" y1="481" x2="680" y2="481" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="20" y="501" class="t">The loop needs both halves: keep every arrival as evidence about the tempo, and</text>
-<text x="20" y="518" class="t">never let a single arrival decide the instant a step fires.</text>
+<text x="20" y="518" class="t">never let a single arrival decide the instant a step plays.</text>
 </svg>

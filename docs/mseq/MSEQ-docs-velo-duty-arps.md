@@ -13,7 +13,7 @@ permalink: /documentation/MSEQ/velo-duty-arps
 <h1>Velocity and duty arps</h1>
 
 Velocity and duty arps store a pattern of up to eight values per sequencer row.
-Every time a row's trigger fires, the row takes the next value in its pattern,
+Every time a row's trigger plays, the row takes the next value in its pattern,
 then wraps back to the start when it reaches the end of the pattern's length.
 A velocity arp moves on past its own rests. A duty arp moves on only when a
 note actually plays, so a rest never uses up a duty value.
@@ -38,7 +38,7 @@ The pattern advances on triggers, not on the clock, so its length does not
 have to match the row's trigs. A four-value pattern on a row with three trigs
 moves its accents, ghost notes and rests onto a different hit every bar, and
 takes four bars to come back round. Percentage chance and mod trigs that don't
-fire don't move it on either, so it drifts against the octave sequence and the
+play don't move it on either, so it drifts against the octave sequence and the
 chord progression. Only Start sends it back to its first value; a clock
 division change doesn't.
 
@@ -71,7 +71,7 @@ The curve is per sequencer, and you can reshape it in the webapp: see
 
 The TR-8 velocity arp reads the TR-8's own velocity curve in the same way, with
 one pattern per drum voice. The TR-8 has no step velocity. Instead the
-[accent sequencer](/documentation/MSEQ/step-views#what-acts-on-it) holds one value per step,
+[accent sequencer](/documentation/MSEQ/step-views#accent) holds one value per step,
 shared by the whole kit, and the accent knob (the top knob in column 5) sets
 the balance between the two. Turned fully down, only the velocity arp counts;
 turned fully up, only the accent counts; at its default, halfway, each counts

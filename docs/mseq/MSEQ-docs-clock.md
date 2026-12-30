@@ -12,7 +12,7 @@ permalink: /documentation/MSEQ/clock
 
 <h1>Clock</h1>
 
-This page covers the views and signals that govern when MSEQ steps fire:
+This page covers the views and signals that govern when MSEQ steps play:
 
 - Per-sequencer **clock division** (CLOCK_DIV view)
 - Per-sequencer **swing** (SWING view)
@@ -123,7 +123,7 @@ from Start, so the first pass after a swap has whatever number the new
 division is on at that moment. Swap from Full to Quarter at bar 5 and the first
 Quarter pass is the second since Start: it plays slots 5 to 8 of the
 [octave sequence](/documentation/MSEQ/octave-tree), and a 1:2 trig on it waits a pass. Mod trigs
-keep their places for the same reason: a 4:4 trig on Quarter fires in bars 13
+keep their places for the same reason: a 4:4 trig on Quarter plays in bars 13
 to 16 whatever bar you swapped on.
 
 ### Dotted divisions and the 16-bar cycle

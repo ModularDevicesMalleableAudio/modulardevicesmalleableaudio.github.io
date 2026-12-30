@@ -23,6 +23,8 @@ TR-8 alt latch state.
 
 <img src="/assets/mseq/pad-map-19-tr8-velo-arp.svg" alt="Pad map of the TR-8 velocity arp view from a capture of the rig, every arp one step long. The LHS LP has one arp per voice, columns as arp steps 1 to 8, each step coloured by its velocity value (a longer arp shows its playing step white). The RHS LP shows the selected voice&#x27;s arp, one pad per arp step at its value&#x27;s height: step 1 in its velocity colour, and the seven steps past the arp&#x27;s length in slate" style="display:block;margin-inline:auto">
 
+The LHS rows are the kit's voices. Main kit, rows 1 to 8: boom-tsk, BD2, BD1, SD2, SD1, LT, MT, HT. Alt kit: RS2, RS1, CP2, CP1, CH, OH, CC, RC.
+
 ## Interaction
 
 Two-stage editor. **LHS LP**: overview of all 8 rows' arp patterns and the

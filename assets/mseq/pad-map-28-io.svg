@@ -3,22 +3,22 @@
 <rect x="31.8" y="23" width="530.0" height="256" rx="12" fill="#171717"/>
 <text x="159.8" y="18.0" text-anchor="start" font-size="11" fill="#DBDBDB">LHS LP</text>
 <text x="403.8" y="18.0" text-anchor="start" font-size="11" fill="#DBDBDB">RHS LP</text>
-<rect x="41.8" y="33" width="26" height="26" rx="1.82" fill="#f9fcff"/>
-<rect x="71.8" y="33" width="26" height="26" rx="1.82" fill="#f9fcff"/>
+<rect x="41.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="71.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="101.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="131.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="161.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="191.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="191.8" y="33" width="26" height="26" rx="1.82" fill="#435d7c"/>
 <rect x="221.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="251.8" y="33" width="26" height="26" rx="1.82" fill="#c29d0d"/>
 <rect x="285.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="315.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="345.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="375.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="405.8" y="33" width="26" height="26" rx="1.82" fill="#f9fcff"/>
+<rect x="405.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="435.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="465.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="495.8" y="33" width="26" height="26" rx="1.82" fill="#b8268c"/>
+<rect x="495.8" y="33" width="26" height="26" rx="1.82" fill="#000000"/>
 <circle cx="538.8" cy="46.0" r="10.66" fill="#2bff5e"/><path d="M9 5.5 L18.5 12 L9 18.5 Z" transform="translate(533.26 40.46) scale(0.4619)" fill="none" stroke="#08090c" stroke-width="2.4" stroke-linejoin="round"/>
 <text x="15.9" y="49.9" text-anchor="middle" font-size="11" fill="rgba(219,219,219,0.62)">8</text>
 <rect x="41.8" y="63" width="26" height="26" rx="1.82" fill="#013ac0"/>
@@ -93,40 +93,40 @@
 <rect x="495.8" y="153" width="26" height="26" rx="1.82" fill="#000000"/>
 <circle cx="538.8" cy="166.0" r="10.66" fill="#4a4d55" fill-opacity="0.62"/><path d="M9 5.5 L18.5 12 L9 18.5 Z" transform="translate(533.26 160.46) scale(0.4619)" fill="none" stroke="#08090c" stroke-width="2.4" stroke-linejoin="round"/>
 <text x="15.9" y="169.8" text-anchor="middle" font-size="11" fill="rgba(219,219,219,0.62)">4</text>
-<rect x="41.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="71.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="41.8" y="183" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="71.8" y="183" width="26" height="26" rx="1.82" fill="#013ac0"/>
 <rect x="101.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="131.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="131.8" y="183" width="26" height="26" rx="1.82" fill="#013ac0"/>
 <rect x="161.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="191.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="221.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="251.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="285.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="315.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="345.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="251.8" y="183" width="26" height="26" rx="1.82" fill="#e2ddd6"/>
+<rect x="285.8" y="183" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="315.8" y="183" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="345.8" y="183" width="26" height="26" rx="1.82" fill="#013ac0"/>
 <rect x="375.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="405.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="405.8" y="183" width="26" height="26" rx="1.82" fill="#013ac0"/>
 <rect x="435.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="465.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="495.8" y="183" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="495.8" y="183" width="26" height="26" rx="1.82" fill="#b8268c"/>
 <circle cx="538.8" cy="196.0" r="10.66" fill="#4a4d55" fill-opacity="0.62"/><path d="M9 5.5 L18.5 12 L9 18.5 Z" transform="translate(533.26 190.46) scale(0.4619)" fill="none" stroke="#08090c" stroke-width="2.4" stroke-linejoin="round"/>
 <text x="15.9" y="199.8" text-anchor="middle" font-size="11" fill="rgba(219,219,219,0.62)">3</text>
-<rect x="41.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="71.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="41.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="71.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
 <rect x="101.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="131.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="161.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="191.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="221.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="251.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="131.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="161.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="191.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="221.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
+<rect x="251.8" y="213" width="26" height="26" rx="1.82" fill="#e2ddd6"/>
 <rect x="285.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="315.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="315.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
 <rect x="345.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="375.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="405.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="405.8" y="213" width="26" height="26" rx="1.82" fill="#013ac0"/>
 <rect x="435.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
 <rect x="465.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
-<rect x="495.8" y="213" width="26" height="26" rx="1.82" fill="#000000"/>
+<rect x="495.8" y="213" width="26" height="26" rx="1.82" fill="#b8268c"/>
 <circle cx="538.8" cy="226.0" r="10.66" fill="#4a4d55" fill-opacity="0.62"/><path d="M9 5.5 L18.5 12 L9 18.5 Z" transform="translate(533.26 220.46) scale(0.4619)" fill="none" stroke="#08090c" stroke-width="2.4" stroke-linejoin="round"/>
 <text x="15.9" y="229.8" text-anchor="middle" font-size="11" fill="rgba(219,219,219,0.62)">2</text>
 <rect x="41.8" y="243" width="26" height="26" rx="1.82" fill="#013ac0"/>
@@ -196,14 +196,16 @@
 <text x="51.8" y="425.6" text-anchor="start" font-size="11" fill="#DBDBDB">page indicator</text>
 <rect x="31.8" y="434.8" width="13" height="13" rx="0.91" fill="#f9fcff" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
 <text x="50.8" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">live, unmuted</text>
-<rect x="152.6" y="434.8" width="13" height="13" rx="0.91" fill="#013ac0" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
-<text x="171.6" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">saved sequencer</text>
-<rect x="286.6" y="434.8" width="13" height="13" rx="0.91" fill="#e2ddd6" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
-<text x="305.6" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">saved session</text>
-<rect x="407.40000000000003" y="434.8" width="13" height="13" rx="0.91" fill="#b8268c" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
-<text x="426.4" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">chord progression</text>
-<rect x="554.6" y="434.8" width="13" height="13" rx="0.91" fill="#c29d0d" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
-<text x="573.6" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">undo available</text>
-<rect x="31.8" y="453.8" width="13" height="13" rx="0.91" fill="#2bff5e" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
-<text x="50.8" y="463.6" text-anchor="start" font-size="11" fill="#DBDBDB">sync OK</text>
+<rect x="152.6" y="434.8" width="13" height="13" rx="0.91" fill="#435d7c" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
+<text x="171.6" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">live, muted, holds data</text>
+<rect x="339.4" y="434.8" width="13" height="13" rx="0.91" fill="#013ac0" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
+<text x="358.4" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">saved sequencer</text>
+<rect x="473.4" y="434.8" width="13" height="13" rx="0.91" fill="#e2ddd6" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
+<text x="492.4" y="444.6" text-anchor="start" font-size="11" fill="#DBDBDB">saved session</text>
+<rect x="31.8" y="453.8" width="13" height="13" rx="0.91" fill="#b8268c" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
+<text x="50.8" y="463.6" text-anchor="start" font-size="11" fill="#DBDBDB">chord progression</text>
+<rect x="179.0" y="453.8" width="13" height="13" rx="0.91" fill="#c29d0d" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
+<text x="198.0" y="463.6" text-anchor="start" font-size="11" fill="#DBDBDB">undo available</text>
+<rect x="306.4" y="453.8" width="13" height="13" rx="0.91" fill="#2bff5e" stroke="rgba(219,219,219,0.35)" stroke-width="0.6"/>
+<text x="325.4" y="463.6" text-anchor="start" font-size="11" fill="#DBDBDB">sync OK</text>
 </svg>

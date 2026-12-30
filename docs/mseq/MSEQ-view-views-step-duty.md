@@ -45,6 +45,10 @@ stopping at `1/64` and `1/1` (see [Velocity and duty arps](/documentation/MSEQ/v
 
 <img src="/assets/mseq/pad-map-01-step-duty.svg" alt="Pad map of the step duty view from a capture: steps 1 to 16 across both Launchpads, one lit pad per step at the height of its value, over slate columns on steps where a row trigs. Brackets beside rows 8 down to 1 give the note length each row sets: 1/8, 1/16., 1/8T, 1/16 (neutral), 1/32., 1/16T, 1/32 and 1/64. A key gives the value colours by row" style="display:block;margin-inline:auto">
 
+Holding SHIFT switches the grid to the ratchet layer:
+
+<img src="/assets/mseq/pad-map-01-step-duty-shift.svg" alt="Pad map of the step duty view while SHIFT is held, from a capture of the rig, on the same trig pattern and row buttons as the figure above: slate columns on steps 1, 2, 5, 9 and 13. Brackets beside rows 8 down to 1 name the ratchet each row sets: Roll, Triplet stutter, Stutter, Triplet fill, Burst, Triplet, Double and None (unlit). Step 1 lights a Double on row 2, step 2 a Triplet on row 3, step 5 a Triplet fill on row 5 with one pale blue tail pad on step 6, step 9 a Roll on row 8 with tail pads on steps 10 to 12, and step 13 a Stutter on row 6 with tail pads on steps 14 to 16. A Burst on step 7, where no row trigs, lights tan on row 4. A key names the ratchet colours" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Columns are steps (LHS = 1–8, RHS = 9–16), rows are values (row 1 bottom =
@@ -61,7 +65,7 @@ lights nothing), in that row's colour. A roll's tail lights the following
 steps at the same height, in the shared tail colour, up to where the last row
 playing the step stops. An open-ended ratchet's tail always reaches that point,
 up to 15 steps on; on a sustain start it ends with the sustain. A ratchet on a
-step where no row fires lights trig-mute tan. See [Ratchets](/documentation/MSEQ/ratchets).
+step where no row plays lights trig-mute tan. See [Ratchets](/documentation/MSEQ/ratchets).
 
 ## Shortcuts
 

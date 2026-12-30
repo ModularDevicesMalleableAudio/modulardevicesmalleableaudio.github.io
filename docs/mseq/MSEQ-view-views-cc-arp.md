@@ -16,12 +16,12 @@ permalink: /documentation/MSEQ/views/cc-arp
 
 Modulate per-step **CC values** (filter cutoff, resonance, decay, …) with
 short repeating patterns. Each CC-assigned row has an 8-step multiplier
-pattern and its own length. CC output is trig-checked. It only fires when
-the row's trig fires.
+pattern and its own length. CC output is trig-checked. It is only sent when
+the row's trig plays.
 
 ## Layout
 
-<img src="/assets/mseq/pad-map-09-cc-arp.svg" alt="Pad map of the CC arp view from a capture. The LHS LP has one arp per CC row, columns as arp steps 1 to 8, lit in each row&#x27;s palette colour, with two rows lit in this frame. The RHS LP shows the selected row&#x27;s values, one pad per arp step at its value&#x27;s height, slate past the arp length" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/pad-map-09-cc-arp.svg" alt="Pad map of the CC arp view from a capture. The LHS LP has one arp per CC row, columns as arp steps 1 to 8, lit in each row&#x27;s palette colour. Rows 3 to 6 are assigned; rows 4 and 6 have a length of 0 and blink, caught lit in this frame. The RHS LP shows the selected row&#x27;s values, one pad per arp step at its value&#x27;s height, slate past the arp length. Step 3 of row 3 is a random step, captured on the random beat: its LHS pad is dark, and on the RHS its centre value is lit with the next value flashing one row above, both outlined" style="display:block;margin-inline:auto">
 
 ## Interaction
 

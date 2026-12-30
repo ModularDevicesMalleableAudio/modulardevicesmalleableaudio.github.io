@@ -41,7 +41,7 @@ attribute every difference to the gesture that caused it.
 
 *One note, four trigs: C3 on steps 1, 5, 9 and 13.*
 
-These fire every time round, and give you a steady spine for everything else to
+These play every time round, and give you a steady spine for everything else to
 hang off.
 
 **2. A chord.** The grid is 8 rows × 16 steps, and on a synth sequencer each of the
@@ -73,7 +73,7 @@ on all three rows.
 <img class="shot-hardware" src="/assets/mseq/hardware/trig-03-trigmute.jpg" alt="The same chord, with the step 5 pads changed from teal to tan on all three rows, photographed on the hardware">
 </figure>
 
-*Step 5 held MUTE: the trigs stay visible in tan, but stop firing.*
+*Step 5 held MUTE: the trigs stay visible in tan, but stop playing.*
 
 They remain lit up but are disabled, which is useful for paring back a busy
 pattern that you might want to reprise later on.
@@ -109,7 +109,7 @@ mod trigs. One press on step 13 of each row makes it a 1:2 trig.
 <img class="shot-hardware" src="/assets/mseq/hardware/trig-05-mod-chance.jpg" alt="The same chord, with the step 13 pads now pale pink, indicating 1:2 mod trigs, photographed on the hardware">
 </figure>
 
-*Step 13 held REC ARM: 1:2, in pale pink, fires on the 1st of every 2 passes.
+*Step 13 held REC ARM: 1:2, in pale pink, plays on the 1st of every 2 passes.
 At the default Full division a pass is a bar, so that is bars 1, 3, 5 and so
 on.*
 
@@ -130,13 +130,13 @@ out rather than punched in.
 From here, [Euclidean overlays](/documentation/MSEQ/euclidean) will fill in the gaps
 algorithmically, the [step views](/documentation/MSEQ/step-views) give each of those hits its own
 length and loudness, and the [note arps](/documentation/MSEQ/note-arp) change *which* note each
-trigger fires.
+trigger plays.
 
 ---
 
 ## How long is a note?
 
-The grid says *when* a note fires. How long it then lasts is decided somewhere
+The grid says *when* a note plays. How long it then lasts is decided somewhere
 else, and there are three routes to it: the step's own duty value, a held trig
 across several steps, or the row's play mode. They stack, which is worth seeing in
 order. Everything below is the same four-to-the-floor chord on three rows, so the
@@ -170,7 +170,7 @@ are all dark, which is what muted looks like: the pattern is there, waiting.*
 <img class="shot-hardware" src="/assets/mseq/hardware/4-4-unmuted.jpg" alt="The same three rows of trigs, now with the row buttons lit orange, and the step 1 pads washed out where the playhead sits, photographed on the hardware">
 </figure>
 
-*Orange row buttons mean unmuted, and now each trig fires. How long each note
+*Orange row buttons mean unmuted, and now each trig plays. How long each note
 lasts is its step's duty value (see [Step values](/documentation/MSEQ/step-views)), so at the
 default of one sixteenth you get four short notes to the bar. The washed-out pads
 on step 1 are the playhead passing through.*
@@ -221,7 +221,7 @@ vary the regions and mix plain trigs in among them.
 *This is where held trigs earn their place. Each yellow-green pad starts a note and
 the slate pads behind it are that note still sounding, so you can read the length
 straight off the grid. Four held notes here, running 1 to 3, 5 to 6, 9 to 11 and 13
-to 15, with a rest before each one and a plain teal trig at step 8 firing short in
+to 15, with a rest before each one and a plain teal trig at step 8 playing short in
 among them. (The first note's start pad is under the playhead, which is why step 1
 looks washed out rather than yellow-green.) That mix of long, short and silent is
 most of what makes a line phrase rather than tick.*
@@ -256,7 +256,7 @@ press a row button.
 <img class="shot-hardware" src="/assets/mseq/hardware/4-4-drone.jpg" alt="The same chord and grid, with the row buttons now green, photographed on the hardware">
 </figure>
 
-*Green row buttons are drone. One note fires and is held indefinitely, and the
+*Green row buttons are drone. One note plays and is held indefinitely, and the
 trigs are ignored completely while it lasts, which is why the grid looks identical
 to the figure above and sounds nothing like it. Useful for a pad you want to hold
 under a section, and instant to leave.*
@@ -272,7 +272,7 @@ it. Row play modes are covered on their own in
 
 Mod trigs and their inverses count passes 1–16 from Start, and each decides for the whole pass, not step by step. At the default Full division a pass is a bar:
 
-| Status | Fires on passes | Mnemonic |
+| Status | Plays on passes | Mnemonic |
 |--------|-----------------|----------|
 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>1:2 | 1, 3, 5, 7, 9, 11, 13, 15 | Every other pass (odd) |
 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e7d8fd;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>2:2 | 2, 4, 6, 8, 10, 12, 14, 16 | Every other pass (even) |
@@ -293,4 +293,4 @@ Mod trigs and their inverses count passes 1–16 from Start, and each decides fo
 - [Key and following](/documentation/MSEQ/chords-and-scales): key and scale, which decide the notes these rows play
 - [Euclidean trigs](/documentation/MSEQ/euclidean): filling the gaps in a pattern algorithmically
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><strong>Building a pattern</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><strong>Building a pattern</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Per-step sequencing views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

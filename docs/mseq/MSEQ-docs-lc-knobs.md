@@ -61,12 +61,12 @@ The bottom-row knob sets the per-sequencer chance threshold (0–100%). The thre
 
 | Knob position | Trig display | Chance |
 |--------------|-------------|--------|
-| Far left (0%) | Looks like a trig mute | Never fires |
+| Far left (0%) | Looks like a trig mute | Never plays |
 | Low | Deepest green | 1–12% |
 | Mid-low | Green | 13–25% |
 | Mid-high | Light green | 26–65% |
 | High | Palest green | 66–95% |
-| Far right (≥96%) | Looks like a plain trig | Essentially always fires |
+| Far right (≥96%) | Looks like a plain trig | Essentially always plays |
 
 ---
 

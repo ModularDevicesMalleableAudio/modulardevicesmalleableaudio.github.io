@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Step values
+title: Per-step sequencing views
 permalink: /documentation/MSEQ/step-views
 ---
 
@@ -10,30 +10,31 @@ permalink: /documentation/MSEQ/step-views
 
 <nav class="docs-section" aria-label="Section"><a href="/documentation/MSEQ/#playing">Playing</a></nav>
 
-<h1>Step values</h1>
+<h1>Per-step sequencing views</h1>
 
-The step views are where you shape the *relationship* between your steps: how much
-velocity the trig on each step has, and how long or short the note it fires is. You draw
-that shape once on the grid, and then that view's knob on the LaunchControl scales the
-whole thing at once, louder or quieter, longer or shorter, without flattening the
-sequence you programmed.
+The per-step views set a value on each step for note length, velocity and drum
+accent amount. In each view you draw a shape across the 16 steps, and the
+view's knob on the LaunchControl then scales the whole shape at once, longer or shorter, louder or
+quieter, without flattening the sequence you programmed.
 
-There are three of them. Two sit on the synth sequencers, one for **velocity** and one
-for **duty**. The third is on the TR-8, for **accent**.
+Each step holds one value, from 1 on the bottom row to 8 on the top row. Press a
+pad to set it: the column picks the step and the row sets the value, straight
+away, with no modifier held. The columns shaded slate grey are the steps where a
+trig plays, so you can see which values you will actually hear.
 
-To edit, press any pad on the grid: the column picks the step, the row sets the value,
-and the write happens straight away with no modifier held. The columns shaded slate grey
-are the steps where a trig plays, counting Euclidean hits and following any
-[rotation](/documentation/MSEQ/rotation).
+A value of 1 is the shortest or quietest a step gets, never silence. To stop a
+step playing, turn its trig off in the [trig view](/documentation/MSEQ/trigs).
 
-Holding SHIFT and pressing MUTE resets all sixteen steps to the level of the row you
-press, and holding SHIFT and pressing SOLO randomises them around it.
-[Reset and randomise](/documentation/MSEQ/reset) has the full matrix.
+Hold SHIFT and press MUTE to reset all 16 steps to the row you press, or SHIFT
+and SOLO to randomise them around it. [Reset and randomise](/documentation/MSEQ/reset) has
+the details.
 
-Hold SHIFT on its own and the two synth step views show a second layer: Step Duty
-shows each step's **ratchet** and Step Velocity its ratchet **velocity profile**.
-Press a pad to set it, and press the lit pad again to clear it. Hold SHIFT + REC ARM and
-press a row to fill every step with it. [Ratchets](/documentation/MSEQ/ratchets) explains what they do.
+There are three of these views. **Duty** and **velocity** are on every synth
+sequencer. **Accent** is on the drum sequencer.
+
+---
+
+## Duty
 
 <figure class="fig-pair">
 <input type="radio" name="duty-01-contour" id="duty-01-contour-webapp" class="pick-webapp" checked>
@@ -44,8 +45,25 @@ press a row to fill every step with it. [Ratchets](/documentation/MSEQ/ratchets)
 <img class="shot-hardware" src="/assets/mseq/hardware/duty-01-contour.jpg" alt="A duty grid with one lit pad per step, sitting at height 5 for most steps, at 8 on step 1, 4 on step 5, 6 on step 9 and 2 on step 13, with full-height slate columns behind steps 1, 2, 5, 9 and 13, photographed on the hardware">
 </figure>
 
-*Duty on the chord from [Trigs](/documentation/MSEQ/trigs). A baseline of 5 with step 1 pushed up to 8,
-step 9 raised to 6, and steps 5 and 13 pulled down.*
+*A baseline of 5 with step 1 pushed up to 8, step 9 raised to 6, and steps 5
+and 13 pulled down.*
+
+Duty is how long each step's note lasts. Each row is a note length, from a
+`1/64` at the bottom to a `1/8` at the top, and 5, a 16th, is the neutral one:
+the note fills its step. The [value reference](#value-reference) lists every
+length.
+
+The duty knob, the top knob in the sequencer's column on the LaunchControl,
+makes every note longer or shorter together. A [duty arp](/documentation/MSEQ/velo-duty-arps)
+moves each length up or down the list instead, one length per value away from 5.
+
+Hold SHIFT and the grid shows the step's [ratchet](/documentation/MSEQ/ratchets) instead. Press a
+pad to set one, and press the lit pad again to clear it. Hold SHIFT + REC ARM
+and press a row to give every step the same ratchet.
+
+---
+
+## Velocity
 
 <figure class="fig-pair">
 <input type="radio" name="velo-01-accents" id="velo-01-accents-webapp" class="pick-webapp" checked>
@@ -56,51 +74,22 @@ step 9 raised to 6, and steps 5 and 13 pulled down.*
 <img class="shot-hardware" src="/assets/mseq/hardware/velo-01-accents.jpg" alt="A velocity grid with one lit pad per step, mostly at height 6, red at height 8 on step 1, periwinkle pads stepping down to 5 on step 5 and 4 on step 9, and a deep blue pad at height 3 on step 13, photographed on the hardware">
 </figure>
 
-*Velocity on the same four hits, and the same layout. An accent of 8 on step 1, then a
-descent to 3 by step 13. That sequencer's velocity knob, the middle knob row on the
-LaunchControl, moves all of it together.*
+*An accent of 8 on step 1, then a descent to 3 by step 13.*
+
+Velocity is how hard each step's note hits. Each row is a percentage of the
+velocity set by the sequencer's velocity knob, the middle knob in its column, so
+turning the knob moves the whole shape together. 8 plays at the knob's full
+velocity, and 1 at 8% of it.
+
+A [velocity arp](/documentation/MSEQ/velo-duty-arps) scales the result again, the same way
+the knob does.
+
+Hold SHIFT and the grid shows each step's ratchet velocity profile, how the
+ratchet's hits rise or fall (see [Ratchets](/documentation/MSEQ/ratchets)).
 
 ---
 
-## What a value means
-
-Every step holds a value from 1, on the bottom row, to 8, on the top row, and that
-number is never the velocity or the note length the MSEQ sends. What it means
-depends on which view you are in, because the three views measure three
-different things. The value in bold is the neutral one.
-
-| Value | Duty (note length) | Velocity (share of the knob) | Accent (multiplier) |
-|-------|--------------------|------------------------------|---------------------|
-| 1 (bottom) | `1/64` | 8% | 0.80x |
-| 2 | `1/32` | 14% | 0.85x |
-| 3 | `1/16T` | 29% | 0.95x |
-| 4 | `1/32.` | 43% | **1.00x** |
-| 5 | **`1/16`** | 57% | 1.05x |
-| 6 | `1/8T` | 71% | 1.10x |
-| 7 | `1/16.` | 86% | 1.15x |
-| 8 (top) | `1/8` | **100%** | 1.20x |
-
-The duty lengths here are named at the Full clock division, where one step is a
-16th. On a slower or faster sequencer they scale with the step: at Half, `1/16`
-lasts a whole Half step, an 8th. See
-[Arp curves](/documentation/MSEQ/arp-curves#the-note-length-curve).
-
-A value of 1 is never silence. On velocity it is the quietest value the MSEQ sends, and on duty
-it is the shortest note rather than no note. To stop a step firing, turn its trig off.
-
----
-
-## What acts on it
-
-For the velocity and duty step views, the duty knob (top row) and velocity knob (middle
-row) on the LaunchControl, in that sequencer's column, scale the value you set on the
-grid.
-
-The TR-8 accent is a velocity modifier across the whole kit. A synth row carries its own
-velocity, but the TR-8 holds one accent value per step, shared by every voice, so it
-lifts or drops everything firing on that step together. That is the 0.80x to 1.20x in
-the table. The top knob row of its column sets how much of that spread applies, so with
-it turned down the accent values stop doing anything.
+## Accent
 
 <figure class="fig-pair">
 <input type="radio" name="tr8-accent" id="tr8-accent-webapp" class="pick-webapp" checked>
@@ -111,21 +100,38 @@ it turned down the accent values stop doing anything.
 <img class="shot-hardware" src="/assets/mseq/hardware/tr8-accent.jpg" alt="A TR-8 accent grid: most steps show a mustard pad at height 4, steps 3 and 11 sit higher in orange, steps 1 and 16 higher again in dark red, and nine of the sixteen columns are shaded slate behind the contour, photographed on the hardware">
 </figure>
 
-*TR-8 accent on a busy kit. A baseline of 4, lifted to 6 on steps 3 and 11 and to 7 at
-each end. Nine columns are slate, because on a drum pattern most steps carry a trig
+*A baseline of 4, lifted to 6 on steps 3 and 11 and to 7 at each end. Nine
+columns are slate, because on a drum pattern most steps carry a trig
 somewhere.*
 
-Arps act on your shape as well, and the two kinds act differently. A velocity arp scales the
-value you set, the same way the velocity knob does. A velocity arp of 1, on the default curve, is
-the one place a value does silence a step, as a real rest. A duty arp does not scale at all: it
-moves the length you drew up or down the
-[list of note lengths](/documentation/MSEQ/arp-curves#the-note-length-curve). At 5 it leaves your step
-alone, each value above 5 makes the note one length longer, and each value below 5 one
-shorter.
-[Velocity and duty arps](/documentation/MSEQ/velo-duty-arps) covers both.
+The drum sequencer has no per-voice velocity view. Instead it has one accent
+value per step, shared by the whole kit, so an accent lifts or drops every drum
+playing on that step together. 4 leaves the step as it is, and the range runs
+from 0.80x at the bottom to 1.20x at the top.
 
-The note-length curve is per sequencer and you can edit it, so the duty column
-shows the default. The velocity column and the accent spread are fixed. See
-[Arp curves](/documentation/MSEQ/arp-curves).
+The accent knob, the top knob in column 5, sets how much the accent counts.
+Turned fully down, the accent does nothing. The drum velocity arps share that
+knob with it (see [Velocity and duty arps](/documentation/MSEQ/velo-duty-arps#tr-8-velocity-arp)).
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><strong>Step values</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/ratchets">Ratchets</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>
+---
+
+## Value reference
+
+What each row means in each view. The neutral value is in bold.
+
+| Value | Duty (note length) | Velocity (share of the knob) | Accent (multiplier) |
+|-------|--------------------|------------------------------|---------------------|
+| 8 | `1/8` | **100%** | 1.20x |
+| 7 | `1/16.` | 86% | 1.15x |
+| 6 | `1/8T` | 71% | 1.10x |
+| 5 | **`1/16`** | 57% | 1.05x |
+| 4 | `1/32.` | 43% | **1.00x** |
+| 3 | `1/16T` | 29% | 0.95x |
+| 2 | `1/32` | 14% | 0.85x |
+| 1 | `1/64` | 8% | 0.80x |
+
+The duty lengths are named at the Full clock division, where one step is a
+16th. On a slower or faster sequencer they stretch or shrink with the step: at
+Half, a 5 lasts a whole Half step, an 8th.
+
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><strong>Per-step sequencing views</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/ratchets">Ratchets</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

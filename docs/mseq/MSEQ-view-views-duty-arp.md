@@ -22,7 +22,7 @@ note lengths from `1/64` to `1/1`: 0 is four lengths shorter, 4 is no change,
 
 ## Layout
 
-<img src="/assets/mseq/pad-map-06-duty-arp.svg" alt="Pad map of the duty arp view from a capture. The LHS LP has one arp per row with columns as arp steps 1 to 8: rows 1, 3 and 5 hold runs of three, five and two steps with a white playing step at the start, and the other rows a single step. The RHS LP shows the selected row&#x27;s values, one pad per arp step at its value&#x27;s height, with slate pads for steps past the arp length" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/pad-map-06-duty-arp.svg" alt="Pad map of the duty arp view from a capture. The LHS LP has one arp per row with columns as arp steps 1 to 8: rows 1, 3 and 5 hold runs of three, five and two steps with a white playing step at the start, and the other rows a single step. The RHS LP shows the selected row&#x27;s values, one pad per arp step at its value&#x27;s height, with slate pads for steps past the arp length. Step 4 of row 3 is a random step, captured on the random beat: its LHS pad is dark, and on the RHS its centre value is lit with the next value flashing one row above, both outlined" style="display:block;margin-inline:auto">
 
 ## Interaction
 

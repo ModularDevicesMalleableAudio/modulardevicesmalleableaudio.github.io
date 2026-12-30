@@ -19,7 +19,7 @@ values, independent length per row), instead of a fixed per-step value.
 
 ## Layout
 
-<img src="/assets/mseq/pad-map-07-velo-arp.svg" alt="Pad map of the velocity arp view from a capture, laid out like the duty arp: one arp per row on the LHS LP with a white playing step, and the selected row&#x27;s values on the RHS LP, one pad per arp step at its value&#x27;s height, slate past the arp length" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/pad-map-07-velo-arp.svg" alt="Pad map of the velocity arp view from a capture, laid out like the duty arp: one arp per row on the LHS LP with a white playing step, and the selected row&#x27;s values on the RHS LP, one pad per arp step at its value&#x27;s height, slate past the arp length. Step 2 of row 3 is a random step, captured on the random beat: its LHS pad is dark, and on the RHS its centre value is lit with the next value flashing one row below, both outlined" style="display:block;margin-inline:auto">
 
 ## Interaction
 

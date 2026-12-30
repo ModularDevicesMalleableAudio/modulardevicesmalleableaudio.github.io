@@ -20,7 +20,17 @@ and chord-progression load/save pads.
 
 ## Layout
 
-<img src="/assets/mseq/pad-map-28-io.svg" alt="Pad map of the IO view from a capture. Row 8 is the live row: one pad per sequencer, 1 to 7 on the LHS LP and 9 to 15 on the RHS LP, white for unmuted. Rows 1 to 7 are session slots, with blue pads for saved sequencers. Outlined regions mark the undo and redo pad at LHS row 8, column 8, the whole-session column below it, the live chord progression at RHS row 8, column 8 and the saved chord progressions below it, and, in the round buttons to the right, the cloud-sync button on row 8 and the page indicator below it" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/pad-map-28-io.svg" alt="Pad map of the IO view from a capture of the rig. Row 8 is the live row: one pad per sequencer, 1 to 7 on the LHS LP and 9 to 15 on the RHS LP; here only sequencer 6 is lit, slate because it is muted but holds data. Rows 1 to 7 are session slots, with deep blue pads for saved sequencers on rows 1, 2, 3, 6 and 7 and warm white session pads in LHS column 8 on those rows. Outlined regions mark the undo and redo pad at LHS row 8, column 8 (mustard: undo available), the whole-session column below it, the live chord progression at RHS row 8, column 8 and the saved chord progressions below it in magenta, and, in the round buttons to the right, the cloud-sync button on row 8 and the page indicator below it" style="display:block;margin-inline:auto">
+
+Holding SHIFT arms a save on every session pad (column 8), empty slots
+included, and SHIFT + MUTE arms an initialise on the same pads in tan:
+
+<img src="/assets/mseq/pad-map-28-io-shift.svg" alt="Pad map of the IO view from a capture of the rig while SHIFT is held. Column 8 of the LHS LP is bright red on all seven session rows, every slot armed for a save. The rest of the grid is unchanged: deep blue saved sequencers on rows 1, 2, 3, 6 and 7, magenta chord progressions in RHS column 8, a slate live pad for sequencer 6, which is muted but holds data, and the mustard undo pad. A key adds that SHIFT + MUTE paints the same pads tan" style="display:block;margin-inline:auto">
+
+Holding REC ARM previews a cue: every pad a press could cue to the next bar 1
+turns slate, and pads with nothing to load stay dark:
+
+<img src="/assets/mseq/pad-map-28-io-rec-arm.svg" alt="Pad map of the IO view from a capture of the rig while REC ARM is held. Every saved sequencer pad, every session pad in LHS column 8 on an occupied row, every chord progression in RHS column 8, the live chord progression and the undo pad are slate (sequencer 6&#x27;s live pad is slate anyway: it is muted but holds data). Rows 4 and 5, which are empty, stay dark" style="display:block;margin-inline:auto">
 
 ## Interaction
 

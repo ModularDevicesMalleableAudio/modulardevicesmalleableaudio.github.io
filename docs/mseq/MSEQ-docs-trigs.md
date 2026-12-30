@@ -12,22 +12,19 @@ permalink: /documentation/MSEQ/trigs
 
 <h1>Trigs</h1>
 
-The trig view is the default view for every sequencer. It is the central editing surface: here you write which steps fire, set percentage chance, write mod trigs and sustains, and set per-row play modes.
+The trig view is where you write a sequencer's pattern: which steps play MIDI notes, how often they play, how long they hold, and how each row behaves. It is the default view for every sequencer.
 
-<nav class="docs-contents" aria-label="On this page"><b>On this page:</b> <a href="#what-you-see">What you see</a><span class="sep" aria-hidden="true"> · </span><a href="#trig-status-colours">Trig status colours</a><span class="sep" aria-hidden="true"> · </span><a href="#editing-steps-steps-116">Editing steps (steps 1–16)</a><span class="sep" aria-hidden="true"> · </span><a href="#sustain">Sustain</a><span class="sep" aria-hidden="true"> · </span><a href="#row-mode-column-9-on-lhs">Row mode (column 9 on LHS)</a><span class="sep" aria-hidden="true"> · </span><a href="#reset-and-randomise-shift--mute--shift--solo">Reset and randomise (SHIFT + MUTE / SHIFT + SOLO)</a></nav>
+<nav class="docs-contents" aria-label="On this page"><b>On this page:</b> <a href="#what-you-see">What you see</a><span class="sep" aria-hidden="true"> · </span><a href="#trig-status-colours">Trig status colours</a><span class="sep" aria-hidden="true"> · </span><a href="#editing-steps-steps-116">Editing steps (steps 1–16)</a><span class="sep" aria-hidden="true"> · </span><a href="#sustain">Sustain</a><span class="sep" aria-hidden="true"> · </span><a href="#row-mutes">Row mutes</a><span class="sep" aria-hidden="true"> · </span><a href="#reset-and-randomise-shift--mute--shift--solo">Reset and randomise (SHIFT + MUTE / SHIFT + SOLO)</a></nav>
 
 ---
 
 ## What you see
 
-The grid is 8 rows × 16 steps. Each Launchpad shows half the grid:
+Every sequencer in the MSEQ is a grid of 16 steps by 8 notes. The steps run left to right. Each row is a note, lowest at the bottom and highest at the top, so a trig plays that row's note on that step. By default the eight rows form a scale in the current key. You choose the key on [Key and following](/documentation/MSEQ/chords-and-scales), and give each row a different note, or a whole pattern of notes, on [Note arps](/documentation/MSEQ/note-arp). On the drum sequencer each row is a drum voice instead (see [Drum views](/documentation/MSEQ/drums)).
 
-- **LHS LP** (LP1 for P1, LP3 for P2): columns 1–8 = steps 1–8. Column 9 (rightmost LP button on each row) = row mode toggle.
-- **RHS LP** (LP2 for P1, LP4 for P2): columns 1–8 = steps 9–16.
+Your pair of Launchpads shows the whole grid side by side: steps 1–8 on the left, steps 9–16 on the right. The round buttons down the right edge of the left Launchpad are the row mutes, one per row (see [Row mutes](#row-mutes)).
 
-Rows are numbered **1 at the bottom of the pad up to 8 at the top**. The manual counts them that way everywhere, so row 1 is always the bottom row you are looking at, whichever view you are in.
-
-The trig view is per-sequencer: selecting a different sequencer (top-bar buttons) switches your own two pads to that sequencer's trig grid. The other player's pads do not move, and nothing you hear changes: selection decides what you are looking at and editing, not what plays.
+The MSEQ is built for two players, each with their own pair of Launchpads. The two pairs are two views into the same sequencers: you can both work on one sequencer at once, or each pick a different one. Pressing a sequencer button along the top changes what your own Launchpads show and edit. It doesn't change what the other player sees, or what plays.
 
 ---
 
@@ -38,25 +35,25 @@ Each step in the grid shows one of the following states:
 | Status | Colour | Description |
 |--------|--------|-------------|
 | Off | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#000000;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Unlit | Step is silent |
-| On | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Teal-green | A plain trig: fires on every pass |
-| Percentage chance | <span style="display:inline-flex;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#11a40e"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#30ec15"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#81ff55"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#9efe9e"></span></span>Green (4 shades) | Fires at the sequencer's percentage chance |
+| On | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Teal-green | A plain trig: plays on every pass |
+| Percentage chance | <span style="display:inline-flex;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#11a40e"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#30ec15"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#81ff55"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#9efe9e"></span></span>Green (4 shades) | Plays at the sequencer's percentage chance |
 | Trig mute | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#967562;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Tan | Silent, even where a Euclidean pattern would fill the step |
-| 1:2 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Pale pink | Fires on the 1st of every 2 passes: 1, 3, 5 … 15 |
-| 2:2 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e7d8fd;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Pale lilac | Fires on the 2nd of every 2 passes: 2, 4, 6 … 16 |
-| 4:4 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#77c5ff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Light blue | Fires on the 4th of every 4 passes: 4, 8, 12, 16 |
-| 8:8 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#609dff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Mid blue | Fires on the 8th of every 8 passes: 8 and 16 |
-| 16:16 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#013ac0;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Deep blue | Fires on pass 16 only |
-| Not 4:4 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#c29d0d;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Mustard | Fires on every pass **except** 4, 8, 12, 16 |
-| Not 8:8 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#822c08;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Dark orange-brown | Fires on every pass **except** 8 and 16 |
-| Not 16:16 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#820610;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Dark red | Fires on every pass **except** 16 |
+| 1:2 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Pale pink | Plays on the 1st of every 2 passes: 1, 3, 5 … 15 |
+| 2:2 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e7d8fd;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Pale lilac | Plays on the 2nd of every 2 passes: 2, 4, 6 … 16 |
+| 4:4 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#77c5ff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Light blue | Plays on the 4th of every 4 passes: 4, 8, 12, 16 |
+| 8:8 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#609dff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Mid blue | Plays on the 8th of every 8 passes: 8 and 16 |
+| 16:16 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#013ac0;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Deep blue | Plays on pass 16 only |
+| Not 4:4 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#c29d0d;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Mustard | Plays on every pass **except** 4, 8, 12, 16 |
+| Not 8:8 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#822c08;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Dark orange-brown | Plays on every pass **except** 8 and 16 |
+| Not 16:16 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#820610;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Dark red | Plays on every pass **except** 16 |
 | Sustain start | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#afc709;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Yellow-green | First step of a sustained note |
 | Sustain hold | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#435d7c;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Slate grey | The rest of a sustained note |
 
-The five ratios are the **mod trigs**: A:B fires on pass A of every B. They
+The five ratios are the **mod trigs**: A:B plays on pass A of every B. They
 read as a run: pink, lilac, then three deepening blues. Their inverses, Not 4:4,
 Not 8:8 and Not 16:16, read as a warm run: mustard, dark orange, dark red.
 
-> A pass is one time through the sequencer's pattern: one bar at Full, two bars at Half, half a bar at Triplet full (see [Clock division](/documentation/MSEQ/clock#clock-division)). Mod trigs and their inverses count passes from Start, 1 to 16 and round again, so a 1:2 trig on a Half sequencer fires on every other two-bar pass. The 16-pass cycle lasts as long as 16 of the sequencer's patterns: 16 bars at Full, 64 at Quarter, 96 at Dotted quarter, so a 16:16 trig on a slow division is a rare event.
+> A pass is one time through the sequencer's pattern: one bar at Full, two bars at Half, half a bar at Triplet full (see [Clock division](/documentation/MSEQ/clock#clock-division)). Mod trigs and their inverses count passes from Start, 1 to 16 and round again, so a 1:2 trig on a Half sequencer plays on every other two-bar pass. The 16-pass cycle lasts as long as 16 of the sequencer's patterns: 16 bars at Full, 64 at Quarter, 96 at Dotted quarter, so a 16:16 trig on a slow division is a rare event.
 
 ### Percentage chance shading
 
@@ -64,14 +61,14 @@ Percentage-chance steps change colour based on the per-sequencer chance threshol
 
 | Chance value | Appearance |
 |-------------|------------|
-| 0% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#967562;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Looks like a trig mute (never fires) |
+| 0% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#967562;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Looks like a trig mute (never plays) |
 | 1–12% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#11a40e;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Deepest green |
 | 13–25% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#30ec15;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Green |
 | 26–65% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#81ff55;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Light green |
 | 66–95% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#9efe9e;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Palest green |
-| 96–100% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Looks like a plain trig (essentially always fires) |
+| 96–100% | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Looks like a plain trig (essentially always plays) |
 
-The deeper the green, the less likely the step is to fire.
+The deeper the green, the less likely the step is to play.
 
 ### Euclidean overlay
 
@@ -85,7 +82,7 @@ When the sequencer's sequencer mute state is `MUTED` or any autodrop variant, th
 
 ## Editing steps (steps 1–16)
 
-Press any step pad in columns 1–8 (LHS for steps 1–8, RHS for steps 9–16). The result depends on the LC modifier held at the moment of the press:
+Press any step pad. What the press does depends on the LC modifier you hold:
 
 | LC modifier | Action |
 |-------------|--------|
@@ -110,7 +107,7 @@ these presses change what happens to one:
   as it was before the first tap. On a synth this strips the whole step.
 - **MUTE + press a parked trig** to turn it Off and delete its ratchet (on a synth, only
   once no other row plays the step).
-- **Any other gesture that turns off the last trig firing on a step** (SHIFT, MUTE on a
+- **Any other gesture that turns off the last trig playing on a step** (SHIFT, MUTE on a
   % or mod trig, the REC ARM and 8A + 8B cycles) deletes its ratchet.
 - **SHIFT + MUTE** (reset a row) deletes the ratchet on the step you press, and only that
   one. Randomising a row leaves ratchets alone.
@@ -140,9 +137,9 @@ The sustain region wraps across bar boundaries: if start = 14 and end = 3, steps
 
 ---
 
-## Row mode (column 9 on LHS)
+## Row mutes
 
-The rightmost button on each row of the LHS LP sets the **row play mode** for that row. The action depends on the LC modifier held:
+The round button at the right-hand end of each row on your left Launchpad is that row's **row mute**. As well as muted and unmuted, a row can drone or play legato. What a press does depends on the LC modifier held:
 
 | LC modifier | Action |
 |-------------|--------|
@@ -160,12 +157,12 @@ row playing as it already was, which is the quick way out if you change your
 mind. Sequencer mutes are the more immediate layer: theirs also get a chance at
 bar 9 (see [Mutes and row states](/documentation/MSEQ/mutes)).
 
-**Row play modes:** column 9 is a round button, so its colours are shown round
-here to separate them from the square step pads above.
+**Row mute states:** the row mutes are round buttons, so their colours are shown
+round here to separate them from the square step pads above.
 
 | Row state | Button | Behaviour |
 |-----------|--------|-----------|
-| Muted | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#000000;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>Unlit | Row is silent; no notes fire |
+| Muted | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#000000;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>Unlit | Row is silent; no notes play |
 | Cued to unmute | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#435d7c;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>Slate | Muted, with an unmute waiting for the next boundary |
 | Unmuted | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#d0914a;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>Orange | Normal step playback |
 | Drone | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>Teal-green | A single note starts on entering Drone, on the note the row would play then, and holds until Drone exits |
@@ -180,7 +177,7 @@ and a row that is unmuted and cued to mute flashes orange and unlit.
 
 See [Mutes and row states](/documentation/MSEQ/mutes) for the full cued-state transition table and LED colours on the LP for row mute states.
 
-> **Note on Sequencer 13 / TR-8, row 1 (the bottom row), column 9 (LHS only):** This position is the Boom-TSK toggle. Pressing it drops the whole kit to a fixed kick-and-offbeat-hat pattern, muting every other TR-8 row on both the main and alt views; pressing it again silences it. This special case overrides the normal row-mode logic (see [Boom-tsk](/documentation/MSEQ/boom-tsk)).
+> **On the drum sequencer, the bottom row's row mute is the Boom-TSK toggle.** Pressing it drops the whole kit to a fixed kick-and-offbeat-hat pattern, muting every other TR-8 row on both the main and alt views; pressing it again silences it. This special case overrides the normal row-mute logic (see [Boom-tsk](/documentation/MSEQ/boom-tsk)).
 
 ---
 

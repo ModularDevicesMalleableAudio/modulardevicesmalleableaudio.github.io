@@ -22,6 +22,8 @@ slot 5, each fixed to its kit.
 
 <img src="/assets/mseq/pad-map-22-tr8-ratchet-velo.svg" alt="Pad map of the TR-8 ratchet velocity view for the main kit with an example state, laid out like the ratchet view: voices on the rows, slate trigs, profile colours on ratcheted pads and a dimmed pad where a profile has no ratchet. The round buttons to the right are outlined as the profile palette, with the brush on row 3 white. A key names the profile colours" style="display:block;margin-inline:auto">
 
+Ratchet velocity (Alt) has the same layout with the alt kit's voices, rows 1 to 8: RS2, RS1, CP2, CP1, CH, OH, CC, RC. Its row 1 is an ordinary rimshot row, not boom-tsk.
+
 ## Interaction
 
 Rows are the voices of the view's kit, columns are steps, each row read at

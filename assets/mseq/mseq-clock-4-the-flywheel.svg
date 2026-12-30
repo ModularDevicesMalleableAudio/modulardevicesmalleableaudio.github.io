@@ -27,7 +27,7 @@
 <text x="32" y="413" class="h" fill="#5ba711">3 · adjust the next wait, a little</text>
 <text x="32" y="434" class="i" fill="#5ba711" xml:space="preserve">delay  = rate − 0.1 × error, capped at ±1 ms per tick</text>
 <text x="32" y="451" class="i" fill="#5ba711">pd.Clock waits that long, then bangs counter 0 143.</text>
-<text x="32" y="468" class="t">MSEQ's own clock decides when every step fires; Ableton only ever</text>
+<text x="32" y="468" class="t">MSEQ's own clock decides when every step plays; Ableton only ever</text>
 <text x="32" y="485" class="t">nudges its speed. Delivery noise cannot reach the notes directly.</text>
 <path d="M638,446 L658,446 L658,298.5 L643,298.5" fill="none" stroke="#5ba711" stroke-width="1"/>
 <path d="M643,295 L638,298.5 L643,302 z" fill="#5ba711"/>

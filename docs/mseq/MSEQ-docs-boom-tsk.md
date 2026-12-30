@@ -28,7 +28,7 @@ Both sounds play from one row: the bottom row of the main TR-8 view, which shows
 - **Boom** plays a kick on every quarter beat: steps 1, 5, 9 and 13 (the "boom" backbone).
 - **Tsk** plays a closed hat on the off-eighths: steps 3, 7, 11 and 15 (the "tsk" backbone).
 
-Boom-tsk hits always play at the same fixed velocity, ignore Euclidean overlays, do not advance velocity arps and fire no CC arps. The row therefore plays exactly the same way every time, whatever you have set up on it elsewhere.
+Boom-tsk hits always play at the same fixed velocity, ignore Euclidean overlays, do not advance velocity arps and play no CC arps. The row therefore plays exactly the same way every time, whatever you have set up on it elsewhere.
 
 The row does not respond to the regular trig grid, accents, Euclidean overlay, rotation, mod trigs, sustain, velocity arp, or CC arp: the pattern, notes, and velocity are hard-wired. There is no editable per-step content for boom-tsk; it is on or off.
 
@@ -62,7 +62,7 @@ Boom-tsk is toggled from the **TR-8 main view (sequencer 13)**, **bottom Launchp
 1. Every other row of the kit goes muted, on both the main and the alt view.
 2. The boom-tsk row on the main view comes unmuted. It is the only row left playing.
 3. `channel_mutes[12]` (sequencer 13) is force-unmuted so the sequencer can sound even if it was sequencer-muted before activation.
-4. Boom and tsk start firing at their fixed velocity, with no Euclidean, velocity-arp or CC-arp influence.
+4. Boom and tsk start playing at their fixed velocity, with no Euclidean, velocity-arp or CC-arp influence.
 
 Activation writes no pattern or note data anywhere: the fixed pattern is always there, and unmuting the boom-tsk row switches it on. The other rows are muted outright rather than cued, so nothing creeps back in at the next bar boundary while boom-tsk is running.
 

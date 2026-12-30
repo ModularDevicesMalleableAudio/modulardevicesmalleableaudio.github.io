@@ -22,6 +22,8 @@ to step duration. Speed (FULL / HALF / QUARTER) and division type
 
 <img src="/assets/mseq/pad-map-14-clock-div.svg" alt="Pad map of the clock division view from a capture of the rig, every sequencer on full speed and sixteenths. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 12 on the RHS LP. Rows 8, 7 and 6 are full, half and quarter speed, and row 8 lights in each sequencer&#x27;s colour; rows 3, 2 and 1 are triplets, sixteenths and dotted, and row 2 lights in the sixteenths colour, which the webapp draws as its white step overlay. Rows 4 and 5 stay dark, and unselected options are slate. Column 8 on each LP is outlined as the legend, and RHS columns 5 to 7, sequencers 13 to 15, are outlined as fixed and dark" style="display:block;margin-inline:auto">
 
+A change you press is pending until the swap lands: the new option's pad blinks in that option's legend colour while the current one stays lit. The figure shows no pending change.
+
 ## Interaction
 
 One column per sequencer (LHS cols 1–7 = sequencers 1–7, RHS cols 1–4 = sequencers

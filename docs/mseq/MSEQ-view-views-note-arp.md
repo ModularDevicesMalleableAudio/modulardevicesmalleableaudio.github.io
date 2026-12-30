@@ -20,7 +20,7 @@ slot on the LHS overview, then write a pitch from the RHS keyboard.
 
 ## Layout
 
-<img src="/assets/mseq/pad-map-08-note-arp.svg" alt="Pad map of the note arp view from a capture. The LHS LP has one arp per row, columns as arp steps 1 to 8, with lit steps coloured by position from red through orange and yellow to green and labelled with their notes: every row has a red first step, and rows 1, 3 and 5 hold runs of three, five and two steps. The RHS LP is the keyboard for the selected slot, every pad labelled with its note from C3 at the bottom left to A#6 near the top right, with slate pads marking the root in each octave" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/pad-map-08-note-arp.svg" alt="Pad map of the note arp view from a capture. The LHS LP has one arp per row, columns as arp steps 1 to 8, with lit steps coloured by position from red through orange and yellow to green and labelled with their notes: every row has a red first step, and rows 1, 3 and 5 hold runs of three, five and two steps. The RHS LP is the keyboard for the selected slot, every pad labelled with its note from C3 at the bottom left to A#6 near the top right, with slate pads marking the root in each octave; the selected row&#x27;s five notes, D#3 to A#3, light on its bottom row in their step colours. Row 3, step 2 is selected and is a random step, captured on the random beat: its LHS pad is dark, and on the keyboard the next note it plays, G3, flashes in that step&#x27;s colour, both outlined" style="display:block;margin-inline:auto">
 
 ## Interaction
 

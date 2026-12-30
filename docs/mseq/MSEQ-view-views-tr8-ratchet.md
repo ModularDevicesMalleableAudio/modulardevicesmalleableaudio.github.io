@@ -23,6 +23,8 @@ not change what it shows.
 
 <img src="/assets/mseq/pad-map-21-tr8-ratchet.svg" alt="Pad map of the TR-8 ratchet view for the main kit with an example state. Rows are bracketed as voices: boom-tsk (dark) on row 1, then BD2, BD1, SD2, SD1, LT, MT and HT on row 8. Slate pads are the voices&#x27; trigs; coloured pads are ratchets in their row colour, with pale blue roll tails after the Stutter on HT and the Roll on SD1, and one tan ratchet that will not play. The round buttons to the right are outlined as the ratchet palette, each disc in its ratchet&#x27;s colour, with the brush on row 2 white. A key names the ratchet colours" style="display:block;margin-inline:auto">
 
+Ratchet (Alt) has the same layout with the alt kit's voices, rows 1 to 8: RS2, RS1, CP2, CP1, CH, OH, CC, RC. Its row 1 is an ordinary rimshot row, not boom-tsk.
+
 ## Interaction
 
 Rows are the voices of the view's kit, columns are steps (LHS = 1–8,
