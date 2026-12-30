@@ -206,7 +206,7 @@ mid-set:
 
 The arrows are the same two LaunchControl buttons that rotate a trig pattern
 everywhere else. The IO and peer views are the two exceptions where they page the
-catalog instead (see [pattern-rotation.md](/documentation/MSEQ/rotation)).
+catalog instead (see [Pattern rotation](/documentation/MSEQ/rotation)).
 
 There is **one** step of undo and one of redo, and they are mutually exclusive:
 after you undo, the pad offers redo, and after you load something new, it offers
@@ -228,16 +228,32 @@ Setting sync up is a one-time job on the box, described in
 ## Landing a load on the bar
 
 Loading mid-bar is usually not what you want. Hold **REC ARM** while making any
-load gesture and it becomes a **cue**: nothing happens until the next bar
-boundary, and then the whole thing lands at once. Arming a second cue replaces
-the first rather than queueing behind it.
+load gesture and it becomes a **cue**: nothing happens until bar 1 of the next
+16-bar cycle, and then the whole thing lands at once, the same point where cued
+mutes land. A cue you arm during bar 1 waits for the next cycle. Arming a second
+cue replaces the first rather than queueing behind it.
 
 While a cue is pending, the pads that would fire show the cue colour, so you can
 see what is about to happen. If you change your mind, arm something else.
 
-One safeguard worth knowing: a cue needs a running transport to find the bar
-edge. If the transport stops while a cue is waiting, MSEQ gives it **four
-seconds** and then fires it immediately rather than leaving it stuck.
+With the transport stopped there is no bar to wait for: a cue you arm lands
+at once, and so does one that is still waiting when you press Stop.
+
+### Clock divisions and chord rates
+
+With the transport running, a load, an undo, a redo or an initialise that
+changes a sequencer's [clock division](/documentation/MSEQ/clock#clock-division) or
+[chord clock division](/documentation/MSEQ/chords-and-scales#chord-clock-division) lands it on
+the same rule as a press on those views. The new material plays at once, at the
+old division, until the two divisions next start their patterns together; the
+pending division blinks on the clock division view until then. A new chord rate
+takes over at its own next chord change. A cued load lands on bar 1, which is a
+step 1 for every division except the dotted ones and a chord change for every
+rate, so a cued load usually switches everything on the bar. With the transport
+stopped, everything lands at once.
+
+A session saved while a division change was pending loads with the division it
+was playing. A chord rate still blinking when you save isn't saved at all.
 
 ---
 

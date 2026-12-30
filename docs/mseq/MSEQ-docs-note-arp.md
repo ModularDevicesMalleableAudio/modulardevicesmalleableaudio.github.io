@@ -24,7 +24,10 @@ scale. From here you can take that in three directions:
 - **Sequence beyond eight notes.** The pattern advances on triggers, not on the
   clock, so a three-note pattern against four trigs takes three bars to come
   back round. Lengths that don't divide into each other give you lines that
-  take a long time to repeat.
+  take a long time to repeat. A trig that doesn't play (a percentage chance
+  that misses, a mod trig on its off pass) doesn't move the pattern on, so the
+  arp drifts against the octave sequence and the chord progression. Only Start
+  sends it back to its first note; a clock division change doesn't.
 - **Pick a different eight notes.** Leave every row at one note and change
   that note, and the sequencer plays whatever eight pitches you choose instead
   of the scale.
@@ -38,7 +41,8 @@ scale. From here you can take that in three directions:
 The pattern overview. Each row shows the length of that row's note pattern,
 one lit pad per step. Each step has its own colour, and the same colours mark
 that step's note on the right hand Launchpad, so you can also see the shape of
-the pattern at a glance.
+the pattern at a glance. A [random step](#random-steps) goes dark twice in
+quick succession every 1.2 seconds.
 
 ### Right hand Launchpad
 
@@ -51,6 +55,11 @@ each row of the pad starting a fourth above the row below. The keyboard covers
 four octaves, and the slate-grey pads mark the root notes so you always have
 landmarks. The top-right pad is the rest pad: a step set to rest shows in
 beige, on both Launchpads.
+
+A random step keeps its centre pad lit in the step's colour, and the note it
+plays next lights up twice in quick succession every 1.2 seconds, on the copy
+of that note nearest the centre pad. When the next note is the centre itself,
+the centre pad goes dark on those two beats instead.
 
 <figure class="fig-pair">
 <input type="radio" name="note-arp-01-lengths" id="note-arp-01-lengths-webapp" class="pick-webapp" checked>
@@ -83,6 +92,29 @@ Editing takes two presses, one on each Launchpad:
 1. **Press a pad on the LHS LP** to select that position in the note pattern.
 2. **Press a pad on the RHS LP** to select the note for that position in the
    note pattern. Press the top-right pad instead and you get a **rest**.
+
+---
+
+## Random steps
+
+A random step plays a different note each time the pattern reaches it: a
+wandering melody around the note you pressed, its **centre**. Each pass moves
+the note a few scale steps up or down from the last one, and pulls it back
+towards the centre the further it strays. It stays in the scale, within an
+octave of the centre, and never rests.
+
+- **Hold SHIFT and press a pad on the RHS LP** to make the selected step
+  random around that note. SHIFT on the lit centre pad turns it back into a
+  fixed note. SHIFT on another copy of the same note keeps it random and moves
+  the centre pad there; SHIFT on a different note moves the centre to it.
+- SHIFT on the rest pad writes a plain rest: you can't make a rest random.
+- A plain press always writes a fixed note.
+
+The percentage chance knob does not change how far notes wander. The MSEQ
+picks a step's next note as the pattern moves off it, a whole pass ahead,
+which is what the RHS LP shows. Stop, and loading or resetting a session, put
+every random step back on its centre for its next play. A preset figure, or a
+reset from column 1, replaces random steps with fixed notes.
 
 ---
 

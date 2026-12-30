@@ -33,7 +33,7 @@ it's definitely better if you do.
 - **Two players**: the same again, so four Launchpads and two LaunchControls
 - **No Novation gear at all**: just the Pi and a MIDI interface. A phone,
   tablet or laptop on your WiFi takes the place of a player's Launchpads and
-  LaunchControl through the webapp (see [webapp.md](/documentation/MSEQ/webapp))
+  LaunchControl through the webapp (see [Playing from the browser](/documentation/MSEQ/webapp))
 
 ---
 
@@ -86,8 +86,8 @@ back online.
 
 ## Where to go next
 
-- [setup-debugging.md](/documentation/MSEQ/setup-debugging): services, logs, backups, updates, and what to do when something is wrong
-- [webapp.md](/documentation/MSEQ/webapp): playing from a browser, with or without the Novation controllers
+- [Setup debugging](/documentation/MSEQ/setup-debugging): services, logs, backups, updates, and what to do when something is wrong
+- [Playing from the browser](/documentation/MSEQ/webapp): playing from a browser, with or without the Novation controllers
 - [Overview](/documentation/MSEQ/manual): what the MSEQ is and how it's laid out
 - [Selecting sequencers and views](/documentation/MSEQ/selection): your first press
 - [Trigs](/documentation/MSEQ/trigs): writing a pattern

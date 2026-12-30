@@ -16,8 +16,12 @@ permalink: /documentation/MSEQ/views/cc-slew
 
 Interpolate outgoing CC values between successive arp steps so filter
 sweeps glide instead of stepping. Each sequencer has one slew state:
-off, manual time-constant 1–8 (20 ms – 2 s), or **auto** (tracks one
-sequencer step at the live BPM and clock division).
+off, manual time-constant 1–8 (20 ms – 2 s), or **auto** (glides to the
+sequencer's next note, at the live BPM and clock division).
+
+## Layout
+
+<img src="/assets/mseq/pad-map-20-cc-slew.svg" alt="Pad map of the CC slew view with an example state. Only sequencers 2, 3 and 6 on the LHS LP and 9, 11 and 12 on the RHS LP have a column. Sequencer 2 is outlined at manual level 3, rows 1 to 3 lit; sequencer 3 is outlined as off, row 1 slate; sequencer 6 is outlined as auto, row 1 in its colour and row 8 purple. Brackets beside the rows read level 8 or auto, levels 2 to 7, and level 1 or off" style="display:block;margin-inline:auto">
 
 ## Interaction
 
@@ -46,4 +50,4 @@ plus row 8 purple. Both players share the surface.
 - [Slew and CC smoothing](/documentation/MSEQ/slew): time-constant table, auto-mode maths, arrays
 - [CC arp view reference](/documentation/MSEQ/views/cc-arp): the CC targets slew smooths between
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-velo-arp">TR-8 Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><strong>CC Slew</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-clock-division">Chord Clock Division</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-velo-arp">TR-8 Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><strong>CC Slew</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-ratchet">TR-8 Ratchet</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

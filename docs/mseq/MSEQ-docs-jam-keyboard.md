@@ -80,6 +80,12 @@ of its key. Both players, and both of each player's Launchpads, play into the
 same set of held notes, so a note pressed in two places keeps playing until
 the last of them is released.
 
+Each note lasts one step, and the sequencer's duty knob stretches or shortens
+it: at the centre a note lasts exactly one step, at full twice as long.
+
+The keys play the notes you press: the jam keyboard follows neither the chord
+progression nor the octave sequence.
+
 ### Freeze
 
 Press the freeze pad to lock the notes you are holding, so you can take your
@@ -93,9 +99,9 @@ or edit the trigs.
 ## Cross-references
 
 - [Trigs](/documentation/MSEQ/trigs): the trig statuses and the modifiers that set them
-- [pattern-rotation.md](/documentation/MSEQ/rotation): rotating a trig pattern with the LaunchControl arrows
+- [Pattern rotation](/documentation/MSEQ/rotation): rotating a trig pattern with the LaunchControl arrows
 - [Note arp](/documentation/MSEQ/note-arp): the same keyboard layout, used to write note arps
 - [LaunchControl bottom row](/documentation/MSEQ/lc-bottom-row): octave shifts on the LaunchControl
 - [Selecting sequencers and views](/documentation/MSEQ/selection): how to bring the jam keyboard onto a Launchpad
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/selection">Selecting sequencers and views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/octave-tree">Octave tree</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/reset">Reset and randomise</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><strong>Jam keyboard</strong><span class="sep" aria-hidden="true"> · </span><span class="next">Arps<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/note-arp">Note arps</a> →</span></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><strong>Jam keyboard</strong><span class="sep" aria-hidden="true"> · </span><span class="next">Arps<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/note-arp">Note arps</a> →</span></nav>

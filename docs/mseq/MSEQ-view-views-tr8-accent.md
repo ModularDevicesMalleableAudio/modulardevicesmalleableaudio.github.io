@@ -18,6 +18,10 @@ Edit the TR-8's per-step **accent intensity** using 8 row-selected
 levels (row 1 = no accent, row 8 = full accent). Same gesture model as
 the step velocity/duty views, targeting the global `tr8_accent` array.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-18-tr8-accent.svg" alt="Pad map of the TR-8 accent view from a capture: steps 1 to 16 across both Launchpads, one lit pad per step at the height of its accent over slate trig columns. Brackets beside rows 8 down to 1 give each row&#x27;s multiplier, from 1.20x on row 8 through 1.00x (neutral) on row 4 to 0.80x on row 1. Most steps sit mustard on row 4, with dark red and orange accents higher up" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Columns are steps (LHS = 1–8, RHS = 9–16), rows are values (row 1 bottom =
@@ -44,4 +48,4 @@ writes that row's accent instantly. No modifier needed.
 - [Drum views](/documentation/MSEQ/drums): TR-8 note dispatch and alt-kit behaviour
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/sleep">Sleep</a><span class="sep" aria-hidden="true"> · </span><strong>TR-8 Accent</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-velo-arp">TR-8 Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/sleep">Sleep</a><span class="sep" aria-hidden="true"> · </span><strong>TR-8 Accent</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-velo-arp">TR-8 Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

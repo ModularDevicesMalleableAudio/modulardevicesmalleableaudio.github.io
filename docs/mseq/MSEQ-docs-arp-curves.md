@@ -28,7 +28,8 @@ lengths, and CC arps have their own CC curves, set on
 [CC assignments](/documentation/MSEQ/cc-assignments).
 
 Curves are stored on the Pi, not in sessions or in a sequencer saved on its own,
-so loading a session or a sequencer never changes them.
+so loading a session or a sequencer never changes them. The same goes for the
+ratchets, profiles and TR-8 fills set here.
 
 ---
 
@@ -77,11 +78,14 @@ sixteen lengths, with the number of steps that length lasts underneath.
 
 <img src="/assets/mseq/arp-curve-duty.png" alt="The editor on its Duty tab, with sequencers 1–7 and 9–12 available: the eight faders, numbered 1 to 8, carry dropdowns reading 1/64, 1/32, 1/16T, 1/32., 1/16, 1/8T, 1/16., 1/8, each with its length in steps beneath, plus a preset slot row and the toggle for whether the duty knob scales note length" style="display:block;margin-inline:auto">
 
-The names assume the Full clock division, where one step is a 16th, so `1/16`
-lasts exactly one step and anything longer runs into the next step. Lengths
-follow the sequencer's speed: at Half, one step is an 8th, and a `1/16` still
-lasts one step, so a pattern keeps its feel when you change its speed (see
-[Clock division](/documentation/MSEQ/clock#clock-division)).
+These names are the lengths at the Full clock division, where one step is a
+16th, so `1/16` lasts exactly one step and anything longer runs into the next
+step. Lengths follow the sequencer's speed: at Half, one step is an 8th, and
+the `1/16` entry still lasts one step, so a pattern keeps its feel when you
+change its speed (see [Clock division](/documentation/MSEQ/clock#clock-division)).
+
+The editor names each length at the selected sequencer's division: at Half the
+`1/16` entry reads `1/8`, and on Triplet full it reads `1/16T`.
 
 Eleven sequencers have a note-length curve: **1–7 and 9–12**. The TR-8 does not,
 because drums are one-shots with nothing to sustain.
@@ -105,7 +109,106 @@ curve:
 A TB-03 slides whenever a note lasts longer than one step. On the default curve
 that is points 6, 7 and 8, so a curve that puts long lengths on low points
 slides from steps that did not slide before. The duty arp counts too: it can
-push a short step past one step, or pull a long one back.
+push a short step past one step, or pull a long one back. So does the
+sequencer's duty knob: turned above its centre, it stretches every note, and a
+`1/16` that lasts longer than one step slides.
+
+Sliding needs the TB-03 slide view on for sequencer 9.
+
+---
+
+## Ratchets
+
+The editor has two more tabs, **Ratchet** and **Ratchet profile**, for the
+[ratchets](/documentation/MSEQ/ratchets) and their velocity profiles. A switch at the top picks
+which set you edit: one set is shared by every synth sequencer, the other is
+the TR-8's. Row 1 of each is fixed (None, Flat), and every other row can be
+reset to its shipped value.
+
+### The Ratchet tab
+
+Each of rows 2 to 8 has:
+
+- a **rate**, from 1/64T to 1/8., straight, triplet (T), dotted (.) or
+  quintuplet (Q: five in the time of four, so 1/16Q is five hits to a beat);
+- a **hit count**, 2 to 16, at most 16 steps long, or **∞** (see
+  [Open-ended ratchets](#open-ended-ratchets));
+- a **gate**, 10% to 95% of the gap between hits, on the Synths set only.
+
+Beside them the tab shows how far the roll runs and whether it follows swing
+or plays straight, the gap between hits and how long each hit sounds, at a
+tempo you type at the top and the clock division of the sequencer you are
+looking at. A gap under 20 ms is flagged, since that row then plays fewer hits.
+A row that stays inside its step follows swing: its hits stretch with the
+swung step. A row that runs on plays straight, so a 1/16 roll keeps even
+spacing against swung hats.
+
+With the Synths set chosen, the **Sustain and legato** strip sets each synth
+sequencer: on, a ratchet on a sustain start or a LEGATO row plays its hits and
+then holds; off (Hold only), the long note ignores its ratchet. The ratchet
+stays stored, so switching back brings it back.
+
+With the TR-8 set chosen, the **Sustain fills** list sets each TR-8 voice's
+fill rate and profile. A fill of 1/16, Flat plays one even hit per step.
+
+### Open-ended ratchets
+
+Press **∞** next to a row's hit count and the row has no fixed length: it
+rolls at its rate from the step's start until the row's next trig, at most 16
+steps. Press **∞** again to go back to the hit count the row had before. Leave
+a gap of 3 steps and a 1/32 open-ended roll plays 6 hits; leave 8 and it plays
+16. A Stretch profile stretches over however many hits there are, so a Build
+always peaks just before the next trig.
+
+- **The next trig is the next one that plays,** on a synth and on the TR-8.
+  A % chance or MOD trig that will not play on this pass does not stop the
+  roll.
+- **On a synth sustain start, the roll runs to the end of the sustain**, so
+  the sustain plays as a roll, the way a TR-8 sustain plays a fill. Hold only
+  still keeps the long note instead.
+- **In a chord, each row rolls to its own next trig.**
+
+### The Ratchet profile tab
+
+Pick a row, then set its eight points, its mode and, for a Cycle profile, its
+**Length**. Previews show the profile over 2 to 16 hits.
+
+A profile's points run from 0 to 127, and 106 is the step's own velocity (the
+100 in the [velocity profiles](/documentation/MSEQ/ratchets#velocity-profiles) table). A point
+of 127 plays its hit about a fifth louder than the step, still capped at
+velocity 127.
+
+A profile's mode is **Stretch** or **Cycle**. Stretch spreads the eight points
+over the hits. Cycle gives the hits the points in turn and starts again after
+the last point used, set by the profile's **Length**, 2 to 8. With a length
+of 3, a roll repeats the first three points: `106 58 58` on Roll accents every
+third 32nd, a dotted-16th pattern over the straight roll. A point of 0 is a
+rest, so `106 0 0` on a 1/16 ratchet plays every third 16th, dotted 8ths from
+a straight rate. Points past the length are hatched: they are kept but not
+played, and Stretch ignores the length.
+
+### The library
+
+**Library…**, on each ratchet row and on the Ratchet profile tab, opens a
+read-only list of ratchets or profiles, grouped (in step, dotted, triplet,
+quintuplet, straight, open-ended; Stretch and Cycle profiles), each ratchet
+with a gate to start from and a profile it pairs with. Pick a row and press
+**Copy onto row**; the row takes the entry's values and you can edit them from
+there.
+
+Rows are named after the library entry they match. Copy Echo onto row 6 and it
+reads 6 · Echo; edit its gate and it keeps the name; change its rate and it
+reads Custom.
+
+### Row colours
+
+Pad colours belong to rows, not to what a row holds, so row 2 stays pale pink
+however you edit it. If an edit makes a row behave unlike its colour family
+(rows 2 to 4 stay inside their step, rows 5 to 8 run on; a falling profile
+that now rises or cycles), the row shows a warning, and the library says so
+before you copy. The edit is still kept. A ratchet runs on when its last hit
+lands in a later step, so 1/32. × 2 (hits at 0 and three quarters of the
+step) still stays inside its step.
 
 ---
 
@@ -125,6 +228,7 @@ recalled it.
   velocity and duty differ in the way they combine
 - [Velocity and duty arps](/documentation/MSEQ/velo-duty-arps): the velocity arp, which indexes the
   velocity curve, and the duty arp, which moves the step's length instead
+- [Ratchets](/documentation/MSEQ/ratchets): what the ratchets and velocity profiles edited here do, and how to put them on steps
 - [Saving and loading sessions](/documentation/MSEQ/sessions): what a session saves
 
 <nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#arps">Arps</a>: <a href="/documentation/MSEQ/note-arp">Note arps</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/velo-duty-arps">Velocity and duty arps</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/cc-arps">CC arps</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/cc-assignments">CC assignments</a><span class="sep" aria-hidden="true"> · </span><strong>Arp curves</strong><span class="sep" aria-hidden="true"> · </span><span class="next">Harmony<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/chords">Chord progression</a> →</span></nav>

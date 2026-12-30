@@ -37,7 +37,10 @@ the arps change nothing until you edit them.
 The pattern advances on triggers, not on the clock, so its length does not
 have to match the row's trigs. A four-value pattern on a row with three trigs
 moves its accents, ghost notes and rests onto a different hit every bar, and
-takes four bars to come back round.
+takes four bars to come back round. Percentage chance and mod trigs that don't
+fire don't move it on either, so it drifts against the octave sequence and the
+chord progression. Only Start sends it back to its first value; a clock
+division change doesn't.
 
 ---
 
@@ -112,7 +115,8 @@ hand Launchpad shows them by colour and position.
 The pattern overview. Each row shows the length of that row's pattern, one lit
 pad per step, coloured by its value: blue up to red on a velocity arp, green up
 to yellow on a duty arp. On a pattern longer than one value, the step that
-plays next is bright white.
+plays next is bright white. A [random step](#random-steps) shows its centre
+value and goes dark twice in quick succession every 1.2 seconds.
 
 ### Right hand Launchpad
 
@@ -122,6 +126,11 @@ pad** at the height of its value, from 1 on the bottom row to 8 on the top. It
 is not a bar filled from the bottom. Steps beyond the pattern's length still
 show their stored value, but in slate grey, so you can see where the pattern
 stops without counting.
+
+A random step keeps its centre pad lit, and the value it plays next lights up
+twice in quick succession every 1.2 seconds in the same column. When the next
+value is the centre itself, the centre pad goes dark on those two beats
+instead.
 
 <figure class="fig-pair">
 <input type="radio" name="duty-arp-01" id="duty-arp-01-webapp" class="pick-webapp" checked>
@@ -159,9 +168,10 @@ column you pressed: column 1 for a single value, column 8 for all eight.
 Steps beyond the new length go dark straight away on the LHS LP, and turn slate
 on the RHS LP.
 
-Holding SHIFT on the right hand Launchpad sets the length too: the press writes
-the value and makes the column you pressed the last step. It is the quickest way
-to draw a short pattern, and easy to do by accident.
+On the right hand Launchpad, **double-tap a pad** to set the length too: the
+two presses write the value and make the column you pressed the last step. It
+is the quickest way to draw a short pattern. Press the same pad twice within
+about a third of a second. A slower second press only writes the value again.
 
 A duty arp one value long moves every note on the row by the same amount, so
 with a 5 the row plays the lengths you drew in step duty.
@@ -172,14 +182,50 @@ with a 5 the row plays the lengths you drew in step duty.
 
 Editing takes two presses, one on each Launchpad:
 
-1. **Press a pad on the LHS LP** to select that row, or press its **row mute
-   button**, the round button at the right-hand end of the row.
+1. **Press a pad on the LHS LP** to select that row.
 2. **Press a pad on the RHS LP** to write a value. The column picks the step of
    the pattern, and the row picks the value: the bottom row is 1, the top row
    is 8.
 
+The row mute buttons keep the job they have in every view: a press mutes or
+unmutes the row (see [Mutes and row states](/documentation/MSEQ/mutes)). It does not select it.
+
 On the TR-8, the view edits whichever kit the TR-8 is showing: switch to the
 alt kit (see [Drum views](/documentation/MSEQ/drums)) to edit the alt voices' patterns.
+
+---
+
+## Random steps
+
+A random step plays a different value each time the pattern reaches it. The
+value you press is its **centre**, and each pass picks a value around it.
+
+- **Hold SHIFT and press a pad on the RHS LP** to make that step random around
+  the row you pressed. SHIFT on the same pad again turns it back into a fixed
+  value at that row. SHIFT on another row of the same column moves the centre
+  there.
+- A plain press, including either press of a double-tap, always writes a fixed
+  value. To set the length at a random step without changing it, use the LHS LP
+  (double-tap or SHIFT), which leaves the values alone.
+
+The sequencer's **percentage chance** knob (the bottom knob row on the
+LaunchControl) sets how far the values wander. At 0 a random step plays its
+centre every time; turned fully up it can reach any value from any centre. The
+same knob still sets the odds of the percentage chance trigs in the trig view,
+so the two move together. Turning it changes the next values picked, not the
+ones already showing.
+
+Each arp picks its values in its own way:
+
+- **Velocity and TR-8 velocity.** Any velocity between two points of the curve,
+  not only the eight points, and never a rest. SHIFT on a row whose point is a
+  rest (row 1 on the default curve) writes a plain rest: you can't make a rest
+  random.
+- **Duty.** One of the eight duty values.
+
+The MSEQ picks a step's next value as the pattern moves off it, a whole pass
+ahead, which is what the RHS LP shows. Stop, and loading or resetting a
+session, put every random step back on its centre for its next play.
 
 ---
 
@@ -187,7 +233,9 @@ alt kit (see [Drum views](/documentation/MSEQ/drums)) to edit the alt voices' pa
 
 Hold SHIFT + MUTE to reset, or SHIFT + SOLO to randomise, then press a row
 mute button on the LHS LP or a pad on the RHS LP. Neither changes the pattern's
-length.
+length, and both write fixed values, so they clear any random steps on the row.
+SHIFT + SOLO **randomises once**: it writes new fixed values. A
+[random step](#random-steps) **rolls every time it plays**.
 
 | Gesture | Effect |
 |---------|--------|

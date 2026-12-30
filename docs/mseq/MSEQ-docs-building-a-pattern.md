@@ -94,33 +94,36 @@ green, and how pale they are tells you how likely they are to hit.
 
 The bottom knob for that sequencer on the relevant launchcontrol sets the
 threshold, so you can dial the whole row from "barely there" to "always" without
-touching the pattern itself. Note that SHIFT toggles a step between OFF and
+touching the pattern itself. Note that SHIFT toggles a step between off and
 percentage chance, so converting a step that is already on takes two presses.
 
-**5. Mod chance.** Holding **REC ARM** and pressing a step cycles it through the
-modulo divisions. One press on step 13 of each row puts it on MOD1.
+**5. Mod trigs.** Holding **REC ARM** and pressing a step cycles it through the
+mod trigs. One press on step 13 of each row makes it a 1:2 trig.
 
 <figure class="fig-pair">
 <input type="radio" name="trig-05-mod-chance" id="trig-05-mod-chance-webapp" class="pick-webapp" checked>
 <label for="trig-05-mod-chance-webapp">webapp</label>
 <input type="radio" name="trig-05-mod-chance" id="trig-05-mod-chance-hardware" class="pick-hardware">
 <label for="trig-05-mod-chance-hardware">hardware</label>
-<img class="shot-webapp" src="/assets/mseq/trig-05-mod-chance.png" alt="The same chord, with the step 13 pads now pale pink, indicating a MOD1 conditional trig">
-<img class="shot-hardware" src="/assets/mseq/hardware/trig-05-mod-chance.jpg" alt="The same chord, with the step 13 pads now pale pink, indicating a MOD1 conditional trig, photographed on the hardware">
+<img class="shot-webapp" src="/assets/mseq/trig-05-mod-chance.png" alt="The same chord, with the step 13 pads now pale pink, indicating 1:2 mod trigs">
+<img class="shot-hardware" src="/assets/mseq/hardware/trig-05-mod-chance.jpg" alt="The same chord, with the step 13 pads now pale pink, indicating 1:2 mod trigs, photographed on the hardware">
 </figure>
 
-*Step 13 held REC ARM: MOD1, in pale pink, fires on even bars only.*
+*Step 13 held REC ARM: 1:2, in pale pink, fires on the 1st of every 2 passes.
+At the default Full division a pass is a bar, so that is bars 1, 3, 5 and so
+on.*
 
 **6. Longer cycles.** Back in the grid, keep pressing **REC ARM** on a step to
-walk further up the divisions. MOD2 also hits every other bar but on the odd
-ones, MOD4 hits every fourth bar, MOD8 every eighth, and MOD16 once per sixteen
-bar cycle. Sprinkle those on steps 12, 14 and 16 and the pattern takes the full
-cycle to come round: the same sixteen steps, but never quite the same twice. The
-mod divisions read as a run: pink, lilac, then three deepening blues.
+walk further through the mod trigs. 2:2 also hits every other pass but on the
+even ones, 4:4 hits every fourth pass, 8:8 every eighth, and 16:16 once every
+sixteen passes. Sprinkle those on steps 12, 14 and 16 and the pattern takes
+sixteen passes to come round: the same sixteen steps, but never quite the same
+twice. The mod trigs read as a run: pink, lilac, then three deepening blues.
 
-**7. Inverting the condition.** Swapping mod chance for inverse mod chance on
-those same steps (hold **8A**) means they now hit every time *except* the
-fourth, eighth or sixteenth bar. Notice the colour changes from light blue →
+**7. Inverting the condition.** Swapping the mod trigs for their inverses on
+those same steps (hold **8A**) turns 4:4, 8:8 and 16:16 into Not 4:4, Not 8:8
+and Not 16:16, which hit every time *except* the fourth, eighth or sixteenth
+pass. Notice the colour changes from light blue →
 blue → dark blue, to mustard → dark orange → dark red. The same accents, punched
 out rather than punched in.
 
@@ -265,20 +268,20 @@ it. Row play modes are covered on their own in
 
 ---
 
-## Modulo division reference
+## Mod trig reference
 
-The 16-bar cycle counts bars 1–16. Mod and InvMod conditions evaluate at the bar level (not the step level):
+Mod trigs and their inverses count passes 1–16 from Start, and each decides for the whole pass, not step by step. At the default Full division a pass is a bar:
 
-| Status | Fires on bars | Mnemonic |
-|--------|---------------|----------|
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>MOD1 | 1, 3, 5, 7, 9, 11, 13, 15 | Every other bar (odd) |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e7d8fd;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>MOD2 | 2, 4, 6, 8, 10, 12, 14, 16 | Every other bar (even) |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#77c5ff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>MOD4 | 4, 8, 12, 16 | Every 4th bar |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#609dff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>MOD8 | 8, 16 | Every 8th bar |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#013ac0;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>MOD16 | 16 | Once per cycle |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#c29d0d;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>INVMOD4 | All except 4, 8, 12, 16 | 3 out of 4 bars |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#822c08;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>INVMOD8 | All except 8, 16 | 7 out of 8 bars |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#820610;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>INVMOD16 | All except 16 | 15 out of 16 bars |
+| Status | Fires on passes | Mnemonic |
+|--------|-----------------|----------|
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>1:2 | 1, 3, 5, 7, 9, 11, 13, 15 | Every other pass (odd) |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e7d8fd;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>2:2 | 2, 4, 6, 8, 10, 12, 14, 16 | Every other pass (even) |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#77c5ff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>4:4 | 4, 8, 12, 16 | Every 4th pass |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#609dff;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>8:8 | 8, 16 | Every 8th pass |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#013ac0;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>16:16 | 16 | Once every 16 passes |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#c29d0d;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Not 4:4 | All except 4, 8, 12, 16 | 3 out of 4 passes |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#822c08;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Not 8:8 | All except 8, 16 | 7 out of 8 passes |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#820610;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Not 16:16 | All except 16 | 15 out of 16 passes |
 
 ---
 
@@ -290,4 +293,4 @@ The 16-bar cycle counts bars 1–16. Mod and InvMod conditions evaluate at the b
 - [Key and following](/documentation/MSEQ/chords-and-scales): key and scale, which decide the notes these rows play
 - [Euclidean trigs](/documentation/MSEQ/euclidean): filling the gaps in a pattern algorithmically
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/selection">Selecting sequencers and views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><strong>Building a pattern</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/octave-tree">Octave tree</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/reset">Reset and randomise</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/jam-keyboard">Jam keyboard</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><strong>Building a pattern</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

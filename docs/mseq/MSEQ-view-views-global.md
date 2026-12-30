@@ -52,7 +52,7 @@ bottom row doubles as octave control under modifiers.
 | MUTE | <span class="cell-label">Status</span> `LC_MUTE` | <span class="cell-label">Typical meaning</span> Mute-flavoured edit / presets | <span class="cell-label">Modifiers</span> mute |
 | SOLO | <span class="cell-label">Status</span> `LC_SOLO` | <span class="cell-label">Typical meaning</span> Sustain / legato-flavoured edit | <span class="cell-label">Modifiers</span> solo |
 | REC ARM | <span class="cell-label">Status</span> `LC_REC_ARM` | <span class="cell-label">Typical meaning</span> Cued (bar-boundary) variants | <span class="cell-label">Modifiers</span> rec_arm |
-| 8A | <span class="cell-label">Status</span> `LC_8A` | <span class="cell-label">Typical meaning</span> Inverse-mod (trig view) | <span class="cell-label">Modifiers</span> 8a |
+| 8A | <span class="cell-label">Status</span> `LC_8A` | <span class="cell-label">Typical meaning</span> Inverse of a mod trig (trig view) | <span class="cell-label">Modifiers</span> 8a |
 | 8B | <span class="cell-label">Status</span> `LC_8B` | <span class="cell-label">Typical meaning</span> Euclidean overlay (trig view) | <span class="cell-label">Modifiers</span> 8b |
 | SHIFT + MUTE | <span class="cell-label">Status</span> `LC_SHIFT_MUTE` | <span class="cell-label">Typical meaning</span> **Reset** (view-aware) | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO | <span class="cell-label">Status</span> `LC_SHIFT_SOLO` | <span class="cell-label">Typical meaning</span> **Randomise** (view-aware) | <span class="cell-label">Modifiers</span> shift+solo |
@@ -95,4 +95,4 @@ CHORD_CLOCK_DIVISION, CLOCK_DIV, SLEEP, JAM_KEYBOARD has its own variant.
 - [Autodrops](/documentation/MSEQ/autodrops): autodrop types, timing points, durations
 - [Reset and randomise](/documentation/MSEQ/reset): canonical per-view reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/peer-io">Peer session IO</a><span class="sep" aria-hidden="true"> · </span><strong>Global gestures</strong></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/peer-io">Peer session IO</a><span class="sep" aria-hidden="true"> · </span><strong>Global gestures</strong></nav>

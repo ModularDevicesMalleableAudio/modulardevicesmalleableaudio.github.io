@@ -143,6 +143,10 @@ notes. Every view has its own page in this manual:
   ([Velocity and duty arps](/documentation/MSEQ/velo-duty-arps))
 - **CC Slew**: how quickly a CC slides to its new value
   ([Slew and CC smoothing](/documentation/MSEQ/slew))
+- **TR-8 Ratchet**: a ratchet per voice per step on the drum sequencer
+  ([Ratchets](/documentation/MSEQ/ratchets))
+- **TR-8 Ratchet velocity**: a ratchet velocity profile per voice per step on
+  the drum sequencer ([Ratchets](/documentation/MSEQ/ratchets))
 - **Chord Clock Division**: how fast each sequencer walks the progression
   ([Key and following](/documentation/MSEQ/chords-and-scales))
 - **Mod-Wheel Toggle**: which sequencers follow the shared mod-wheel knob
@@ -189,9 +193,9 @@ grid, readable knob values and chord names.
 
 Use it as a second pair of eyes while you play on the hardware, or in place of
 the Launchpads and LaunchControl altogether (the Pi still does the sequencing,
-and still needs its MIDI interface). [webapp.md](/documentation/MSEQ/webapp) walks you from
+and still needs its MIDI interface). [Playing from the browser](/documentation/MSEQ/webapp) walks you from
 opening the page to playing a pattern, and
-[webapp-sessions.md](/documentation/MSEQ/webapp-sessions) covers saving and loading from it.
+[Saving and loading in the browser](/documentation/MSEQ/webapp-sessions) covers saving and loading from it.
 
 ---
 
@@ -206,8 +210,8 @@ through every load, so a borrowed session arrives set up for your rack.
 The session view gives you a catalog of slots to save into and load from, with
 undo, and it works per sequencer, so you can pull a single sequencer's pattern
 out of an old session into what you're playing now rather than reloading the
-lot. Loads can be cued to land on a bar boundary, so a session change arrives in
-time with everything else.
+lot. Loads can be cued to land at the top of the 16-bar cycle, so a session
+change arrives in time with everything else.
 
 Rigs can share, too. Sessions sync to cloud storage, and the peer view lets you
 browse another MSEQ's published sessions and load their material straight into

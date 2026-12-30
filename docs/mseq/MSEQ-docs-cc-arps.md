@@ -64,6 +64,11 @@ A row with a length of 0 blinks its first pad, so you can see which parameters
 are back under the synth's control. Rows without a CC assignment stay dark: on
 the NTS-1, for instance, rows 8, 7, 2 and 1.
 
+A [random step](#random-steps) goes dark twice in quick succession every 1.2
+seconds. That double beat is different from the slow single blink of a row
+with a length of 0, even on a row one value long, where both sit alone in
+column 1.
+
 ### Right hand Launchpad
 
 The value editor for the row you have selected (the last row you pressed on the
@@ -72,6 +77,11 @@ pad** at the height of its value, from 1 on the bottom row to 8 on the top. It
 is not a bar filled from the bottom. The colours match the overview, and steps
 beyond the pattern's length still show their stored value, but in slate grey,
 so you can see where the pattern stops without counting.
+
+A random step keeps its centre pad lit, and the value it sends next lights up
+twice in quick succession every 1.2 seconds in the same column. When the next
+value is the centre itself, the centre pad goes dark on those two beats
+instead.
 
 <figure class="fig-pair">
 <input type="radio" name="cc-arp-01" id="cc-arp-01-webapp" class="pick-webapp" checked>
@@ -131,9 +141,10 @@ on the RHS LP.
 Column 1 toggles the row between a length of 1 and a length of 0. At 0 the row
 sends nothing, so the knob on the synth is yours again.
 
-Holding SHIFT on the right hand Launchpad sets the length too: the press writes
-the value and makes the column you pressed the last step. It is the quickest way
-to draw a short pattern, and easy to do by accident.
+On the right hand Launchpad, **double-tap a pad** to set the length too: the
+two presses write the value and make the column you pressed the length. It is
+the quickest way to draw a short pattern. Press the same pad twice within about
+a third of a second. A slower second press only writes the value again.
 
 On the TR-8, rows that control the same drum sound share one length: setting the
 length of one BD row sets all three.
@@ -154,16 +165,47 @@ Pressing a row without a CC assignment selects it but changes nothing. Each
 player has their own selected row, so two players can edit different rows of the
 same view at once. On the TR-8, the main and alt kits have a CC arp view each.
 
+The row mute buttons keep the job they have in every view: a press mutes or
+unmutes the row (see [Mutes and row states](/documentation/MSEQ/mutes)). To switch a row off,
+set its length to 0 from column 1.
+
+---
+
+## Random steps
+
+A random step sends a different value each time the pattern reaches it. The
+value you press is its **centre**, and each pass picks a value around it,
+anywhere between two points of the CC curve, not only the eight points.
+
+- **Hold SHIFT and press a pad on the RHS LP** to make that step random around
+  the row you pressed. SHIFT on the same pad again turns it back into a fixed
+  value at that row. SHIFT on another row of the same column moves the centre
+  there.
+- A plain press, including either press of a double-tap, always writes a fixed
+  value. To set the length at a random step without changing it, use the LHS LP
+  (double-tap or SHIFT), which leaves the values alone.
+
+The sequencer's **percentage chance** knob (the bottom knob row on the
+LaunchControl) sets how far the values wander. At 0 a random step sends its
+centre every time; turned fully up it can reach any value from any centre. The
+same knob still sets the odds of the percentage chance trigs in the trig view.
+Turning it changes the next values picked, not the ones already showing.
+
+The MSEQ picks a step's next value as the pattern moves off it, a whole pass
+ahead, which is what the RHS LP shows. Stop, and loading or resetting a
+session, put every random step back on its centre for its next play.
+
 ---
 
 ## Reset and randomise
 
 Hold SHIFT + MUTE to reset, or SHIFT + SOLO to randomise, then press a row mute
-button on the LHS LP or a pad on the RHS LP.
+button on the LHS LP or a pad on the RHS LP. Both write fixed values, so they
+clear any random steps on the row. SHIFT + SOLO **randomises once**: it writes
+new fixed values. A [random step](#random-steps) **rolls every time it plays**.
 
 | Gesture | Effect |
 |---------|--------|
-| <span class="keep-together">**SHIFT** + row mute button</span> | Switch that row off: length 0 |
 | <span class="keep-together">**SHIFT + MUTE** + row mute button</span> | Reset that row: length 0, every value 4 |
 | <span class="keep-together">**SHIFT + MUTE** + RHS row R</span> | Set every step of the selected row to row R's value |
 | <span class="keep-together">**SHIFT + SOLO** + row mute button</span> | Randomise that row across <span class="keep-together">1 to 8,</span> length unchanged |

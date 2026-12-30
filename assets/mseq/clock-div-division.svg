@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="458" viewBox="0 0 700 458" font-family="'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace" role="img" aria-label="Three rows of steps over 3 bars: TRIPLETS starts its pattern every half a bar, SIXTEENTHS every bar, DOTTED every 1½ bars. Diamonds mark where each pair starts together.">
+<style>.title{font-size:14px;font-weight:700;fill:#DBDBDB}.t{font-size:11px;fill:rgba(219,219,219,0.62)}.k{font-size:11px;font-weight:700;fill:#DBDBDB}.s{font-size:10px;fill:rgba(219,219,219,0.62)}</style>
+<rect x=".5" y=".5" width="699" height="457" fill="#0b0b0b" stroke="rgba(219,219,219,0.35)" stroke-dasharray="3 3"/>
+<text x="20" y="36" class="title">Division: where TRIPLETS, SIXTEENTHS and DOTTED line up</text>
+<text x="20" y="53" class="t">One box is one step. The solid box is step 1, where that row's pattern starts again. A change you</text>
+<text x="20" y="70" class="t">press waits for the next column where the old row and the new row both start: the diamonds in the</text>
+<text x="20" y="87" class="t">lanes below.</text>
+<text x="20" y="121" class="s">bar</text>
+<line x1="176" y1="125" x2="176" y2="133" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<text x="179" y="121" class="s">1</text>
+<line x1="217.333" y1="125" x2="217.333" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="258.667" y1="125" x2="258.667" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="300" y1="125" x2="300" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="341.333" y1="125" x2="341.333" y2="133" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<text x="344.333" y="121" class="s">2</text>
+<line x1="382.667" y1="125" x2="382.667" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="424" y1="125" x2="424" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="465.333" y1="125" x2="465.333" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="506.667" y1="125" x2="506.667" y2="133" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<text x="509.667" y="121" class="s">3</text>
+<line x1="548" y1="125" x2="548" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="589.333" y1="125" x2="589.333" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="630.667" y1="125" x2="630.667" y2="129" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<line x1="672" y1="125" x2="672" y2="133" stroke="rgba(219,219,219,0.35)" stroke-width="1"/>
+<text x="675" y="121" class="s">4</text>
+<line x1="176" y1="133" x2="176" y2="375" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="341.333" y1="133" x2="341.333" y2="375" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="506.667" y1="133" x2="506.667" y2="375" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="672" y1="133" x2="672" y2="375" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="20" y="152" class="k"><tspan fill="#03e844">TRIPLETS</tspan></text>
+<text x="20" y="166" class="s">12 steps, half a bar</text>
+<rect x="176.50" y="143" width="5.89" height="20" fill="#03e844"/>
+<rect x="183.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="190.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="197.17" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="204.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="210.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="217.83" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="224.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="231.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="238.50" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="245.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="252.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="259.17" y="143" width="5.89" height="20" fill="#03e844"/>
+<rect x="266.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="272.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="279.83" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="286.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="293.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="300.50" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="307.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="314.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="321.17" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="328.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="334.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="341.83" y="143" width="5.89" height="20" fill="#03e844"/>
+<rect x="348.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="355.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="362.50" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="369.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="376.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="383.17" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="390.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="396.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="403.83" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="410.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="417.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="424.50" y="143" width="5.89" height="20" fill="#03e844"/>
+<rect x="431.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="438.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="445.17" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="452.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="458.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="465.83" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="472.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="479.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="486.50" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="493.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="500.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="507.17" y="143" width="5.89" height="20" fill="#03e844"/>
+<rect x="514.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="520.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="527.83" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="534.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="541.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="548.50" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="555.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="562.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="569.17" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="576.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="582.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="589.83" y="143" width="5.89" height="20" fill="#03e844"/>
+<rect x="596.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="603.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="610.50" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="617.39" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="624.28" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="631.17" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="638.06" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="644.94" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="651.83" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="658.72" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="665.61" y="143" width="5.89" height="20" fill="#03e844" fill-opacity="0.22"/>
+<rect x="672.50" y="143" width="7.50" height="20" fill="#03e844"/>
+<text x="20" y="192" class="k"><tspan fill="#d0914a">SIXTEENTHS</tspan></text>
+<text x="20" y="206" class="s">16 steps, 1 bar</text>
+<rect x="176.50" y="183" width="9.33" height="20" fill="#d0914a"/>
+<rect x="186.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="197.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="207.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="217.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="228.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="238.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="248.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="259.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="269.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="279.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="290.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="300.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="310.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="321.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="331.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="341.83" y="183" width="9.33" height="20" fill="#d0914a"/>
+<rect x="352.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="362.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="372.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="383.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="393.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="403.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="414.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="424.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="434.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="445.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="455.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="465.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="476.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="486.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="496.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="507.17" y="183" width="9.33" height="20" fill="#d0914a"/>
+<rect x="517.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="527.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="538.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="548.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="558.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="569.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="579.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="589.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="600.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="610.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="620.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="631.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="641.50" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="651.83" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="662.17" y="183" width="9.33" height="20" fill="#d0914a" fill-opacity="0.22"/>
+<rect x="672.50" y="183" width="7.50" height="20" fill="#d0914a"/>
+<text x="20" y="232" class="k"><tspan fill="#1372f9">DOTTED</tspan></text>
+<text x="20" y="246" class="s">16 steps, 1½ bars</text>
+<rect x="176.50" y="223" width="14.50" height="20" fill="#1372f9"/>
+<rect x="192.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="207.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="223.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="238.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="254.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="269.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="285.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="300.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="316.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="331.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="347.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="362.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="378.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="393.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="409.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="424.50" y="223" width="14.50" height="20" fill="#1372f9"/>
+<rect x="440.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="455.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="471.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="486.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="502.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="517.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="533.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="548.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="564.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="579.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="595.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="610.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="626.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="641.50" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="657.00" y="223" width="14.50" height="20" fill="#1372f9" fill-opacity="0.22"/>
+<rect x="672.50" y="223" width="7.50" height="20" fill="#1372f9"/>
+<text x="20" y="287" class="k"><tspan fill="#03e844">TRIPLETS</tspan><tspan fill="rgba(219,219,219,0.62)" font-weight="400"> + </tspan><tspan fill="#d0914a">SIXTEENTHS</tspan></text>
+<text x="20" y="301" class="s">swap every bar</text>
+<line x1="176" y1="283" x2="680" y2="283" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="1 3"/>
+<path d="M176,277 L182,283 L176,289 L170,283 Z" fill="#DBDBDB"/>
+<path d="M341.333,277 L347.333,283 L341.333,289 L335.333,283 Z" fill="#DBDBDB"/>
+<path d="M506.667,277 L512.667,283 L506.667,289 L500.667,283 Z" fill="#DBDBDB"/>
+<path d="M676,277 L682,283 L676,289 L670,283 Z" fill="#DBDBDB"/>
+<text x="20" y="323" class="k"><tspan fill="#03e844">TRIPLETS</tspan><tspan fill="rgba(219,219,219,0.62)" font-weight="400"> + </tspan><tspan fill="#1372f9">DOTTED</tspan></text>
+<text x="20" y="337" class="s">swap every 1½ bars</text>
+<line x1="176" y1="319" x2="680" y2="319" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="1 3"/>
+<path d="M176,313 L182,319 L176,325 L170,319 Z" fill="#DBDBDB"/>
+<path d="M424,313 L430,319 L424,325 L418,319 Z" fill="#DBDBDB"/>
+<path d="M676,313 L682,319 L676,325 L670,319 Z" fill="#DBDBDB"/>
+<text x="20" y="359" class="k"><tspan fill="#d0914a">SIXTEENTHS</tspan><tspan fill="rgba(219,219,219,0.62)" font-weight="400"> + </tspan><tspan fill="#1372f9">DOTTED</tspan></text>
+<text x="20" y="373" class="s">swap every 3 bars</text>
+<line x1="176" y1="355" x2="680" y2="355" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="1 3"/>
+<path d="M176,349 L182,355 L176,361 L170,355 Z" fill="#DBDBDB"/>
+<path d="M676,349 L682,355 L676,361 L670,355 Z" fill="#DBDBDB"/>
+<line x1="20" y1="397" x2="680" y2="397" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="20" y="417" class="t">Drawn at FULL speed. TRIPLETS plays 12 steps, not 16, so at FULL its pattern is half a bar long.</text>
+<text x="20" y="434" class="t">HALF and QUARTER double and quadruple every length here.</text>
+</svg>

@@ -46,7 +46,7 @@ panel shows the exact value of the last control you moved.
 **LC layout** is **Auto**, **Drawer** or **Console**, and decides whether the
 LaunchControl appears as the full console or as a drawer over the grid. What
 each choice gives on each screen size is in the table on
-[webapp.md](/documentation/MSEQ/webapp#where-the-launchcontrol-goes), along with the one thing
+[Playing from the browser](/documentation/MSEQ/webapp#where-the-launchcontrol-goes), along with the one thing
 the choice costs you: the colour key is unavailable while a drawer is showing.
 
 **LC side** puts the console on the **Left** or **Right** of the grid. Right is
@@ -99,11 +99,12 @@ greyed out while the overlays are off.
 
 Three links to pages of their own:
 
-- **Save / load sessions**, described in [webapp-sessions.md](/documentation/MSEQ/webapp-sessions).
+- **Save / load sessions**, described in [Saving and loading in the browser](/documentation/MSEQ/webapp-sessions).
 - **CC mapping**, which chooses the CC each CC-arp row sends. See
   [CC assignments](/documentation/MSEQ/cc-assignments#setting-up-your-own).
-- **Arp curves**, which set what velocity arp and step duty values mean. See
-  [Arp curves](/documentation/MSEQ/arp-curves).
+- **Arp curves**, which set what velocity arp and step duty values mean, and
+  the ratchets, profiles and TR-8 sustain fills. See
+  [Arp curves](/documentation/MSEQ/arp-curves) and [Ratchets](/documentation/MSEQ/ratchets).
 
 ## Connection
 
@@ -117,7 +118,7 @@ someone, or leaving behind.
 
 ## Cross-references
 
-- [webapp.md](/documentation/MSEQ/webapp): the grid, the LaunchControl panel and the layouts
-- [webapp-sessions.md](/documentation/MSEQ/webapp-sessions): the Sessions page
+- [Playing from the browser](/documentation/MSEQ/webapp): the grid, the LaunchControl panel and the layouts
+- [Saving and loading in the browser](/documentation/MSEQ/webapp-sessions): the Sessions page
 
 <nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#the-webapp">The webapp</a>: <a href="/documentation/MSEQ/webapp">Playing from the browser</a><span class="sep" aria-hidden="true"> · </span><strong>Settings and layout</strong><span class="sep" aria-hidden="true"> · </span><span class="next">Sessions<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/sessions">Saving and loading</a> →</span></nav>

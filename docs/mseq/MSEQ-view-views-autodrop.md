@@ -20,6 +20,10 @@ autodrop cycles, and directly cue mute / CC / note autodrops per sequencer
 or per TR-8 voice. Autodrops temporarily flip a sequencer/voice's state and
 revert automatically at the next timing point.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-27-autodrop.svg" alt="Pad map of the autodrop view from a capture of the rig. Columns 1 to 7 of the LHS LP and 1 to 4 of the RHS LP are sequencers 1 to 7 and 9 to 12. Row 8 lights in a sequencer&#x27;s colour when it is eligible, here sequencers 1, 2, 5 and 9. Rows 7, 6 and 5 cue a mute, CC or note drop on a sequencer that is eligible and would sound (channel unmuted, a row unmuted with trigs): slate when ready, tan, burnt orange or yellow when cued or in flight; nothing on the rig was playing, so they are dark. RHS columns 5 and 6 are outlined as the TR-8 main and alt kits: row 8 is the TR-8 eligibility, and rows 1 to 7 are its voices, slate here because every voice is muted (an unmuted voice with trigs lights in its drum colour)" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Both LPs of both players show the same layout. Sequencer-cue cells show
@@ -70,4 +74,4 @@ Eligibility cells (row 8) show the sequencer's own colour when on.
 - [Toggle views](/documentation/MSEQ/toggles), "Autodrop eligibility toggle"
 - [Global controls reference](/documentation/MSEQ/views/global): LC bottom-row autodrop cues (the modifier-based path)
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/mw-toggle">Mod-Wheel Toggle</a><span class="sep" aria-hidden="true"> · </span><strong>Autodrop</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/io">Local session IO</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/mw-toggle">Mod-Wheel Toggle</a><span class="sep" aria-hidden="true"> · </span><strong>Autodrop</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/io">Local session IO</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

@@ -80,9 +80,15 @@ The view is a 16-column × 8-row grid spanning the full pair of Launchpads (left
   |--------|---------|
 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#000000;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Off | No CP modulation this bar |
 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>On | Always modulate this bar |
-| <span style="display:inline-flex;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#11a40e"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#30ec15"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#81ff55"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#9efe9e"></span></span>Percentage chance | Modulate at the percentage chance |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Mod 1 | Modulate on the first half of the 32-bar super-cycle |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e7d8fd;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>Mod 2 | Modulate on the second half of the super-cycle |
+| <span style="display:inline-flex;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#11a40e"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#30ec15"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#81ff55"></span><span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#9efe9e"></span></span>Percentage chance | Modulate at the sequencer's percentage chance, rolled each time the bar comes round. The whole chord moves together. Each sequencer rolls for itself, so two followers with the same percentage-chance bar can play different chords, and the percentage chance knob moves the trigs' chance and this one together |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e3aed7;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>1:2 | Modulate on the 1st of every 2 passes through the progression, counted from Start |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#e7d8fd;border:solid 1px rgba(219,219,219,0.5);vertical-align:-.12em;margin-inline-end:.55em"></span>2:2 | Modulate on the 2nd of every 2 passes through the progression, counted from Start |
+
+  A pass through the progression is all 16 columns at this sequencer's
+  [chord clock division](/documentation/MSEQ/chords-and-scales#chord-clock-division): 16 bars
+  at one chord a bar, 32 bars at one every 2 bars, 8 bars at one every half
+  bar. So 1:2 and 2:2 alternate every time each chord comes round, whatever
+  the rate.
 
   Each status has its own colour, matching the trig view's vocabulary for the
   same ideas.
@@ -95,10 +101,12 @@ Both bands are live together whenever you are in the view, so the whole 8×16 gr
 
 ### Edit gesture
 
-- Press a pad in the **toggle row** to cycle that bar's status: off, on, percentage chance, mod 1, mod 2, and back to off.
+- Press a pad in the **toggle row** to switch that bar between off and on. Hold SHIFT and press to make it percentage chance (press again to turn it off). Hold REC ARM and press to step it to 1:2, then 2:2, then off.
 - Press a pad in the **value grid** to set that bar's scale-degree offset to the row you pressed.
 
 Edits take effect on the next bar boundary. The grid repaints continuously while you are in the view, so it tracks the modulator without you re-pressing anything.
+
+A note held on a [legato](/documentation/MSEQ/mutes#legato-behaviour) row follows the modulator and the chord row octaves along with the chord, moving on the sequencer's next step when they change under it. A [drone](/documentation/MSEQ/mutes#drone-behaviour) starts on the modulated chord that is playing, with its inversion, and then keeps its note.
 
 ### Reset / randomise
 
@@ -106,7 +114,7 @@ Edits take effect on the next bar boundary. The grid repaints continuously while
 |---------|--------|
 | SHIFT + MUTE on the toggle row | All 16 bars → status on |
 | SHIFT + MUTE on a value row | All 16 bars → modulation offset 0 (no shift) |
-| SHIFT + SOLO on the toggle row | Each bar randomly → OFF or ON |
+| SHIFT + SOLO on the toggle row | Each bar randomly → off or on |
 | SHIFT + SOLO on a value row | Each bar randomly → one of {−3, −2, −1, 0, +1, +2, +3} |
 
 The gestures above are local to this view. See [Reset and randomise](/documentation/MSEQ/reset) for the reset and randomise model in general.

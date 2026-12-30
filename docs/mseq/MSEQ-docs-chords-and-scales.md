@@ -97,20 +97,47 @@ Each sequencer has an independent chord-progression advance rate, and the chord 
 
 **Where it lives**: On the meta-sequencer (sequencer 16). The view shows a per-sequencer rate selector on both LPs, and both LPs stay in sync.
 
-**Edit gesture**: One LP press per row. The column you press sets that row's sequencer to that rate.
+**Edit gesture**: Each column is a sequencer (LHS columns 1–7 are sequencers 1–7, RHS columns 1–4 are sequencers 9–12), lit once in that sequencer's colour at the row of its rate. Press a row in a sequencer's column to set that sequencer to that rate: row 1 is the slowest, row 8 the fastest. The new rate takes over at its next chord change (below).
 
-| Rate | Step divisor | Chord changes |
-|------|-------------|---------------|
-| 1 | 128 | Every ~8 bars |
+| Rate | Length in 1/16s | Chord changes |
+|------|-----------------|---------------|
+| 1 | 128 | Every 8 bars |
 | 2 | 64 | Every 4 bars |
 | 3 | 32 | Every 2 bars |
 | 4 (default) | 16 | Every bar |
-| 5 | 8 | Every half bar (8 steps) |
-| 6 | 4 | Every quarter bar (4 steps) |
-| 7 | 2 | Every 2 steps |
-| 8 | 1 | Every step |
+| 5 | 8 | Every half bar |
+| 6 | 4 | Every beat |
+| 7 | 2 | Every 1/8 |
+| 8 | 1 | Every 1/16 |
 
-Rates 1–4 produce bar-constant chords (the chord is stable within each bar). Rates 5–8 advance the chord within a bar: useful for chord-arpeggiation effects where each step of a bar lands on a different progression slot.
+Rates 1–4 keep the chord stable within each bar. Rates 5–8 move it within a bar, for chord-arpeggiation effects.
+
+A press doesn't change the rate at once. The pressed row blinks in the sequencer's colour beside the rate playing now, and MSEQ switches to the new rate at its own next chord change: the first 1/16, after the press, where the new rate starts a chord. So the wait is never longer than one chord of the new rate:
+
+| New rate | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Longest wait | 8 bars | 4 bars | 2 bars | 1 bar | 1/2 bar | 1 beat | 1/8 | 1/16 |
+
+Going slower, the new rate's chord change is also one of the old rate's, so MSEQ never cuts short a chord the old rate is holding. Going faster, the new rate takes over within one of its own chords instead of waiting for the old rate's next change. Press the rate already playing to cancel a pending change. With the transport stopped, a press applies at once.
+
+The column the new rate lands on counts from Start, like everything else on this page, so it can jump: pressed from rate 4 to rate 1 in bar 13, the sequencer switches on bar 17's downbeat and plays column 3 for 8 bars, the column rate 1 is on at that moment. The [chord modulator's](/documentation/MSEQ/chord-voicing) 1:2 and 2:2 count passes of the progression at the new rate from Start too, so after a change they can swap over.
+
+The rate counts 1/16s from Start, not the sequencer's own steps, so every sequencer on the same rate is on the same chord at the same moment, whatever its [clock division](/documentation/MSEQ/clock#clock-division). Each step plays the chord that is current when the step starts.
+
+To move to the next chord on every step, match the rate to the clock division: rate 8 at Full, rate 7 at Half, rate 6 at Quarter.
+
+When the chord moves faster than the sequencer's steps, the sequencer skips the chords in between. A Quarter sequencer on rate 8 plays only columns 1, 5, 9 and 13 of the progression. Use this on purpose to have a slow part follow a fast one: a Quarter bass and a Full lead, both on rate 8, play the same chord on every beat. This is the fastest rate at which each clock division still plays every chord:
+
+| Clock division | Fastest rate that skips no chords |
+|----------------|-----------------------------------|
+| Full, Triplet full | 8 |
+| Half, Dotted full, Triplet half | 7 |
+| Quarter, Dotted half, Triplet quarter | 6 |
+| Dotted quarter | 5 |
+
+The dotted and triplet divisions have no rate that gives exactly one chord per step. At the rate in this table some chords last two steps. At faster rates they skip chords and can play them out of order: a Dotted quarter sequencer on rate 8 plays columns 1, 7, 13, 3, 9, 15, 5 and 11.
+
+A step holds its chord to its end, so a dotted step that starts late in a bar carries that bar's chord across the bar line. On Dotted quarter at rate 4, the step starting on the 13th 1/16 of bar 1 holds bar 1's chord for two 1/16s into bar 2, and the one starting on the 15th 1/16 of bar 2 holds for four into bar 3.
 
 ---
 

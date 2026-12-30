@@ -37,17 +37,20 @@ Each sequencer has its own clock divider, which decides how long one step
 lasts. Nine divisions are available, from six times the length of a 1/16 down
 to two thirds of one:
 
-| Division | How long one step lasts |
-|----------------|--------------------------|
-| Dotted quarter | 6 × a 1/16 |
-| Dotted half    | 3 × a 1/16 |
-| Dotted full    | 1.5 × a 1/16 |
-| Quarter        | 4 × a 1/16 |
-| Half           | 2 × a 1/16 |
-| Full           | one 1/16 (the default) |
-| Triplet quarter| 8/3 × a 1/16 |
-| Triplet half   | 4/3 × a 1/16 |
-| Triplet full   | 2/3 × a 1/16 |
+| Division | How long one step lasts | One pass of the pattern |
+|----------------|--------------------------|-------------|
+| Dotted quarter | 6 × a 1/16 | 6 bars |
+| Dotted half    | 3 × a 1/16 | 3 bars |
+| Dotted full    | 1.5 × a 1/16 | 1½ bars |
+| Quarter        | 4 × a 1/16 | 4 bars |
+| Half           | 2 × a 1/16 | 2 bars |
+| Full           | one 1/16 (the default) | 1 bar |
+| Triplet quarter| 8/3 × a 1/16 | 2 bars |
+| Triplet half   | 4/3 × a 1/16 | 1 bar |
+| Triplet full   | 2/3 × a 1/16 | half a bar |
+
+The triplet divisions play 12 steps and then start again, not 16, so one pass
+of a triplet pattern fills the time of 8, 16 or 32 sixteenths.
 
 Note lengths follow the step. A duty value, a legato note and a sustain all
 measure in this sequencer's steps, so slowing a sequencer to Half doubles
@@ -57,9 +60,10 @@ still reaches the next trig.
 ### What you see
 
 A single 8×8 LP layout with one column per sequencer split across
-the LPs: LHS cols 1–7 = sequencers 1–7, RHS cols 1–7 = sequencers 9–15.
+the LPs: LHS cols 1–7 = sequencers 1–7, RHS cols 1–4 = sequencers 9–12.
 Cols 8 on each side are reserved (sequencer 8 / sequencer 16, no clock division)
-and show legend colours only.
+and show legend colours only. RHS cols 5–7 (sequencers 13–15) stay dark:
+the TR-8 always runs at Full, one step per 1/16.
 
 Within each column the rows are split into two stacks:
 
@@ -76,9 +80,9 @@ cell blinks until the swap happens.
 
 - **LP press** at row = (speed or division), col = sequencer sets that
   sequencer's new division. Either player's LHS can edit sequencers 1–7; either
-  player's RHS can edit sequencers 9–15.
+  player's RHS can edit sequencers 9–12.
 - Pressing the already-active cell is a no-op.
-- Col 8 (reserved sequencer) and rows 4–5 (blank) are ignored.
+- Col 8 (reserved sequencer), RHS cols 5–7 and rows 4–5 (blank) are ignored.
 - LC has no per-row modifiers in this view.
 - **SHIFT + MUTE / SHIFT + SOLO are no-ops** on CLOCK_DIV. The view is
   explicitly excluded from reset and randomise: see
@@ -86,15 +90,51 @@ cell blinks until the swap happens.
 
 ### Behaviour
 
-Your press does not take effect at once. The cell blinks to show a change is
-pending, and MSEQ waits for the old division and the new one to line up on the
-same step before it swaps. That is what stops the step position jumping when
-the division changes.
+Your press does not take effect at once. The pad blinks to show a change is
+pending, and MSEQ swaps on the first tick where the old division and the new
+one both start their patterns. The sequencer is on step 1 either side of the
+swap, so the pattern carries on from its top instead of jumping to a different
+step. If both are already on step 1 when you press, the swap happens straight
+away, inside that step. With the transport stopped, a change applies at once.
 
-It is **not** bar-quantised, so how long the blink lasts depends on which two
-divisions are involved: neighbouring divisions line up quickly, distant ones
-can take several bars. If you want a change on the beat, make it early. Sequencers 8
-and 16 have no divider.
+The two figures show where those points fall. Each row is one division's steps
+on a shared timeline, in the colour of its legend pad, and the solid box in
+each row is step 1. A change between two rows lands where both rows have a
+solid box in the same column.
+
+<img src="/assets/mseq/clock-div-speed.svg" alt="Three rows of steps over four bars: FULL starts its pattern every bar, HALF every two bars and QUARTER every four. Diamonds below mark where FULL and HALF start together, every two bars, and where QUARTER meets either of them, every four" style="display:block;margin-inline:auto">
+
+<img src="/assets/mseq/clock-div-division.svg" alt="Three rows of steps over three bars: TRIPLETS starts its 12-step pattern every half bar, SIXTEENTHS every bar and DOTTED every bar and a half. Diamonds below mark where TRIPLETS and SIXTEENTHS start together, every bar, TRIPLETS and DOTTED every bar and a half, and SIXTEENTHS and DOTTED every three bars" style="display:block;margin-inline:auto">
+
+Every combination follows the same rule, mixed ones included. Take the two
+pattern lengths from the last column of the table above: the swap lands on the
+first length that holds a whole number of both, counted from when the
+transport started. Every division's step 1 lands on the bar line when you
+press Play. Full (1 bar) to Dotted full (1½ bars) lands every 3 bars,
+Triplet half (1 bar) to Dotted quarter (6 bars) every 6. The longest wait is
+12 bars, between Quarter and any dotted division.
+
+So a change is quantised to those shared starts, not to the bar. If you want
+it on a particular bar, press it early, or go through a division that lines up
+sooner. Sequencers 8 and 16 have no divider.
+
+A swap doesn't restart the count of passes. Every division counts its passes
+from Start, so the first pass after a swap has whatever number the new
+division is on at that moment. Swap from Full to Quarter at bar 5 and the first
+Quarter pass is the second since Start: it plays slots 5 to 8 of the
+[octave sequence](/documentation/MSEQ/octave-tree), and a 1:2 trig on it waits a pass. Mod trigs
+keep their places for the same reason: a 4:4 trig on Quarter fires in bars 13
+to 16 whatever bar you swapped on.
+
+### Dotted divisions and the 16-bar cycle
+
+Cued mutes, autodrops and cued loads land on the bar lines of MSEQ's 16-bar
+cycle (see [Mutes and row states](/documentation/MSEQ/mutes)). A dotted pattern lasts 6, 3 or
+1½ bars, so it lines up with the cycle only every third time round, every 48
+bars from Start. The rest of the time a dotted sequencer is usually partway
+through a step at the bar line. A cued mute still ends its notes on the bar
+line. A cued unmute brings the sequencer in at its next step, up to five 1/16s
+after the bar line and partway through its pattern.
 
 Every sequencer starts at Full, one step per 1/16, unless a session says
 otherwise.
@@ -102,8 +142,7 @@ otherwise.
 ### Cross-references
 
 - BPM source and MIDI clock entry: [Ableton setup](/documentation/MSEQ/ableton)
-- Swing delay (uses the same step-duration multiplier):
-  see Swing below
+- Swing, and which divisions it applies to: see Swing below
 - Excluded from reset/randomise: [Reset and randomise](/documentation/MSEQ/reset)
 
 ---
@@ -112,17 +151,24 @@ otherwise.
 
 ### What it does
 
-Swing delays every **second** step of a sequencer's pattern by a
-fraction of one step, producing a shuffle feel. Counting the grid the way the
-trig view labels it, steps 1–16, the delayed ones are the even-numbered steps:
-2, 4, 6 and so on, the off-beats. Each sequencer has its own swing setting, and
-the tempo and that sequencer's clock division together decide how long the
-delay actually is.
+Swing delays the **off-beat 16ths of the bar**, the 2nd, 4th, 6th and so on,
+by a fraction of one 16th, producing a shuffle feel. A step swings only when it
+starts exactly on one of those 16ths, and it moves by the same amount on every
+sequencer, whatever its clock division, so everything that swings lands
+together with the TR-8's swung hats. Each sequencer has its own swing setting.
 
-Which steps swing is a single 16-step pattern shared by every sequencer, and
-no control edits it, on the hardware or in the webapp. A new session starts
-with the even-numbered steps swung, as described above, and save and load
-carry the pattern with the session.
+At Full every second step starts on an off-beat 16th, so steps 2, 4, 6 and so
+on swing, as you would expect. On the other divisions it depends on where each
+step starts:
+
+| Division | Steps that swing |
+|----------|------------------|
+| Full | every even step |
+| Half, Quarter | none: every step starts on a beat or an 8th |
+| Triplet full, half and quarter | none: a triplet step on a 16th is always on an 8th |
+| Dotted full | steps 3, 7, 11 and 15 |
+| Dotted half | every even step |
+| Dotted quarter | none |
 
 Two controls drive it:
 
@@ -132,9 +178,9 @@ Two controls drive it:
 
 Both at zero is fully straight, which is also what reset gives you (see
 [Reset and randomise](/documentation/MSEQ/reset)). Each coarse level delays the swung steps by this
-much of one step:
+much of one 16th:
 
-| Coarse level | Fraction of one step |
+| Coarse level | Fraction of one 16th |
 |--------------|----------------------|
 | 0            | 0                    |
 | 1            | 1/16                 |
@@ -146,8 +192,7 @@ much of one step:
 | 7            | 1/2                  |
 
 The fine knob slides evenly towards the next level down the list, and a
-little past level 7, but never far enough for a swung step to reach the one
-after it.
+little past level 7.
 
 ### What you see
 
@@ -163,25 +208,33 @@ reports the fine offset on top of the coarse level: spring green for
 fine 0, then three progressively paler blues as the fine knob climbs
 (1–42, 43–84, 85 and over).
 
+On a sequencer whose clock division has no step on an off-beat 16th (Half,
+Quarter, the triplets and Dotted quarter), the pad lights **slate grey**
+instead, at the same height. Its swing does nothing on that division, but the
+MSEQ keeps the level, so you can still read and change it for when the
+sequencer swaps back.
+
 <figure class="fig-pair">
 <input type="radio" name="swing" id="swing-webapp" class="pick-webapp" checked>
 <label for="swing-webapp">webapp</label>
 <input type="radio" name="swing" id="swing-hardware" class="pick-hardware">
 <label for="swing-hardware">hardware</label>
-<img class="shot-webapp" src="/assets/mseq/swing.png" alt="A swing grid: on the LHS LP a staircase of single lit pads climbing one row per column from the bottom left, spring green except column 4 which is pale cyan; on the RHS LP seven pads all sitting on the bottom row, coloured spring green, pale mint, pale cyan, pale blue, pale cyan, pale mint and spring green; columns 8 and 16 are unlit">
-<img class="shot-hardware" src="/assets/mseq/hardware/swing.jpg" alt="A swing grid: on the LHS LP a staircase of single lit pads climbing one row per column from the bottom left, spring green except column 4 which is pale cyan; on the RHS LP seven pads all sitting on the bottom row, coloured spring green, pale mint, pale cyan, pale blue, pale cyan, pale mint and spring green; columns 8 and 16 are unlit, photographed on the hardware">
+<img class="shot-webapp" src="/assets/mseq/swing.png" alt="A swing grid: on the LHS LP a staircase of single lit pads climbing one row per column from the bottom left, spring green except column 4, which is pale cyan, and column 7 at the top, which is slate grey; on the RHS LP seven pads all sitting on the bottom row, coloured spring green, pale mint, pale cyan, pale blue, pale cyan, pale mint and spring green; columns 8 and 16 are unlit">
+<img class="shot-hardware" src="/assets/mseq/hardware/swing.jpg" alt="A swing grid: on the LHS LP a staircase of single lit pads climbing one row per column from the bottom left, spring green except column 4, which is pale cyan, and column 7 at the top, which is slate grey; on the RHS LP seven pads all sitting on the bottom row, coloured spring green, pale mint, pale cyan, pale blue, pale cyan, pale mint and spring green; columns 8 and 16 are unlit, photographed on the hardware">
 </figure>
 
 *Swing has two controls and this grid shows you both at once. **Vertical position
 is the coarse level**: sequencers 1 to 7 climb a level per column, pushing the
-swung step later by 0, 1/16, 1/12, 1/8, 1/4, 1/3 and 3/8 of a step in turn.
+swung step later by 0, 1/16, 1/12, 1/8, 1/4, 1/3 and 3/8 of a 16th in turn.
 **Colour is the fine offset** from the knob, which interpolates towards the next
 coarse level: spring green is none, then pale mint, pale cyan and pale blue as it
 climbs. Sequencers 9 to 15 all sit on coarse 0 and differ only in colour, fanning
-out from no fine offset to the top of the range and back down again.*
+out from no fine offset to the top of the range and back down again. Sequencer 7
+is on Half, so its pad is slate grey: it keeps coarse 6, but on Half that swings
+nothing.*
 
 *Sequencer 4 is the one to look at, because it is both raised and pale: coarse 3
-with fine on top, so its delay lands somewhere between 1/8 and 1/4 of a step
+with fine on top, so its delay lands somewhere between 1/8 and 1/4 of a 16th
 rather than on either. That is why there are two controls. Coarse gets you to the
 feel you want and fine lets you sit just off it. (Columns 8 and 16 are blank
 because those two sequencers have no swing of their own.)*
@@ -209,22 +262,12 @@ because those two sequencers have no swing of their own.)*
 - **SHIFT + SOLO (randomise)** gives the **pressed sequencer** a random coarse
   swing and leaves your fine adjustment alone. LHS col 9 does nothing here.
 
-### Behaviour
-
-The swung steps are held back by the swung amount before their notes fire. The
-delay is capped just short of a full step, so a swung step can never run past
-the step that follows it, however extreme the setting.
-
-If BPM is unavailable, the engine falls back to a small fixed delay
-proportional to the coarse level (`max(0, level)` ms), so the patch
-still runs in development without an Ableton clock.
-
 ### Cross-references
 
 - BPM source: [Ableton setup](/documentation/MSEQ/ableton)
 - Reset behaviour (per-sequencer only):
   [Reset and randomise](/documentation/MSEQ/reset)
-- Step-duration shared with clock division: see Clock Division above
+- Clock division: see Clock division above
 
 ---
 
@@ -315,7 +358,11 @@ handled differently:
 
 - When playback starts there is no phase history to follow, so the first real
   tick gets a one-shot snap and the opening downbeat does not spend several
-  beats drifting into place.
+  beats drifting into place. With a negative Clock Sync Delay, Live sends its
+  first ticks at about twice the normal rate to get its clock ahead of its
+  audio (the larger the delay, the longer the burst), and MSEQ follows that burst tick for tick through the first beat, so its first
+  beat is compressed exactly as Live's clock is and every note from the second
+  beat on is on time. Continue starts the same way as Start.
 - A USB or scheduler stall can make several ticks arrive late and then in a
   burst. MSEQ coasts at the last trusted rate while the clock is missing and
   lets the phase target absorb the burst. (The silence watchdog still stops
@@ -324,16 +371,16 @@ handled differently:
   that persists across several ticks. MSEQ resynchronises once rather than
   taking a bar to lean back into place.
 - The BPM reading travels by a separate path, so it can be stale or wrong.
-  MSEQ compares it with the measured clock and falls back to the measured rate
-  when the two disagree for long enough.
+  MSEQ follows the clock regardless and writes a `HINT` line to its log, so
+  you can fix the reading (see [Ableton setup](/documentation/MSEQ/ableton)).
 
 <img src="/assets/mseq/mseq-clock-5-when-things-go-wrong.svg" alt="The four special cases: transport start, clock dropout, a persistent large excursion, and a wrong tempo hint, plus the deliberate offset the loop holds rather than corrects" style="display:block;margin-inline:auto">
 
 An offset is not a failure at all. Live may send its clock early so that
 returning audio lands on the beat, and MSEQ holds that offset as part of the
-target instead of correcting it away. If what you hear sits ahead of Live's
-grid, the **MIDI Clock Sync Delay** slider is the place to fix it (see
-[Ableton setup](/documentation/MSEQ/ableton)).
+target instead of correcting it away. If what you hear from your instruments
+sits behind Live's grid, the **MIDI Clock Sync Delay** slider is the place to
+fix it (see [Ableton setup](/documentation/MSEQ/ableton)).
 
 ---
 

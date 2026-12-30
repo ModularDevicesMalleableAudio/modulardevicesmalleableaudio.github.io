@@ -79,10 +79,11 @@ velocity arps instead (see [Velocity and duty arps](/documentation/MSEQ/velo-dut
 together, to add a groove across a beat independently of the per-voice
 modulation.
 
-**The bottom row is boom-tsk.** On each TR-8 view the bottom row is a
-control slot rather than a normal pattern row. On unmuting it, the kit
-drops to a prefilled 4-4 kick and offbeat closed hat, and mutes every other
-TR-8 row that is playing, bringing the drums back to something square. See [Boom-tsk](/documentation/MSEQ/boom-tsk).
+**The bottom row of the main view is boom-tsk.** On the main TR-8 view the
+bottom row is a control slot rather than a normal pattern row. Unmuting it
+drops the kit to a fixed 4-4 kick and offbeat closed hat, and mutes every other
+TR-8 row that is playing, bringing the drums back to something square. The
+bottom row of the alt view is an ordinary rimshot row. See [Boom-tsk](/documentation/MSEQ/boom-tsk).
 
 <figure class="fig-pair">
 <input type="radio" name="tr8-main" id="tr8-main-webapp" class="pick-webapp" checked>
@@ -101,6 +102,17 @@ dark red and slate while it is off, turning teal when you unmute it.*
 
 The alt view is the same grid pointed at the other eight voices, so everything
 you know about editing trigs still applies; only the row map changes.
+
+**Sustains play fills.** A TR-8 voice is a one-shot, so a sustain cannot hold a
+note. Instead a sustain on the TR-8 plays a **fill**: hits at the voice's fill
+rate across the whole sustain, with a velocity profile over them, so two presses
+give a snare roll or a crash swell of any length up to 16 steps. Each voice's
+fill is set in the webapp. See [Ratchets](/documentation/MSEQ/ratchets#tr-8-sustains-play-fills).
+
+**Ratchets per voice.** Every TR-8 voice can carry its own ratchet on every
+step, edited in four views on sequencer 13: Ratchet (Main) and Ratchet (Alt) at
+column-9 slots 2 and 3, Ratchet velocity (Main) and Ratchet velocity (Alt) at
+slots 4 and 5. See [Ratchets](/documentation/MSEQ/ratchets#on-the-tr-8).
 
 <figure class="fig-pair">
 <input type="radio" name="tr8-alt" id="tr8-alt-webapp" class="pick-webapp" checked>
@@ -220,6 +232,8 @@ together. It is held per player, so the two of you can be on different kits at o
 | Surface | Sequencer | What it does |
 |------|---------|--------|
 | Drum cycler | 16 | Picks which drum destinations UP/DOWN walks through |
+| Ratchet (Main), Ratchet (Alt) | 13, slots 2 and 3 | A ratchet per voice per step; column 9 is the brush palette |
+| Ratchet velocity (Main), Ratchet velocity (Alt) | 13, slots 4 and 5 | A ratchet velocity profile per voice per step |
 | TR-8 alt latch | 13 (not a view) | Switches the TR-8 surface between the main and alt kit |
 
 <nav class="docs-page-nav" aria-label="Page navigation"><span class="prev">← Harmony<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/chord-voicing">Voicing and modulation</a></span><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#drums">Drums</a>: <strong>Drum views</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/boom-tsk">Boom-tsk</a></nav>

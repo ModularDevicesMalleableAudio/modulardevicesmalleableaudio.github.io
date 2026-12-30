@@ -30,6 +30,11 @@ Holding SHIFT and pressing MUTE resets all sixteen steps to the level of the row
 press, and holding SHIFT and pressing SOLO randomises them around it.
 [Reset and randomise](/documentation/MSEQ/reset) has the full matrix.
 
+Hold SHIFT on its own and the two synth step views show a second layer: Step Duty
+shows each step's **ratchet** and Step Velocity its ratchet **velocity profile**.
+Press a pad to set it, and press the lit pad again to clear it. Hold SHIFT + REC ARM and
+press a row to fill every step with it. [Ratchets](/documentation/MSEQ/ratchets) explains what they do.
+
 <figure class="fig-pair">
 <input type="radio" name="duty-01-contour" id="duty-01-contour-webapp" class="pick-webapp" checked>
 <label for="duty-01-contour-webapp">webapp</label>
@@ -75,9 +80,10 @@ different things. The value in bold is the neutral one.
 | 7 | `1/16.` | 86% | 1.15x |
 | 8 (top) | `1/8` | **100%** | 1.20x |
 
-The duty lengths are named at the Full clock division, where one step is a 16th.
-On a slower or faster sequencer they scale with the step: at Half, `1/16` lasts
-a whole Half step. See [Arp curves](/documentation/MSEQ/arp-curves#the-note-length-curve).
+The duty lengths here are named at the Full clock division, where one step is a
+16th. On a slower or faster sequencer they scale with the step: at Half, `1/16`
+lasts a whole Half step, an 8th. See
+[Arp curves](/documentation/MSEQ/arp-curves#the-note-length-curve).
 
 A value of 1 is never silence. On velocity it is the quietest value the MSEQ sends, and on duty
 it is the shortest note rather than no note. To stop a step firing, turn its trig off.
@@ -122,4 +128,4 @@ The note-length curve is per sequencer and you can edit it, so the duty column
 shows the default. The velocity column and the accent spread are fixed. See
 [Arp curves](/documentation/MSEQ/arp-curves).
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/selection">Selecting sequencers and views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><strong>Step values</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/octave-tree">Octave tree</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/reset">Reset and randomise</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/jam-keyboard">Jam keyboard</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><strong>Step values</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/ratchets">Ratchets</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

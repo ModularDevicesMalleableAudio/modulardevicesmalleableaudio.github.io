@@ -15,18 +15,22 @@ permalink: /documentation/MSEQ/views/trig
 ## Purpose
 
 The central editing surface and default view for every sequencer. Write
-which steps fire, set per-step percentage chance, conditional (mod/inv-mod) and
-sustain trigs, overlay Euclidean patterns, and set each row's play mode
+which steps fire, set per-step percentage chance, mod trigs and their inverses,
+and sustain trigs, overlay Euclidean patterns, and set each row's play mode
 (`UNMUTED` / `LEGATO` / `DRONE` / `MUTED`).
+
+## Layout
+
+<img src="/assets/mseq/pad-map-00-trig.svg" alt="Pad map of the trig view: steps 1 to 16 run across the LHS and RHS Launchpads, rows 1 to 8 from bottom to top, with the row mute buttons to the right outlined. Three note rows (C3 on row 1, D#3 on row 3, G3 on row 5) carry a teal-green trig on step 1, a tan trig mute on step 5, a green percentage-chance trig on step 9 and a pale pink 1:2 trig on step 13. A key under the grid names all fourteen trig status colours" style="display:block;margin-inline:auto">
 
 ## Interaction
 
 8 rows (row 1 bottom → row 8 top) × 16 steps: LHS LP columns 1–8 are steps 1–8,
 RHS columns 1–8 are steps 9–16. Each cell's colour shows its trig status
-(`OFF`, `ON`, `PERCENTAGE_CHANCE`, `TRIGMUTE`, `MOD1`–`MOD16`,
-`INVMOD4`–`INVMOD16`, sustain). LHS column 9 is the **row mute button**
+(off, on, percentage chance, trig mute, the mod trigs 1:2 to 16:16, their
+inverses not 4:4 to not 16:16, sustain). LHS column 9 is the **row mute button**
 for each row. Hold an LC modifier and press a step to write the
-corresponding status; with no modifier a press toggles `OFF` ↔ `ON`.
+corresponding status; with no modifier a press toggles off ↔ on.
 
 ## Shortcuts
 
@@ -34,14 +38,15 @@ corresponding status; with no modifier a press toggles `OFF` ↔ `ON`.
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle `OFF` ↔ `ON` (`TRIGMUTE` → `ON`; sustain steps break first) | <span class="cell-label">Modifiers</span> none |
-| SHIFT + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle `PERCENTAGE_CHANCE` (chance level set per-sequencer via LC knob) | <span class="cell-label">Modifiers</span> shift |
-| MUTE + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle `TRIGMUTE` (force-silence the step) | <span class="cell-label">Modifiers</span> mute |
+| Press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle off ↔ on (trig mute → on; sustain steps break first). Turning off the last trig on a ratcheted step parks it as a trig mute (on the TR-8, any ratcheted trig), unless a Euclidean hit lands there | <span class="cell-label">Modifiers</span> none |
+| Press twice within 350 ms | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> On a ratcheted trig: strip the ratchet (on a synth, the whole step's) and keep the trig as it was | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle percentage chance (chance level set per-sequencer via LC knob) | <span class="cell-label">Modifiers</span> shift |
+| MUTE + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle trig mute (force-silence the step). On a parked trig: off, and its ratchet deleted (on a synth, only when no other row plays the step) | <span class="cell-label">Modifiers</span> mute |
 | SOLO + press, twice | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Sustain region: first press = start, second press = end (wraps across bar end) | <span class="cell-label">Modifiers</span> solo |
-| REC ARM + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cycle mod division: `OFF` → `MOD1` → `MOD2` → `MOD4` → `MOD8` → `MOD16` → `OFF` | <span class="cell-label">Modifiers</span> rec_arm |
-| 8A + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Inverse mod: → `INVMOD4` (`MOD8` → `INVMOD8`, `MOD16` → `INVMOD16`); press again converts back to `MOD` | <span class="cell-label">Modifiers</span> 8a |
+| REC ARM + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cycle the mod trigs: off → 1:2 → 2:2 → 4:4 → 8:8 → 16:16 → off | <span class="cell-label">Modifiers</span> rec_arm |
+| 8A + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Inverse: → not 4:4 (8:8 → not 8:8, 16:16 → not 16:16); press again converts back to the mod trig | <span class="cell-label">Modifiers</span> 8a |
 | 8B + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Euclidean overlay: pressed step = rotation point; same step again toggles the row's Euclidean off | <span class="cell-label">Modifiers</span> 8b |
-| SHIFT + MUTE + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Reset row**: all 16 steps → `OFF`, Euclidean pattern cleared | <span class="cell-label">Modifiers</span> shift+mute |
+| SHIFT + MUTE + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Reset row**: all 16 steps → off, Euclidean pattern cleared, and the ratchet on the pressed step deleted | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Randomise row**: random-density trig fill | <span class="cell-label">Modifiers</span> shift+solo |
 
 ### Row mute buttons (LP column 9, LHS only)
@@ -75,13 +80,14 @@ corresponding status; with no modifier a press toggles `OFF` ↔ `ON`.
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press row 1 (bottom row, H) | <span class="cell-label">Where</span> Row mutes | <span class="cell-label">Action</span> Boom-TSK toggle: fires a fixed 4-on-the-floor BD (steps 1/5/9/13) + off-beat CH (steps 3/7/11/15) pattern on TR-8; immediately mutes every other row of sequencer 13 (main and alt) and force-unmutes the sequencer. Pressing again clears the patterns and re-mutes row 1. | <span class="cell-label">Modifiers</span> none |
+| Press row 1 (bottom row, H) | <span class="cell-label">Where</span> Row mutes, main TR-8 view | <span class="cell-label">Action</span> Boom-TSK toggle: fires a fixed 4-on-the-floor BD (steps 1/5/9/13) + off-beat CH (steps 3/7/11/15) pattern from row 1; immediately mutes every other row of sequencer 13 (main and alt) and force-unmutes the sequencer. No pattern or note array is written. Pressing again re-mutes row 1. | <span class="cell-label">Modifiers</span> none |
 
 ## See also
 
-- [Trigs](/documentation/MSEQ/trigs): status colours, mod bar tables, sustain semantics
+- [Trigs](/documentation/MSEQ/trigs): status colours, mod pass tables, sustain semantics
 - [Euclidean trigs](/documentation/MSEQ/euclidean): adding and controlling a Euclidean pattern, clear behaviour
 - [Mutes and row states](/documentation/MSEQ/mutes): row mode state machine and LED colours
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
+- [Ratchets](/documentation/MSEQ/ratchets): parking and removing ratchets, TR-8 sustain fills
 
-<nav class="docs-page-nav" aria-label="Page navigation"><span class="prev">← Sessions<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/cloud-sync-troubleshooting">Cloud sync troubleshooting</a></span><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference">View reference</a>: <strong>Trig</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-duty">Step Duty</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><span class="prev">← Sessions<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/cloud-sync-troubleshooting">Cloud sync troubleshooting</a></span><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference">View reference</a>: <strong>Trig</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-duty">Step Duty</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

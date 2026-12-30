@@ -16,6 +16,8 @@ Everything on this page is done over SSH on the Pi, as the `patch` user, unless
 it says otherwise. Install instructions are on [Setup](/documentation/MSEQ/setup); this page
 is what to do once it is installed and something is not right.
 
+<nav class="docs-contents" aria-label="On this page"><b>On this page:</b> <a href="#check-that-both-services-are-running">Check that both services are running</a><span class="sep" aria-hidden="true"> · </span><a href="#restart-mseq">Restart MSEQ</a><span class="sep" aria-hidden="true"> · </span><a href="#read-the-logs">Read the logs</a><span class="sep" aria-hidden="true"> · </span><a href="#shut-down-and-power-off">Shut down and power off</a><span class="sep" aria-hidden="true"> · </span><a href="#verify-a-fresh-install">Verify a fresh install</a><span class="sep" aria-hidden="true"> · </span><a href="#when-a-launchpad-or-launchcontrol-stops-responding">When a Launchpad or LaunchControl stops responding</a><span class="sep" aria-hidden="true"> · </span><a href="#when-the-synths-are-silent">When the synths are silent</a><span class="sep" aria-hidden="true"> · </span><a href="#change-mseqs-settings">Change MSEQ&#x27;s settings</a><span class="sep" aria-hidden="true"> · </span><a href="#change-the-pin">Change the PIN</a><span class="sep" aria-hidden="true"> · </span><a href="#change-the-hostname-or-the-wi-fi-network">Change the hostname or the Wi-Fi network</a><span class="sep" aria-hidden="true"> · </span><a href="#back-up-and-restore-sessions-without-cloud-sync">Back up and restore sessions without cloud sync</a><span class="sep" aria-hidden="true"> · </span><a href="#recover-a-damaged-catalog">Recover a damaged catalog</a><span class="sep" aria-hidden="true"> · </span><a href="#check-which-memory-allocator-mseq-runs-on">Check which memory allocator MSEQ runs on</a><span class="sep" aria-hidden="true"> · </span><a href="#update-to-a-new-runtime">Update to a new runtime</a><span class="sep" aria-hidden="true"> · </span><a href="#where-to-go-next">Where to go next</a></nav>
+
 ---
 
 ## Check that both services are running
@@ -77,6 +79,38 @@ If a device is still missing after that, confirm the system can see it at all
 with `aconnect -l`: a device that does not appear there is a cable, hub or power
 problem rather than an MSEQ one.
 
+## When the synths are silent
+
+Notes and CCs leave the Pi through `mseq_midi_out`, a small scheduler that sends
+each event 12 ms ahead so a busy moment in Pure Data doesn't make it late (that
+lead is a setting: see [Change MSEQ's settings](#change-mseqs-settings)). Run
+`aconnect -l` and look for a client called `mseq_midi_out`: its port 0 should be
+connected to the PiSound. If instead `Pure Data` port 13 (Midi-Out 1) is
+connected to the PiSound, the scheduler didn't load and MSEQ is sending through
+Pure Data directly, which still works but without the scheduling.
+`journalctl --user -u mseq -n 100 | grep midi_out` says why, on a line starting
+`midi_out: scheduled MIDI output unavailable`. If neither is connected to the
+PiSound, restart MSEQ, which wires them again.
+
+## Change MSEQ's settings
+
+A few settings that change how MSEQ runs live in `/etc/mseq/mseq.env`, one
+`NAME=value` per line, each with a default. Bootstrap installs the file with
+every line commented out, so a fresh Pi runs on the defaults. Edit it with
+`sudoedit /etc/mseq/mseq.env`, then restart MSEQ with `systemctl --user restart
+mseq`; nothing changes until you do.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `MSEQ_MIDI_OUT_LATENCY_MS` | 12 | How far ahead, in ms, notes and CCs are handed to the Pi's MIDI queue. A busy moment in Pure Data shorter than this doesn't make anything late, but the jam keyboard and knobs sound this much after you play them |
+| `MSEQ_MIDI_OUT_NOTE_OFF_LEAD_MS` | 0 | How far ahead of their time note-offs are sent, so a step's note-offs go out on the MIDI cable before its note-ons. Any lead also opens a gap of that length in legato rows, so a mono synth retriggers: leave it at 0 unless you are testing it |
+| `MSEQ_TICK_PROFILE` | off | `1` posts a `[tickprof]` line per bar to the log: how long each clock tick's work took and how many notes reached the MIDI queue late. It costs a little CPU: leave it off when you aren't measuring |
+
+A value MSEQ can't use (not a number, or out of range) is refused with a line in
+the log, `journalctl --user -u mseq | grep midi_out`, and the default is used.
+The file's own comments, copied from `install/mseq.env.example`, give each
+setting's range.
+
 ## Change the PIN
 
 The PIN ships as `1234` and lives in `/etc/mseq/webapp.env`, outside the
@@ -117,6 +151,17 @@ and moving the loser to a free slot. Files too damaged to read are logged and
 skipped rather than stopping the rebuild, so check the sequencer's log after a
 recovery boot to see which ones did not make it. If the result is not what you
 expected, restore a backup snapshot instead.
+
+## Check which memory allocator MSEQ runs on
+
+Pure Data runs on jemalloc, a memory allocator the runtime ships, because it
+makes Lua's clean-ups of unused memory much quicker and so keeps notes on time.
+`journalctl --user -u mseq | grep allocator` shows `start-mseq: allocator
+jemalloc` at each start. To go back to the system's allocator (only if jemalloc
+is suspected of a problem), move the library aside and restart: `sudo mv
+/opt/mseq/lib/libjemalloc.so.2{,.off}`, then `systemctl --user restart mseq`.
+The log then says `allocator glibc malloc`. Move it back the same way. A
+re-bootstrap puts it back too.
 
 ## Update to a new runtime
 

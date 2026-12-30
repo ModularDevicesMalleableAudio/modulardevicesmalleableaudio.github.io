@@ -19,19 +19,43 @@ fast it walks through the 16-bar chord grid, independent of its note clock
 division. Rates 1–4 keep the chord stable within each bar; rates 5–8
 advance the chord *within* a bar (chord-arpeggiation effects).
 
+The rate counts 1/16s from Start, not the sequencer's steps, so sequencers
+on the same rate share a chord at every moment. Each step plays the chord
+current at its start, so a sequencer whose steps are longer than the rate
+skips the chords in between: a Quarter sequencer on rate 8 plays only
+columns 1, 5, 9 and 13 of the progression. Rate 8 at Full, 7 at Half and
+6 at Quarter give one chord per step; no rate does on the dotted and
+triplet divisions.
+
+## Layout
+
+<img src="/assets/mseq/pad-map-25-chord-clock-division.svg" alt="Pad map of the chord clock division view from a capture of the rig. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 12 on the RHS LP, lit once in that sequencer&#x27;s colour on the row of its rate. Brackets beside the rows read every 1/16 on row 8, then every 1/8, every beat, every 1/2 bar, every bar on row 4, every 2 bars, every 4 bars, and every 8 bars on row 1. Every sequencer sits on row 4, the default" style="display:block;margin-inline:auto">
+
 ## Interaction
 
-A per-sequencer rate selector: one row per sequencer, the pressed column
-(1–8) is the rate. Rate meanings: 1 = every ~8 bars, 2 = every 4 bars,
+A per-sequencer rate selector: one column per sequencer (LHS columns 1–7 =
+sequencers 1–7, RHS columns 1–4 = sequencers 9–12), and the pressed row
+(1–8) is the rate. Each column lights one pad, in the sequencer's own
+colour, at its rate's row. Rate meanings: 1 = every 8 bars, 2 = every 4 bars,
 3 = every 2 bars, 4 = every bar (default), 5 = every half bar, 6 = every
-quarter bar, 7 = every 2 steps, 8 = every step. Both LPs stay in sync via
+beat, 7 = every 1/8, 8 = every 1/16. Both LPs stay in sync via
 shared LED feedback.
+
+A press queues the rate. The pending row **blinks** in the sequencer's
+colour, on the shared blink pulse, while the current rate's pad stays lit.
+The new rate takes over at its own next chord change: the first 1/16 after
+the press where 1/16s since Start divide by the new rate's length in 1/16s
+(128 at rate 1 down to 1 at rate 8). The blink therefore lasts at most one
+chord of the new rate. Pressing the rate already playing cancels a pending
+change. With the transport stopped, a press applies on the next engine
+bang.
 
 ## Shortcuts
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press column N (1–8) | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set that sequencer's chord advance rate to N | <span class="cell-label">Modifiers</span> none |
+| Press row N (1–8) in a sequencer's column | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set that sequencer's chord advance rate to N (applies at rate N's next chord change) | <span class="cell-label">Modifiers</span> none |
+| Press the row already playing while another blinks | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cancel the pending change | <span class="cell-label">Modifiers</span> none |
 | SHIFT + MUTE / SHIFT + SOLO | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **No-op**: deliberately excluded from reset/randomise (single-value view) | <span class="cell-label">Modifiers</span> any |
 
 ## See also
@@ -39,4 +63,4 @@ shared LED feedback.
 - [Key and following](/documentation/MSEQ/chords-and-scales), "Chord clock division": full rate table
 - [Chord progression view reference](/documentation/MSEQ/views/chord-prog): the progression being advanced
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cc-slew">CC Slew</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Clock Division</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/mw-toggle">Mod-Wheel Toggle</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-ratchet-velo">TR-8 Ratchet velocity</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Clock Division</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/mw-toggle">Mod-Wheel Toggle</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

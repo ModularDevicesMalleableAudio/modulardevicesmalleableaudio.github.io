@@ -19,12 +19,18 @@ global chord progression: for each of the 16 bars, choose whether to
 modulate (and how often) and by how many scale degrees. Lets different
 sequencers ride different movement over the same progression.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-04-cp-modulator.svg" alt="Pad map of the chord progression modulator view on both Launchpads, showing an example pattern. Columns are bars 1 to 16, LHS then RHS, with the row mute buttons to the right. Row 1 is the bar status row, lit teal green for on, green for percentage chance, pale pink for 1:2 and lilac for 2:2, or unlit for off. Row 5 is lit mustard across every bar as the zero centre. Above it, green pads in rows 6 to 8 mark a positive offset of +1 to +3; below it, red pads in rows 4 down to 2 mark a negative offset of −1 to −3" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 16 columns (LHS = bars 1–8, RHS = bars 9–16) × 8 rows in two bands:
 
-- **Bottom row (row 1)**: the toggle row, which cycles that bar's
-  modulation status OFF → ON → PERC_CHANCE → MOD1 → MOD2 → OFF.
+- **Bottom row (row 1)**: the toggle row, holding that bar's modulation
+  status. A press toggles it between off and on; SHIFT + press toggles
+  percentage chance (back to off from percentage chance); REC ARM + press
+  steps it to 1:2, then 2:2, then off.
 - **Rows 2–8**: the value grid, holding the scale-degree offset, from `−3` on row 2
   through `0` on row 5 to `+3` on row 8. This band draws a **bar growing out
   from the centre**, not a single lit cell: row 5 always carries a mustard
@@ -37,12 +43,14 @@ Edits take effect at the next bar boundary.
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press (toggle row, row 1) | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cycle that bar's status: OFF → ON → chance → MOD1 → MOD2 → OFF | <span class="cell-label">Modifiers</span> none |
+| Press (toggle row, row 1) | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle that bar's status between off and on (any other status → on) | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press (toggle row, row 1) | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set that bar's status to percentage chance; from percentage chance, back to off | <span class="cell-label">Modifiers</span> shift |
+| REC ARM + press (toggle row, row 1) | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Step that bar's status to 1:2, then 2:2, then off | <span class="cell-label">Modifiers</span> rec_arm |
 | Press (value rows 2–8) | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set that bar's scale-degree offset to the pressed row's value (row 5 = 0) | <span class="cell-label">Modifiers</span> none |
-| SHIFT + MUTE + press row 1 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset**: all 16 bars' status → ON | <span class="cell-label">Modifiers</span> shift+mute |
+| SHIFT + MUTE + press row 1 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset**: all 16 bars' status → on | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + MUTE + press value row | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Reset**: that single bar's offset → 0 | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + MUTE + press value row | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset**: all 16 bars' offsets → 0 | <span class="cell-label">Modifiers</span> shift+mute |
-| SHIFT + SOLO + press row 1 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise**: each bar's status → random OFF or ON | <span class="cell-label">Modifiers</span> shift+solo |
+| SHIFT + SOLO + press row 1 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise**: each bar's status → random off or on | <span class="cell-label">Modifiers</span> shift+solo |
 | SHIFT + SOLO + press value row | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Randomise**: that single bar's offset → random pick from {−3, −2, −1, 0, +1, +2, +3} | <span class="cell-label">Modifiers</span> shift+solo |
 | SHIFT + SOLO + press value row | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise**: all 16 bars' offsets → random picks | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -56,4 +64,4 @@ Edits take effect at the next bar boundary.
 - `docs/agent-notes/cp-modulator-frontend.md`: data-flow internals
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/row-octave">Row Octave (Octave Tree)</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Progression Modulator</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/jam-keyboard">Jam Keyboard</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/row-octave">Row Octave (Octave Tree)</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Progression Modulator</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/jam-keyboard">Jam Keyboard</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

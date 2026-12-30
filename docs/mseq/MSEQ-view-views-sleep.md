@@ -18,6 +18,10 @@ A display-only **power-saver**: dims the Launchpad between sets or during
 recording. No musical state is touched: sequencers, MIDI output, swing
 and clock division keep running.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-17-sleep.svg" alt="Pad map of the sleep view: every pad is dark except row 8, column 1 of the LHS LP, lit green and outlined as the lights on and off toggle" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Selecting SLEEP suppresses frontend redraws on that player's LP; the grid
@@ -37,4 +41,4 @@ position 81. Selecting any other view re-enables rendering.
 - [Clock and timing](/documentation/MSEQ/clock), "SLEEP"
 - [Selecting sequencers and views](/documentation/MSEQ/selection): view selection / exit path
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/drum-cycler">Drum Cycler</a><span class="sep" aria-hidden="true"> · </span><strong>Sleep</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-accent">TR-8 Accent</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/drum-cycler">Drum Cycler</a><span class="sep" aria-hidden="true"> · </span><strong>Sleep</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-accent">TR-8 Accent</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

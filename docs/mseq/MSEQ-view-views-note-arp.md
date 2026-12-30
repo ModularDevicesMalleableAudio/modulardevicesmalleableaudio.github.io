@@ -18,6 +18,10 @@ Store an 8-step **pitch pattern** per arpeggiator row, played back at its
 own length and position against the live major/minor scale tables. Pick a
 slot on the LHS overview, then write a pitch from the RHS keyboard.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-08-note-arp.svg" alt="Pad map of the note arp view from a capture. The LHS LP has one arp per row, columns as arp steps 1 to 8, with lit steps coloured by position from red through orange and yellow to green and labelled with their notes: every row has a red first step, and rows 1, 3 and 5 hold runs of three, five and two steps. The RHS LP is the keyboard for the selected slot, every pad labelled with its note from C3 at the bottom left to A#6 near the top right, with slate pads marking the root in each octave" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 **LHS LP.** 8×8 overview: rows are arp rows (top = row 8 … bottom = row 1),
@@ -26,6 +30,11 @@ step. Any LHS press selects that row+step for editing, whatever modifier is
 held. **RHS LP**: piano-keyboard editor for the selected row, with the
 scale-degree overlay marking the anchors in slate-grey across
 its 4 octaves. P1 and P2 edit state is fully independent.
+
+A random step keeps its centre pad lit on the RHS LP, and the note it plays
+next lights on the random beat (two short flashes every 1.2 s) on the copy of
+that note nearest the centre pad; on the LHS LP a random step goes dark on the
+beat.
 
 ## Shortcuts
 
@@ -45,6 +54,7 @@ its 4 octaves. P1 and P2 edit state is fully independent.
 |---|---|---|---|
 | Press a key | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the resolved pitch into the selected row's selected step | <span class="cell-label">Modifiers</span> none |
 | Press position 88 | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write a **rest** (no-note sentinel) into the slot | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press a key | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Make the step a **random step** around that note: each pass walks a few scale steps from the last, within an octave of the centre, never a rest. SHIFT on its lit centre pad makes it fixed; on another copy of the note it moves the centre pad; on another note it moves the centre. SHIFT on position 88 writes a plain rest | <span class="cell-label">Modifiers</span> shift |
 
 ### Whole-view behaviour
 
@@ -63,4 +73,4 @@ its 4 octaves. P1 and P2 edit state is fully independent.
 - [LaunchControl modifier buttons](/documentation/MSEQ/lc-status): modifier reference
 - [Reset and randomise](/documentation/MSEQ/reset): records the deliberate no-op
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/velo-arp">Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><strong>Note Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cc-arp">CC Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/velo-arp">Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><strong>Note Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cc-arp">CC Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

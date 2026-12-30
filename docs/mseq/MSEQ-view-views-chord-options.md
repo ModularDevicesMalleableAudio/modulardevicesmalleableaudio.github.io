@@ -19,6 +19,10 @@ The global tonal-centre control: sets the **root note** and **scale**
 chord-adjustment tweaks, and the per-sequencer **CP-follow toggle** that
 decides which sequencers track the chord progression at all.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-11-chord-options.svg" alt="Pad map of the chord options view from a capture. Row 8 is the chord-root strip, labelled C to G across the LHS LP and G# to B on the RHS LP, with the selected root C lit red and the others white or slate like piano keys. Two outlined regions at the right of the RHS LP mark the major and minor scale selectors on row 8 and the chord-adjustment selectors on row 7. Row 1 has one pad per sequencer, 1 to 7 on the LHS LP and 9 to 15 on the RHS LP, each lit in that sequencer&#x27;s colour" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Three bands on the shared view:
@@ -62,4 +66,4 @@ Three bands on the shared view:
 - [Toggle views](/documentation/MSEQ/toggles), "Chord progression toggle": engine semantics
 - [Note arp view reference](/documentation/MSEQ/views/note-arp): scale-mode interaction
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cc-arp">CC Arp</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Options (Root / Scale / CP Toggle)</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-prog">Chord Progression</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cc-arp">CC Arp</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Options (Root / Scale / CP Toggle)</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-prog">Chord Progression</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

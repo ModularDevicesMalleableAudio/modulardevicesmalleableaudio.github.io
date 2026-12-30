@@ -32,12 +32,12 @@
 <text x="32" y="414" class="t">cannot trigger it.</text>
 <rect x="358" y="271" width="322" height="157" fill="none" stroke="rgba(219,219,219,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="370" y="291" class="h" fill="#ed9d13">The tempo number is wrong</text>
-<text x="370" y="312" class="i" fill="#ed9d13">off by &gt; 3 BPM for 24 ticks</text>
+<text x="370" y="312" class="i" fill="#ed9d13">the tempo hint and the clock disagree</text>
 <text x="370" y="329" class="t">The tempo hint travels a different path from</text>
-<text x="370" y="346" class="t">the clock and can go stale. After a 48-tick</text>
-<text x="370" y="363" class="t">grace it is dropped in favour of the measured</text>
-<text x="370" y="380" class="t">rate. Real case: the hint sat at 138 while</text>
-<text x="370" y="397" class="t">the master ran 140, and later 136.</text>
+<text x="370" y="346" class="t">the clock and can go stale. MSEQ follows the</text>
+<text x="370" y="363" class="t">clock regardless, and a HINT line in its log</text>
+<text x="370" y="380" class="t">says so, so the hint can be fixed. Real case:</text>
+<text x="370" y="397" class="t">the hint sat at 138 while the master ran 140.</text>
 <rect x="20" y="450" width="660" height="102" fill="none" stroke="#b38aff" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="32" y="470" class="i" fill="#b38aff">offset: -250 to +250 ms, held as part of the target</text>
 <text x="32" y="487" class="t">Live transmits its clock early by the audio output latency, about 115 ms, so that an external</text>

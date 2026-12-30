@@ -18,6 +18,10 @@ Browse and mutate the local `patches/` session catalog. The view shows 98 slots
 across 14 pages, with per-sequencer data columns, a full-session action column,
 and chord-progression load/save pads.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-28-io.svg" alt="Pad map of the IO view from a capture. Row 8 is the live row: one pad per sequencer, 1 to 7 on the LHS LP and 9 to 15 on the RHS LP, white for unmuted. Rows 1 to 7 are session slots, with blue pads for saved sequencers. Outlined regions mark the undo and redo pad at LHS row 8, column 8, the whole-session column below it, the live chord progression at RHS row 8, column 8 and the saved chord progressions below it, and, in the round buttons to the right, the cloud-sync button on row 8 and the page indicator below it" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Rows 1–7 are session slots on the current page. The top row shows live-row
@@ -51,4 +55,4 @@ that cross-view cue instead of firing undo.
 - [Saving and loading sessions](/documentation/MSEQ/sessions): the player-facing catalog, gestures and cueing
 - [Google Drive session sync](/documentation/MSEQ/cloud-sync): how the cloud mirror is set up
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/autodrop">Autodrop</a><span class="sep" aria-hidden="true"> · </span><strong>Local session IO</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/peer-io">Peer session IO</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/autodrop">Autodrop</a><span class="sep" aria-hidden="true"> · </span><strong>Local session IO</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/peer-io">Peer session IO</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

@@ -60,6 +60,12 @@ A cue is not a next-bar promise. Pressed just after a boundary, it can sit for
 up to eight bars (or up to sixteen, if it only lands at bar 1) before anything
 happens.
 
+Cues land on the bar line, but a sequencer on a dotted clock division is
+usually partway through a step there: a cued mute ends its notes on the bar
+line, and a cued unmute brings it in at its next step, up to five 1/16s later.
+It lines up with the cycle again every 48 bars (see
+[Clock and timing](/documentation/MSEQ/clock#dotted-divisions-and-the-16-bar-cycle)).
+
 ### Autodrops
 
 An autodrop is the performative version: a mute that lands at the next timing
@@ -210,9 +216,15 @@ Each row can be in one of four play modes:
 | Mode | Behaviour |
 |------|-----------|
 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#d0914a;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>**Unmuted** | Normal step playback |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#428fff;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>**Legato** | Steps play with extended duty: notes connect into each other |
-| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>**Drone** | A single note fires immediately on entering this mode and is held continuously until the row leaves Drone mode |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#428fff;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>**Legato** | Each note runs to the row's next trig, even several passes away, and follows the chord progression while it holds. One note at a time |
+| <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#0fa586;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>**Drone** | A single note starts the moment the row enters this mode, on the note the row would play then, and holds until the row leaves Drone mode |
 | <span style="display:inline-block;inline-size:.95em;block-size:.95em;background:#000000;border:solid 1px rgba(219,219,219,0.5);border-radius:50%;vertical-align:-.12em;margin-inline-end:.55em"></span>**Muted** | Row is silent; no notes fire |
+
+Muting a row, muting its sequencer, letting an autodrop take the row out,
+switching the row to Drone or switching it out of Legato ends the notes the row
+is sounding straight away (within one MIDI clock tick), and stops its ratchet
+roll. That goes for an unmuted row too: a sustain or a long duty doesn't ring on
+after you mute it. Switching an unmuted row to Legato ends nothing.
 
 ### Cued transitions
 
@@ -266,15 +278,65 @@ where a row is and where it is going.
 > the unmuted colour is replaced by the per-voice drum colour instead: red for
 > kick and hand claps, green for snare and hats, blue for toms and rimshot.
 
+### Legato behaviour
+
+A legato note runs from its trig to the row's next trig that fires, however many
+passes away that is. With a 1:2 trig the note holds through the pass the trig
+skips, with 16:16 it holds for 16 passes, and with a percentage chance trig it
+holds through every pass that misses, up to 16 of them. If the row's trig still
+hasn't fired after 16 passes, the note ends there and the row stays silent until
+it next fires. A plain trig on every pass gives a note one pass long.
+
+The row plays one note at a time. If you add a trig while a note holds, or edit
+a mod trig or a chance so the row fires sooner, the held note ends as the new
+one starts. If you edit the row so it fires later (delete the trig the note was
+holding to, change a 1:2 trig to 4:4, lower the chance), the note holds on to
+the row's new next trig, with no gap. The same goes for a clock division change
+that moves the row's next trig: the note holds until the row actually fires. If you delete the row's last trig, turn
+every trig on it into a trig mute, or set its chance to 0 so it can no longer
+fire, the held note ends straight away. Nothing else you do while a note holds
+ends it early: turning a knob, muting another row, or editing another row or
+sequencer leaves it sounding.
+
+While a note holds, it follows the row: on each of the sequencer's steps it
+sounds the pitch a trig on the row would play on that step.
+
+- **Chord changes, the chord modulator and inversions** (fixed and random,
+  random drops included), the chord row octaves, a change of key, root or
+  octave, and the octave sequence all move it. It moves on the sequencer's own
+  steps, so on a slow clock division a chord change that falls between two steps
+  moves the note on the next one.
+- **The note arp stays put.** The note keeps the arp position it fired from, so
+  it doesn't jump to the next arp note early. Edit that arp cell and the held
+  note follows the edit from the next step. A random arp step keeps the value it
+  rolled.
+- **A move** sends a note-off, then a note-on at the new pitch, with the same
+  velocity and the same end. A note that stays on the same pitch (a common tone)
+  keeps sounding without a new note-on.
+- **Nothing to play** ends the note: if the arp cell becomes a rest, or the note
+  would fall below the bottom of the MIDI range, the held note stops, and so does
+  any ratchet roll on the row. A note that would go past the top of the range
+  folds down by octaves, as a trig's does.
+
+Another row that plays the held note's pitch strikes it again (a note-off, then
+a note-on), so you still hear its rhythm, and the legato note carries on to its
+own end afterwards.
+
 ### Drone behaviour
 
-When a row enters Drone mode, MSEQ fires the note that row would play at that
-moment (its current note-arp position, under the current scale, chord and
-octave settings) and holds it as a sustained MIDI note-on. When the row leaves
-Drone mode, MSEQ sends a note-off for that held note. The drone keeps the note
-it started with: change the chord or scale later and the held note does not
-follow. If the row has an octave sequence, the drone takes the octave set for
-steps 1 to 4, whichever step the playhead is on when you press.
+When a row enters Drone mode, MSEQ starts the note a trig on that row would play
+at that moment (its current note-arp position, the chord that is playing with
+its modulator and inversion, and the octave the row's octave sequence sets for
+the step the playhead is on) and holds it as a sustained MIDI note-on. When the
+row leaves Drone mode, MSEQ sends a note-off for that held note. The drone keeps
+the note it started with: change the chord or scale later and the held note does
+not follow.
+
+Another row that plays the drone's pitch strikes it again (a note-off, then a
+note-on), so its rhythm stays audible, and the drone keeps sounding after that
+row's note ends. Two drone rows on the same pitch sound one note, which stops
+when the last of them stops. The jam keyboard gives way to a drone's pitch, as
+it does to any note a sequencer is playing.
 
 A drone sounds only while its sequencer is unmuted. Mute the sequencer, or let
 a mute autodrop take it out, and MSEQ stops the drone along with every other
@@ -284,4 +346,4 @@ every drone too, and pressing Start brings each one back the same way. Loading
 a session, a sequencer or a chord progression, or undoing a load, does the
 same: every drone that is still meant to sound restarts on the next step.
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/selection">Selecting sequencers and views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/octave-tree">Octave tree</a><span class="sep" aria-hidden="true"> · </span><strong>Mutes and row states</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/reset">Reset and randomise</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/jam-keyboard">Jam keyboard</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/octave-tree">Octave tree</a><span class="sep" aria-hidden="true"> · </span><strong>Mutes and row states</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

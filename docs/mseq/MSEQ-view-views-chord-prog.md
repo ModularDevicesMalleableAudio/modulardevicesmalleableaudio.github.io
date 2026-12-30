@@ -18,13 +18,23 @@ Sequence which **chord** plays on each bar of the 16-bar cycle, with an
 optional per-bar **inversion**. Global. Every chord-following sequencer
 reads the same progression.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-12-chord-prog.svg" alt="Pad map of the chord progression view from a capture: bars 1 to 16 across both Launchpads, rows bracketed as chord 1 at the bottom to chord 8 at the top. Four blocks of four bars sit on chords 1, 4, 5 and 1, mostly white for root position, with the last pad of each block blue, red, mustard and green for its inversion, and bar 1 magenta as the bar playing now" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 16 columns (LHS LP = bars 1–8, RHS = bars 9–16) × 8 rows (chord degrees,
 top = 8 … bottom = 1). The lit cell per column is that bar's chord; its
 colour is the inversion (white = root, mustard = third, red = fifth,
-blue = random inversion, green = random status). The current bar is
-highlighted magenta. Both players edit the same shared arrays.
+blue = random inversion, green = random status). The column playing now
+is highlighted magenta. Each player's playhead follows the chord clock
+division of the synth sequencer that player was on before entering the
+meta-sequencer's views: the column is the slot that sequencer plays now
+(1/16s since Start divided by its rate's length in 1/16s, modulo 16). With
+no previous synth sequencer, the TR-8, or a sequencer whose CP toggle is
+off, the playhead moves once a bar. Both players edit the same shared
+arrays.
 
 ## Shortcuts
 
@@ -48,4 +58,4 @@ highlighted magenta. Both players edit the same shared arrays.
 - [Chord clock division view reference](/documentation/MSEQ/views/chord-clock-division): per-sequencer advance rate
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-options">Chord Options (Root / Scale / CP Toggle)</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Progression</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-edit">Chord Edit (Voicing Mask)</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-options">Chord Options (Root / Scale / CP Toggle)</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Progression</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-edit">Chord Edit (Voicing Mask)</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

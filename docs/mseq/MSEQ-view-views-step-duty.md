@@ -30,13 +30,20 @@ On the default curve the eight rows are:
 | 7 | `1/16.` (1.5×) |
 | 8 (top) | `1/8` (2.0×) |
 
-The curve is per-sequencer and editable, so a row can be pointed at any of
-the 16 note lengths, up to `1/1` (see [Arp curves](/documentation/MSEQ/arp-curves)).
+The names are the lengths at the Full clock division, where one step is a
+16th. Each value lasts its multiple of the sequencer's own step, so on another
+division it lasts that many of that division's steps: at Half, value 5 lasts
+an 8th. The curve is per-sequencer and editable, so a row can be pointed at
+any of the 16 note lengths, up to `1/1` (see [Arp curves](/documentation/MSEQ/arp-curves)).
 
 The sequencer's duty arp then lengthens or shortens the step's note, one
 note length at a time: an arp value of 5 plays the step's length unchanged,
 each value above 5 one length longer and each value below 5 one shorter,
 stopping at `1/64` and `1/1` (see [Velocity and duty arps](/documentation/MSEQ/velo-duty-arps)).
+
+## Layout
+
+<img src="/assets/mseq/pad-map-01-step-duty.svg" alt="Pad map of the step duty view from a capture: steps 1 to 16 across both Launchpads, one lit pad per step at the height of its value, over slate columns on steps where a row trigs. Brackets beside rows 8 down to 1 give the note length each row sets: 1/8, 1/16., 1/8T, 1/16 (neutral), 1/32., 1/16T, 1/32 and 1/64. A key gives the value colours by row" style="display:block;margin-inline:auto">
 
 ## Interaction
 
@@ -48,6 +55,14 @@ Euclidean hit) are shaded slate behind the contour. Values and shading both
 follow the sequencer's rotation. Pressing a pad writes that row's value to that step
 instantly. No modifier needed.
 
+While SHIFT is held (alone or with REC ARM) the grid shows the **ratchet
+layer** instead: each step's ratchet at its row (row 1 = None, which
+lights nothing), in that row's colour. A roll's tail lights the following
+steps at the same height, in the shared tail colour, up to where the last row
+playing the step stops. An open-ended ratchet's tail always reaches that point,
+up to 15 steps on; on a sustain start it ends with the sustain. A ratchet on a
+step where no row fires lights trig-mute tan. See [Ratchets](/documentation/MSEQ/ratchets).
+
 ## Shortcuts
 
 | Gesture | Where | Action | Modifiers |
@@ -57,13 +72,16 @@ instantly. No modifier needed.
 | SHIFT + MUTE + press | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset**: all 16 steps → `6` (row 6, `1/8T` on the default curve) | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press row R | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Randomise**: all 16 steps gaussian around row R (clamped to rows 1–8) | <span class="cell-label">Modifiers</span> shift+solo |
 | SHIFT + SOLO + press | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise**: all 16 steps uniform random across values 1–8 | <span class="cell-label">Modifiers</span> shift+solo |
+| SHIFT + press row R | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Ratchet layer**: set the step's ratchet to row R; the lit pad again clears it to None | <span class="cell-label">Modifiers</span> shift |
+| SHIFT + REC ARM + press row R | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Ratchet layer**: every step's ratchet → row R; row 1 clears them all | <span class="cell-label">Modifiers</span> shift+rec_arm |
 | Row-mode gestures | <span class="cell-label">Where</span> Row mutes | <span class="cell-label">Action</span> Row play-mode controls still apply (see "Row mode" in [Trig view reference](/documentation/MSEQ/views/trig)) | <span class="cell-label">Modifiers</span> any |
 
 ## See also
 
 - [Step values](/documentation/MSEQ/step-views): shared step-view gesture model
 - [Arp curves](/documentation/MSEQ/arp-curves): editing which note lengths the eight rows pick
+- [Ratchets](/documentation/MSEQ/ratchets): the eight ratchets and how a roll plays
 - [Velocity and duty arps](/documentation/MSEQ/velo-duty-arps): cyclic duty **arp** (this view's arp sibling)
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/views/trig">Trig</a><span class="sep" aria-hidden="true"> · </span><strong>Step Duty</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-velo">Step Velocity</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/views/trig">Trig</a><span class="sep" aria-hidden="true"> · </span><strong>Step Duty</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-velo">Step Velocity</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

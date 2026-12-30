@@ -42,13 +42,24 @@ pattern is gone. If you want a way back, save the session first (see
 
 ### Trigs
 
-- **Reset**: clears the pressed row, Euclidean overlay included.
-- **Randomise**: refills the pressed row at a random density.
+- **Reset**: clears the pressed row, Euclidean overlay included. If the pad you
+  press sits on a step with a [ratchet](/documentation/MSEQ/ratchets), that ratchet is deleted
+  too; every other ratchet stays.
+- **Randomise**: refills the pressed row at a random density. Ratchets stay.
 
 ### Step duty, step velocity and TR-8 accent
 
 - **Reset**: sets the whole row to the value of the row you pressed.
 - **Randomise**: scatters the values around the pressed row's value, so the shape stays but the detail moves.
+- Neither touches ratchets. To fill every step with one ratchet or profile, hold
+  **SHIFT + REC ARM** in Step Duty or Step Velocity and press a row; row 1
+  clears them all.
+
+### TR-8 Ratchet and Ratchet velocity
+
+- **Reset**: clears every ratchet (or sets every profile to Flat) on the pressed row.
+- **Randomise**: puts Double, Triplet or Burst on about a third of the row's
+  trigs, or random profiles on its ratcheted pads.
 
 ### Row octave
 
@@ -75,6 +86,14 @@ pattern is gone. If you want a way back, save the session first (see
 - **Reset**: fills the selected arp with its current value.
 - **Randomise**: scatters the values around the current value.
 
+### Random steps on the arps
+
+Reset, randomise and presets on the velocity, duty, TR-8 velocity, CC and note
+arps all write fixed values, so they clear any
+[random steps](/documentation/MSEQ/velo-duty-arps#random-steps) they touch. Keep the two
+apart: SHIFT + SOLO **randomises once**, writing new fixed values you then
+keep, while a random step **rolls every time it plays**.
+
 ### Jam keyboard
 
 - **Reset**: clears the whole 16-step gate pattern and releases any held notes.
@@ -93,6 +112,6 @@ reset and presets instead: hold MUTE and press the LHS overview to load one of
 [Preset Figures](/documentation/MSEQ/note-arp#preset-figures).
 
 The LaunchControl arrows have reset and randomise gestures of their own, for a
-sequencer's trig rotation: see [pattern-rotation.md](/documentation/MSEQ/rotation).
+sequencer's trig rotation: see [Pattern rotation](/documentation/MSEQ/rotation).
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/selection">Selecting sequencers and views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/octave-tree">Octave tree</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><strong>Reset and randomise</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/jam-keyboard">Jam keyboard</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><strong>Reset and randomise</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

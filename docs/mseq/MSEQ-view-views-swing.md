@@ -14,13 +14,17 @@ permalink: /documentation/MSEQ/views/swing
 
 ## Purpose
 
-Delay every **second step** of a sequencer's pattern by a fraction of one
-step to produce shuffle. Counted as the trig view labels them, the delayed
-steps are the even-numbered ones (2, 4, 6 …). Each sequencer has a coarse
-row-selected level (row 1 = straight, row 8 = half a step) plus a fine offset
-that interpolates toward the next coarse level. Which steps swing is one
-16-step pattern shared by every sequencer; no control on the hardware or in
-the webapp edits it.
+Delay the **off-beat 16ths of the bar** (the 2nd, 4th, 6th …) by a fraction
+of one 16th to produce shuffle. A step swings only when it starts exactly on
+one of those 16ths: at Full that is every even step, at Dotted full steps 3, 7,
+11 and 15, at Dotted half every even step, and at Half, Quarter, the triplets
+and Dotted quarter no step. Each sequencer has a coarse row-selected level
+(row 1 = straight, row 8 = half a 16th) plus a fine offset that interpolates
+toward the next coarse level.
+
+## Layout
+
+<img src="/assets/mseq/pad-map-15-swing.svg" alt="Pad map of the swing view from a capture. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 15 on the RHS LP, and the row is the coarse level, from coarse 0 on row 1 to coarse 7 on row 8. The LHS LP climbs as a staircase with one slate pad; the RHS LP sits along row 1 with colours fanning from spring green to pale blue as the fine offset rises" style="display:block;margin-inline:auto">
 
 ## Interaction
 
@@ -28,8 +32,10 @@ The grid shows each sequencer's current swing level; column = sequencer
 (LHS cols 1–7 → sequencers 1–7, RHS cols 1–7 → sequencers 9–15), row = coarse level.
 A single pad lights at the level's height rather than a bar, and its
 colour reports the fine offset: spring green at fine 0, then paler blues
-as the fine knob climbs. Column 8 of each LP stays dark, because it
-would land on the LC page sequencers, which have no swing.
+as the fine knob climbs. On a sequencer whose division has no step on an
+off-beat 16th, the pad lights slate grey instead, at the same height: the MSEQ
+keeps the level for when the division changes. Column 8 of each LP stays dark, because
+it would land on the LC page sequencers, which have no swing.
 
 Pressing a pad also aims the fine knob at that sequencer. The knob is
 bottom-row knob 8 on your own LaunchControl, whichever user template you
@@ -53,4 +59,4 @@ there isn't one it does nothing until you press a pad.
 - [LaunchControl knobs and faders](/documentation/MSEQ/lc-knobs): knob/template reference
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/clock-div">Clock Division</a><span class="sep" aria-hidden="true"> · </span><strong>Swing</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/drum-cycler">Drum Cycler</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/clock-div">Clock Division</a><span class="sep" aria-hidden="true"> · </span><strong>Swing</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/drum-cycler">Drum Cycler</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

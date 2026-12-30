@@ -36,7 +36,7 @@ Then any device on the same WiFi network as the Pi.
 
 1. Open `http://<your-pi-hostname>:8080/` in the browser.
 2. Enter the PIN and press **Connect**. It is `1234` until you change it (see
-   [setup-debugging.md](/documentation/MSEQ/setup-debugging#change-the-pin)).
+   [Setup debugging](/documentation/MSEQ/setup-debugging#change-the-pin)).
 3. Under **Select player**, press **P1** or **P2**.
 
 A wrong PIN gives no message: the box clears and waits for another try. After a
@@ -80,7 +80,12 @@ From top to bottom, and left to right:
   above the round buttons (or **none**, when the sequencer is not following the
   chord progression).
 - **The grid** is your two Launchpads side by side: steps 1 to 8 on the left
-  half, 9 to 16 on the right, row 1 at the bottom.
+  half, 9 to 16 on the right, row 1 at the bottom. In the trig view a trig that
+  will [ratchet](/documentation/MSEQ/ratchets) carries a small icon in its top-right corner: one
+  tooth per hit (up to four), their heights following the ratchet's velocity
+  profile, and an arrow underneath when the roll runs past its step. A parked
+  trig shows the icon hollow. On the TR-8, a sustain start shows its voice's
+  fill.
 - **The round buttons** to the right of the grid are column 9 of the left
   Launchpad. In the trig view they set each row's play mode, and their colour
   is the row's mute state (see [Mutes and row states](/documentation/MSEQ/mutes)).
@@ -148,9 +153,9 @@ are on. Press the icon again to hide it.
 Everything beyond the grid is reached from the icons at the top right.
 
 - **Sessions** (the disk icon) opens the save and load page, described in
-  [webapp-sessions.md](/documentation/MSEQ/webapp-sessions).
+  [Saving and loading in the browser](/documentation/MSEQ/webapp-sessions).
 - **Settings** (the cog) opens the settings page, described in
-  [webapp-settings.md](/documentation/MSEQ/webapp-settings). Its **Sessions** group also links to
+  [Settings and layout](/documentation/MSEQ/webapp-settings). Its **Sessions** group also links to
   Save / load sessions and to two pages the hardware has no equivalent for:
   - **CC mapping**, which chooses the CC each CC-arp row sends. See
     [CC assignments](/documentation/MSEQ/cc-assignments#setting-up-your-own).
@@ -291,7 +296,7 @@ Three banners can appear across the top of the page.
 - **MSEQ not responding…** The page is connected, but the sequencer itself is
   not answering, so the grid stops changing. The webapp and the sequencer are
   two separate programs on the Pi, and this banner means the webapp is fine and
-  the sequencer is not. [setup-debugging.md](/documentation/MSEQ/setup-debugging#restart-mseq)
+  the sequencer is not. [Setup debugging](/documentation/MSEQ/setup-debugging#restart-mseq)
   covers restarting it.
 - **MIDI unavailable**, followed by a note that input is disabled. The webapp
   cannot reach the sequencer's input ports, the virtual MIDI ports that carry
@@ -301,14 +306,14 @@ Three banners can appear across the top of the page.
   rewires the ports.
 
 If the page will not load at all, or never gets past the PIN, work through
-[setup-debugging.md](/documentation/MSEQ/setup-debugging).
+[Setup debugging](/documentation/MSEQ/setup-debugging).
 
 ---
 
 ## Cross-references
 
-- [webapp-settings.md](/documentation/MSEQ/webapp-settings): every row of the Settings page
-- [webapp-sessions.md](/documentation/MSEQ/webapp-sessions): saving and loading from the browser
+- [Settings and layout](/documentation/MSEQ/webapp-settings): every row of the Settings page
+- [Saving and loading in the browser](/documentation/MSEQ/webapp-sessions): saving and loading from the browser
 - [Selecting sequencers and views](/documentation/MSEQ/selection): how
   sequencer and view selection behave, on the hardware and here
 - [LaunchControl modifier buttons](/documentation/MSEQ/lc-status): the LaunchControl modifiers

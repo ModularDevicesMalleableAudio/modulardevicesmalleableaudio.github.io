@@ -19,6 +19,10 @@ keyboard whose held notes only sound on active steps of a shared 16-step
 trig pattern. It is not a play-on-press keyboard: the pattern releases
 the held notes into the engine.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-05-jam-keyboard.svg" alt="Pad map of the jam keyboard view from a capture. Row 8 is the trig pattern, steps 1 to 8 on the LHS LP and 9 to 16 on the RHS LP, with a few coloured trig pads. Rows 1 to 7 are the keyboard, repeated whole on each Launchpad: mustard held-note pads and slate octave-start markers. The last pad of row 7 on each LP is outlined as the freeze pad, lit red for locked" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Rows 1–7 are a piano-style keyboard spanning ~4 octaves (octave-start
@@ -26,6 +30,9 @@ markers highlighted). Row 8 is the trig-pattern editor, split across each
 player's own pair of LPs: **your LHS LP** edits steps 1–8, **your RHS LP**
 edits steps 9–16. Both players share one note-gate table and one pattern.
 Hold keys to gate notes; release to clear.
+
+Each note lasts one step, scaled by the sequencer's duty knob: one step at the
+centre detent, two at full.
 
 ## Shortcuts
 
@@ -43,13 +50,13 @@ Hold keys to gate notes; release to clear.
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle step OFF ↔ ON | <span class="cell-label">Modifiers</span> none |
-| SHIFT + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle PERCENTAGE_CHANCE | <span class="cell-label">Modifiers</span> shift |
-| MUTE + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> TRIGMUTE | <span class="cell-label">Modifiers</span> mute |
+| Press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle step off ↔ on | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Toggle percentage chance | <span class="cell-label">Modifiers</span> shift |
+| MUTE + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Trig mute | <span class="cell-label">Modifiers</span> mute |
 | SOLO + press row 8, twice | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Sustain: start step, then end step | <span class="cell-label">Modifiers</span> solo |
-| REC ARM + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cycle MOD1 → MOD2 → MOD4 → MOD8 → MOD16 | <span class="cell-label">Modifiers</span> rec_arm |
-| 8A + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cycle INVMOD4 → INVMOD8 → INVMOD16 | <span class="cell-label">Modifiers</span> 8a |
-| SHIFT + MUTE + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Reset the whole pattern**: all 16 steps → OFF + engine all-notes-off. Any row-8 cell, no undo | <span class="cell-label">Modifiers</span> shift+mute |
+| REC ARM + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cycle the mod trigs: 1:2 → 2:2 → 4:4 → 8:8 → 16:16 | <span class="cell-label">Modifiers</span> rec_arm |
+| 8A + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Cycle the inverses: not 4:4 → not 8:8 → not 16:16 | <span class="cell-label">Modifiers</span> 8a |
+| SHIFT + MUTE + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Reset the whole pattern**: all 16 steps → off + engine all-notes-off. Any row-8 cell, no undo | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press row 8 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Randomise the whole pattern**: all 16 steps. Any row-8 cell, no undo | <span class="cell-label">Modifiers</span> shift+solo |
 
 > The freeze pad is a **shared** latch keyed on the jam sequencer, not per player:
@@ -65,4 +72,4 @@ Hold keys to gate notes; release to clear.
 - [LaunchControl modifier buttons](/documentation/MSEQ/lc-status): modifier reference
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cp-modulator">Chord Progression Modulator</a><span class="sep" aria-hidden="true"> · </span><strong>Jam Keyboard</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/duty-arp">Duty Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cp-modulator">Chord Progression Modulator</a><span class="sep" aria-hidden="true"> · </span><strong>Jam Keyboard</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/duty-arp">Duty Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

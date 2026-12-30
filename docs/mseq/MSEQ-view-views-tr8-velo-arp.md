@@ -19,6 +19,10 @@ velocity arp arrays. **Alt-kit aware**: writes go to the main
 (`tr8_velo_arp_*`) or alt (`tr8_velo_arp_*_alt`) arrays depending on the
 TR-8 alt latch state.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-19-tr8-velo-arp.svg" alt="Pad map of the TR-8 velocity arp view from a capture of the rig, every arp one step long. The LHS LP has one arp per voice, columns as arp steps 1 to 8, each step coloured by its velocity value (a longer arp shows its playing step white). The RHS LP shows the selected voice&#x27;s arp, one pad per arp step at its value&#x27;s height: step 1 in its velocity colour, and the seven steps past the arp&#x27;s length in slate" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Two-stage editor. **LHS LP**: overview of all 8 rows' arp patterns and the
@@ -28,6 +32,10 @@ stored value's height, not a filled bar. If a drum-cycle event arrives while
 this view is open, the view stays visible (so the editor can follow the new
 alt state) even though the sequencer selection snaps.
 
+A random step keeps its centre pad lit on the RHS LP, and the value it plays
+next lights on the random beat (two short flashes every 1.2 s) in the same
+column; on the LHS LP a random step goes dark on the beat.
+
 ## Shortcuts
 
 ### LHS: overview side
@@ -36,7 +44,6 @@ alt state) even though the sequencer selection snaps.
 |---|---|---|---|
 | Press row R, col N | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Select row R; a double-tap within 350 ms sets its length to N slots | <span class="cell-label">Modifiers</span> none |
 | SHIFT + press row R, col N | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Select row R and set its length to N slots immediately | <span class="cell-label">Modifiers</span> shift |
-| Press row R, col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> Select row R without changing its length | <span class="cell-label">Modifiers</span> none |
 | SHIFT + MUTE + press row R, col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset** the pressed row's voice to its canonical value: ghost rows 3, boom-tsk 8, all others 6 (alt-view-aware) | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise** the selected arp freely across values 1–8 | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -45,7 +52,8 @@ alt state) even though the sequencer selection snaps.
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
 | Press | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the pressed row's value into the selected row's arp step (column 1–8) | <span class="cell-label">Modifiers</span> none |
-| SHIFT + press column N | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the selected row's length to N slots (this can shrink the length; alt-view-aware) | <span class="cell-label">Modifiers</span> shift |
+| Double-tap row R, column N (40–350 ms apart) | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the selected row's length to N slots (this can shrink the length; alt-view-aware) | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Make the step a **random step** around row R (a fresh value each pass, spread set by the percentage chance knob). SHIFT on a random step's own row makes it fixed there; on another row it moves the centre. On a row whose curve point is a rest, SHIFT writes a plain rest instead. | <span class="cell-label">Modifiers</span> shift |
 | SHIFT + MUTE + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Reset**: fill selected arp with row R's value (alt-view-aware) | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Randomise**: selected arp gaussian around row R | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -60,4 +68,4 @@ for the TR-8 velocity arp.
 - [Selecting sequencers and views](/documentation/MSEQ/selection): velocity-arp view persistence on drum-cycle
 - [Reset and randomise](/documentation/MSEQ/reset): canonical reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-accent">TR-8 Accent</a><span class="sep" aria-hidden="true"> · </span><strong>TR-8 Velocity Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cc-slew">CC Slew</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/tr8-accent">TR-8 Accent</a><span class="sep" aria-hidden="true"> · </span><strong>TR-8 Velocity Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cc-slew">CC Slew</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

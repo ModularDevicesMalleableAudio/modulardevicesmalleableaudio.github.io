@@ -17,6 +17,10 @@ permalink: /documentation/MSEQ/views/velo-arp
 Modulate each row's **velocity** with a short cyclic pattern (up to 8
 values, independent length per row), instead of a fixed per-step value.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-07-velo-arp.svg" alt="Pad map of the velocity arp view from a capture, laid out like the duty arp: one arp per row on the LHS LP with a white playing step, and the selected row&#x27;s values on the RHS LP, one pad per arp step at its value&#x27;s height, slate past the arp length" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Two-stage editor. **LHS LP**: overview of all 8 rows' arp patterns (lit =
@@ -26,6 +30,10 @@ and the row/length selector. **RHS LP**: value editor for the selected row
 at the stored value's height, not a filled bar; steps past the length keep
 showing their value in slate.
 
+A random step keeps its centre pad lit on the RHS LP, and the value it plays
+next lights on the random beat (two short flashes every 1.2 s) in the same
+column; on the LHS LP a random step goes dark on the beat.
+
 ## Shortcuts
 
 ### LHS: overview side
@@ -34,7 +42,6 @@ showing their value in slate.
 |---|---|---|---|
 | Press row R, col N | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Select row R; a double-tap within 350 ms sets its length to N slots | <span class="cell-label">Modifiers</span> none |
 | SHIFT + press row R, col N | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Select row R and set its length to N slots immediately | <span class="cell-label">Modifiers</span> shift |
-| Press row R, col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> Select row R without changing its length | <span class="cell-label">Modifiers</span> none |
 | SHIFT + MUTE + press row R, col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset**: fill the pressed row's arp with `6`, the velocity identity (×1.0) | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise**: selected arp fully random across values 1–8 | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -43,7 +50,8 @@ showing their value in slate.
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
 | Press | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the pressed row's value into the selected row's arp step (column 1–8) | <span class="cell-label">Modifiers</span> none |
-| SHIFT + press column N | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the selected row's length to N slots (this can shrink the length) | <span class="cell-label">Modifiers</span> shift |
+| Double-tap row R, column N (40–350 ms apart) | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the selected row's length to N slots (this can shrink the length) | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Make the step a **random step** around row R (a fresh value each pass, spread set by the percentage chance knob). SHIFT on a random step's own row makes it fixed there; on another row it moves the centre. On a row whose curve point is a rest, SHIFT writes a plain rest instead. | <span class="cell-label">Modifiers</span> shift |
 | SHIFT + MUTE + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Reset**: fill selected arp with row R's value | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Randomise**: selected arp gaussian around row R | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -58,4 +66,4 @@ behaves as "no arp".
 - [Step values](/documentation/MSEQ/step-views): non-cyclic per-step velocity editor
 - [Reset and randomise](/documentation/MSEQ/reset): canonical reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/duty-arp">Duty Arp</a><span class="sep" aria-hidden="true"> · </span><strong>Velocity Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/note-arp">Note Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/duty-arp">Duty Arp</a><span class="sep" aria-hidden="true"> · </span><strong>Velocity Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/note-arp">Note Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

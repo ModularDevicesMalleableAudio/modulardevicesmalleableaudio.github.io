@@ -19,6 +19,10 @@ Browse the configured peer's pulled cloud mirror under
 without writing to the local catalog. Remix persistence happens later by saving
 into LOCAL.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-29-peer-io.svg" alt="Pad map of the peer IO view from a capture of the rig, laid out like the IO view: a live row on row 8, dark here apart from the undo pad, and peer session slots on rows 1 to 7, where one peer session in row 1 holds sequencers 1 to 4 and 13, lit in the peer tint, with its chord progression in RHS column 8. Outlined regions mark the undo and redo pad, the whole peer-session column, the live and saved chord progressions in RHS column 8, the cloud-sync disc and the page indicator" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 The grid mirrors the LOCAL IO layout but is load-only. Occupied peer pads use
@@ -52,4 +56,4 @@ that cross-view cue without firing undo.
 - [Google Drive session sync](/documentation/MSEQ/cloud-sync): operator rclone/Drive setup
 - [Saving and loading sessions](/documentation/MSEQ/sessions), "Loading from another machine": what the peer view can and cannot do
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/io">Local session IO</a><span class="sep" aria-hidden="true"> · </span><strong>Peer session IO</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/global">Global gestures</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/io">Local session IO</a><span class="sep" aria-hidden="true"> · </span><strong>Peer session IO</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/global">Global gestures</a></nav>

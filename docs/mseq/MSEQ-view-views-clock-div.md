@@ -18,33 +18,44 @@ Set each sequencer's **clock division**: how the incoming MIDI clock maps
 to step duration. Speed (FULL / HALF / QUARTER) and division type
 (TRIPLETS / SIXTEENTHS / DOTTED) combine into one of nine divisions.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-14-clock-div.svg" alt="Pad map of the clock division view from a capture of the rig, every sequencer on full speed and sixteenths. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 12 on the RHS LP. Rows 8, 7 and 6 are full, half and quarter speed, and row 8 lights in each sequencer&#x27;s colour; rows 3, 2 and 1 are triplets, sixteenths and dotted, and row 2 lights in the sixteenths colour, which the webapp draws as its white step overlay. Rows 4 and 5 stay dark, and unselected options are slate. Column 8 on each LP is outlined as the legend, and RHS columns 5 to 7, sequencers 13 to 15, are outlined as fixed and dark" style="display:block;margin-inline:auto">
+
 ## Interaction
 
-One column per sequencer (LHS cols 1–7 = sequencers 1–7, RHS cols 1–7 = sequencers
-9–15; col 8 on each side is reserved/legend). Within a column: rows 8–6
+One column per sequencer (LHS cols 1–7 = sequencers 1–7, RHS cols 1–4 = sequencers
+9–12; col 8 on each side is reserved/legend; RHS cols 5–7, sequencers 13–15,
+are dark and ignore presses because the TR-8 always runs at FULL / SIXTEENTHS). Within a column: rows 8–6
 are the speed stack, rows 3–1 the division stack, rows 4–5 always dark.
-Active cells light in the sequencer's own colour; a pending change (pressed
-but not yet applied) **blinks** until the swap lands. The swap is not
-bar-quantised: it waits for the tick where the current and target division
-counters read the same value, so the blink can be short or long depending
-on which two divisions are involved.
+The active speed lights in the sequencer's own colour; the active division
+lights in that division's colour (the one the legend column shows for it),
+the same for every sequencer. The sixteenths colour is the step-positioner
+index, so the webapp draws it as its white step overlay. A pending change (pressed
+but not yet applied) **blinks** until the swap lands. The swap lands on the
+first tick where the current and target divisions both start their patterns
+(step 1), counted from transport start, so the blink lasts from under a bar
+to 12 bars depending on which two divisions are involved. A press while both
+are already on step 1 swaps on the next engine bang, and with the transport
+stopped a change applies on the next bang. The figures in
+[Clock and timing](/documentation/MSEQ/clock) §Behaviour show where those ticks fall.
 
 ## Shortcuts
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press row 8 / 7 / 6 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set target speed FULL / HALF / QUARTER (applies on the next division coincidence) | <span class="cell-label">Modifiers</span> none |
-| Press row 3 / 2 / 1 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set target division TRIPLETS / SIXTEENTHS / DOTTED (applies on the next division coincidence) | <span class="cell-label">Modifiers</span> none |
+| Press row 8 / 7 / 6 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set target speed FULL / HALF / QUARTER (applies where both patterns next start together) | <span class="cell-label">Modifiers</span> none |
+| Press row 3 / 2 / 1 | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> Set target division TRIPLETS / SIXTEENTHS / DOTTED (applies where both patterns next start together) | <span class="cell-label">Modifiers</span> none |
 | Press the already-active cell | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> No-op | <span class="cell-label">Modifiers</span> none |
 | SHIFT + MUTE / SHIFT + SOLO | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **No-op**: deliberately excluded from reset/randomise | <span class="cell-label">Modifiers</span> any |
 
 > Either player's LHS edits sequencers 1–7 and either player's RHS edits sequencers
-> 9–15. The view is shared.
+> 9–12. The view is shared.
 
 ## See also
 
 - [Clock and timing](/documentation/MSEQ/clock): the nine divisions and step multipliers
-- [Swing view reference](/documentation/MSEQ/views/swing): swing delay shares the step-duration maths
+- [Swing view reference](/documentation/MSEQ/views/swing): which divisions swing
 - [Reset and randomise](/documentation/MSEQ/reset): records the deliberate no-op
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-edit">Chord Edit (Voicing Mask)</a><span class="sep" aria-hidden="true"> · </span><strong>Clock Division</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/swing">Swing</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-edit">Chord Edit (Voicing Mask)</a><span class="sep" aria-hidden="true"> · </span><strong>Clock Division</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/swing">Swing</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

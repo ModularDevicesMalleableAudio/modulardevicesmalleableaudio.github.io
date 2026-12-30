@@ -18,6 +18,10 @@ Edit the per-step **velocity** of the selected sequencer. Each of the 16
 steps stores one of 8 row-selected velocity levels, with row 1 as the
 lowest setting and row 8 as the highest.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-02-step-velo.svg" alt="Pad map of the step velocity view from a capture: steps 1 to 16 across both Launchpads, one lit pad per step at the height of its value, over slate columns on steps where a row trigs. Brackets beside rows 8 down to 1 give each row&#x27;s share of the velocity knob, from 100% on row 8 to 8% on row 1. A key gives the value colours by row" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Columns are steps (LHS = 1–8, RHS = 9–16), rows are values (row 1 bottom =
@@ -28,6 +32,11 @@ trig (a stored trig or a Euclidean hit) are shaded slate behind the contour.
 Values and shading both follow the sequencer's rotation. Pressing a pad writes that row's
 velocity to that step instantly. No modifier needed.
 
+While SHIFT is held (alone or with REC ARM) the grid shows the **ratchet
+velocity layer** instead: each step's ratchet profile at its row (row 1 = Flat,
+which lights nothing), in the profile's colour, or in the shared dim colour on a
+step with no ratchet. See [Ratchets](/documentation/MSEQ/ratchets).
+
 ## Shortcuts
 
 | Gesture | Where | Action | Modifiers |
@@ -37,6 +46,8 @@ velocity to that step instantly. No modifier needed.
 | SHIFT + MUTE + press | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset**: all 16 steps → `6` (row 6, the velocity identity ×1.0) | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press row R | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Randomise**: all 16 steps gaussian around row R (clamped to rows 1–8) | <span class="cell-label">Modifiers</span> shift+solo |
 | SHIFT + SOLO + press | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise**: all 16 steps uniform random across values 1–8 | <span class="cell-label">Modifiers</span> shift+solo |
+| SHIFT + press row R | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Ratchet velocity layer**: set the step's ratchet profile to row R; the lit pad again clears it to Flat | <span class="cell-label">Modifiers</span> shift |
+| SHIFT + REC ARM + press row R | <span class="cell-label">Where</span> LP grid | <span class="cell-label">Action</span> **Ratchet velocity layer**: every step's profile → row R; row 1 clears them all | <span class="cell-label">Modifiers</span> shift+rec_arm |
 | Row-mode gestures | <span class="cell-label">Where</span> Row mutes | <span class="cell-label">Action</span> Row play-mode controls still apply (see "Row mode" in [Trig view reference](/documentation/MSEQ/views/trig)) | <span class="cell-label">Modifiers</span> any |
 
 ## See also
@@ -45,4 +56,4 @@ velocity to that step instantly. No modifier needed.
 - [Velocity and duty arps](/documentation/MSEQ/velo-duty-arps): cyclic velocity **arp** (this view's arp sibling)
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-duty">Step Duty</a><span class="sep" aria-hidden="true"> · </span><strong>Step Velocity</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/row-octave">Row Octave (Octave Tree)</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-duty">Step Duty</a><span class="sep" aria-hidden="true"> · </span><strong>Step Velocity</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/row-octave">Row Octave (Octave Tree)</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

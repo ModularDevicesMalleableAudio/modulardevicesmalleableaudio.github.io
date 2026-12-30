@@ -19,6 +19,10 @@ short repeating patterns. Each CC-assigned row has an 8-step multiplier
 pattern and its own length. CC output is trig-checked. It only fires when
 the row's trig fires.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-09-cc-arp.svg" alt="Pad map of the CC arp view from a capture. The LHS LP has one arp per CC row, columns as arp steps 1 to 8, lit in each row&#x27;s palette colour, with two rows lit in this frame. The RHS LP shows the selected row&#x27;s values, one pad per arp step at its value&#x27;s height, slate past the arp length" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 **LHS LP**: overview of all 8 CC rows (top = row 8 … bottom = row 1), lit
@@ -29,6 +33,11 @@ value's height rather than a filled bar. The LHS LP also carries row
 selection: a single press selects, a double-tap on the same column
 confirms a new arp length. Sequencer 13 has two variants (main / alt kit) on
 separate views with independent tables.
+
+A random step keeps its centre pad lit on the RHS LP, and the value it sends
+next lights on the random beat (two short flashes every 1.2 s) in the same
+column; on the LHS LP a random step goes dark on the beat. A row with a length
+of 0 keeps its slower single blink instead.
 
 ## Shortcuts
 
@@ -42,7 +51,6 @@ separate views with independent tables.
 | Double-tap column 1 (≤350 ms) | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Toggle the row's length 0 ↔ 1 | <span class="cell-label">Modifiers</span> none |
 | SHIFT + press column N (2–8) | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Set the row's length to N on a single press | <span class="cell-label">Modifiers</span> shift |
 | SHIFT + press column 1 | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Toggle the row's length 0 ↔ 1 | <span class="cell-label">Modifiers</span> shift |
-| SHIFT + press | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> Disable the row (length → 0) | <span class="cell-label">Modifiers</span> shift |
 | SHIFT + MUTE + press | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Hard reset**: length → 0, all 8 step values → default 4 | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise** all 8 step values (length unchanged) | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -51,13 +59,14 @@ separate views with independent tables.
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
 | Press | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the pressed row's value into the selected row's arp step (column 1–8) | <span class="cell-label">Modifiers</span> none |
-| SHIFT + press column N | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the row's arp length to N (this can shrink the length) | <span class="cell-label">Modifiers</span> shift |
+| Double-tap column N (40–350 ms apart) | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the row's arp length to N (this can shrink the length) | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Make the step a **random step** around row R (a fresh value each pass, spread set by the percentage chance knob). SHIFT on a random step's own row makes it fixed there; on another row it moves the centre. | <span class="cell-label">Modifiers</span> shift |
 | SHIFT + MUTE + press | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Reset**: fill selected arp with the row's constant value | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Randomise**: gaussian fill of the selected arp | <span class="cell-label">Modifiers</span> shift+solo |
 
 > Length writes on unassigned rows are silently ignored (focus still
 > follows the press). Unmodified, an RHS press never touches the length:
-> only the SHIFT variant does.
+> only a double-tap does.
 
 ## See also
 
@@ -65,4 +74,4 @@ separate views with independent tables.
 - [Slew and CC smoothing](/documentation/MSEQ/slew): slew view smooths between CC arp targets
 - [Reset and randomise](/documentation/MSEQ/reset): canonical reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/note-arp">Note Arp</a><span class="sep" aria-hidden="true"> · </span><strong>CC Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-options">Chord Options (Root / Scale / CP Toggle)</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/note-arp">Note Arp</a><span class="sep" aria-hidden="true"> · </span><strong>CC Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-options">Chord Options (Root / Scale / CP Toggle)</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

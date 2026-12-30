@@ -225,6 +225,11 @@ UNMUTED).
 | Legato, autodropped out | Legato | Back to legato |
 | Unmuted, autodropped out | Unmuted | Back to normal play |
 
+A row that drops out stops its notes as the drop lands, its held legato note
+and its drone included. A drone row coming back from a drop starts on the note
+the row would play then, from the chord that is playing, not the one it held
+before.
+
 Row LED colours for each of these states are in the "Row LED colours" section of
 [Mutes and row states](/documentation/MSEQ/mutes).
 

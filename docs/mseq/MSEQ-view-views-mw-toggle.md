@@ -18,6 +18,10 @@ Enable or disable the shared **mod-wheel (CC1) broadcast** per sequencer.
 One LC knob (LC8 knob 2) drives a single mod-wheel value; this view picks
 which sequencers receive it.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-26-mw-toggle.svg" alt="Pad map of the mod-wheel toggle view: only row 8 is lit, one pad per sequencer, 1 to 7 on the LHS LP and 9 to 15 on the RHS LP, blue for on and slate for off. Column 8 of each LP stays dark" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Row 8 of both LPs exposes one cell per sequencer: LHS cols 1–7 = sequencers 1–7,
@@ -37,4 +41,4 @@ any sequencer; both LPs update immediately.
 - [Toggle views](/documentation/MSEQ/toggles), "Mod-wheel toggle": engine wiring
 - [LaunchControl knobs and faders](/documentation/MSEQ/lc-knobs): knob/template reference
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-clock-division">Chord Clock Division</a><span class="sep" aria-hidden="true"> · </span><strong>Mod-Wheel Toggle</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/autodrop">Autodrop</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-clock-division">Chord Clock Division</a><span class="sep" aria-hidden="true"> · </span><strong>Mod-Wheel Toggle</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/autodrop">Autodrop</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

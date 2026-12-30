@@ -20,6 +20,10 @@ and its alt configuration: held in the eight-slot `drumcycler` array,
 plus two slots reserved for a future drum sequencer. The view holds no
 pattern and makes no sound; it only shapes the route UP/DOWN takes.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-16-drum-cycler.svg" alt="Pad map of the drum cycler view: only row 8 of the RHS LP is lit, slots 0 to 5 in green, red, yellow, slate, blue and violet for the TR-8, the TR-8 alt kit, sequencer 14, sequencer 14 alt (shown switched off), sequencer 15 and sequencer 15 alt. Slots 6 and 7 and the whole LHS LP stay dark" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 The **top row of the RHS LP**, one pad per slot, counting left to right
@@ -56,4 +60,4 @@ walk is a property of the rig, not of a player.
 - [Drum views](/documentation/MSEQ/drums): DRUM_CYCLER slot table, colours and cursor behaviour
 - [Selecting sequencers and views](/documentation/MSEQ/selection): drum-cycler's effect on sequencer/view selection (selection snap, alt latch)
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/swing">Swing</a><span class="sep" aria-hidden="true"> · </span><strong>Drum Cycler</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/sleep">Sleep</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/swing">Swing</a><span class="sep" aria-hidden="true"> · </span><strong>Drum Cycler</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/sleep">Sleep</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

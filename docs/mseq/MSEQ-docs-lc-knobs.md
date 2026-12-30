@@ -57,16 +57,16 @@ At boot MSEQ pushes Player 1 onto U2 and Player 2 onto U1, which puts the two pl
 
 ### Percentage chance display
 
-The bottom-row knob sets the per-sequencer chance threshold (0–100%). The threshold affects any step in the trig view marked as PERCENTAGE_CHANCE. The Launchpad shows the step at different shades of green depending on the threshold value: the paler the green, the likelier the step:
+The bottom-row knob sets the per-sequencer chance threshold (0–100%). The threshold affects any percentage-chance step in the trig view. The Launchpad shows the step at different shades of green depending on the threshold value: the paler the green, the likelier the step:
 
 | Knob position | Trig display | Chance |
 |--------------|-------------|--------|
-| Far left (0%) | Looks like TRIGMUTE | Never fires |
+| Far left (0%) | Looks like a trig mute | Never fires |
 | Low | Deepest green | 1–12% |
 | Mid-low | Green | 13–25% |
 | Mid-high | Light green | 26–65% |
 | High | Palest green | 66–95% |
-| Far right (≥96%) | Looks like ON | Essentially always fires |
+| Far right (≥96%) | Looks like a plain trig | Essentially always fires |
 
 ---
 

@@ -20,6 +20,10 @@ step duty view set for that step, one note length at a time through the 16
 note lengths from `1/64` to `1/1`: 0 is four lengths shorter, 4 is no change,
 7 is three lengths longer, and the result stops at `1/64` and `1/1`. The duty arp does not read the sequencer's duty curve.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-06-duty-arp.svg" alt="Pad map of the duty arp view from a capture. The LHS LP has one arp per row with columns as arp steps 1 to 8: rows 1, 3 and 5 hold runs of three, five and two steps with a white playing step at the start, and the other rows a single step. The RHS LP shows the selected row&#x27;s values, one pad per arp step at its value&#x27;s height, with slate pads for steps past the arp length" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 Two-stage editor. **LHS LP**: overview of all 8 rows' arp patterns (lit =
@@ -29,6 +33,10 @@ and the row/length selector. **RHS LP**: value editor for the selected row
 at the stored value's height, not a filled bar; steps past the length keep
 showing their value in slate.
 
+A random step keeps its centre pad lit on the RHS LP, and the value it plays
+next lights on the random beat (two short flashes every 1.2 s) in the same
+column; on the LHS LP a random step goes dark on the beat.
+
 ## Shortcuts
 
 ### LHS: overview side
@@ -37,7 +45,6 @@ showing their value in slate.
 |---|---|---|---|
 | Press row R, col N | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Select row R; a double-tap within 350 ms sets its length to N slots | <span class="cell-label">Modifiers</span> none |
 | SHIFT + press row R, col N | <span class="cell-label">Where</span> LHS LP | <span class="cell-label">Action</span> Select row R and set its length to N slots immediately | <span class="cell-label">Modifiers</span> shift |
-| Press row R, col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> Select row R without changing its length | <span class="cell-label">Modifiers</span> none |
 | SHIFT + MUTE + press row R, col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Reset**: fill the pressed row's arp with `5`, which leaves the step's length unchanged | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press col 9 | <span class="cell-label">Where</span> LHS LP col 9 | <span class="cell-label">Action</span> **Randomise**: selected arp fully random across values 1–8 | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -46,7 +53,8 @@ showing their value in slate.
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
 | Press | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the pressed row's value into the selected row's arp step (column 1–8) | <span class="cell-label">Modifiers</span> none |
-| SHIFT + press column N | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the selected row's length to N slots (this can shrink the length) | <span class="cell-label">Modifiers</span> shift |
+| Double-tap row R, column N (40–350 ms apart) | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Write the value **and** set the selected row's length to N slots (this can shrink the length) | <span class="cell-label">Modifiers</span> none |
+| SHIFT + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> Make the step a **random step** around row R (a fresh value each pass, spread set by the percentage chance knob). SHIFT on a random step's own row makes it fixed there; on another row it moves the centre. | <span class="cell-label">Modifiers</span> shift |
 | SHIFT + MUTE + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Reset**: fill selected arp with row R's value | <span class="cell-label">Modifiers</span> shift+mute |
 | SHIFT + SOLO + press row R | <span class="cell-label">Where</span> RHS LP | <span class="cell-label">Action</span> **Randomise**: selected arp gaussian around row R | <span class="cell-label">Modifiers</span> shift+solo |
 
@@ -61,4 +69,4 @@ why it behaves as "no arp".
 - [Step values](/documentation/MSEQ/step-views): non-cyclic per-step duty editor
 - [Reset and randomise](/documentation/MSEQ/reset): canonical reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/jam-keyboard">Jam Keyboard</a><span class="sep" aria-hidden="true"> · </span><strong>Duty Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/velo-arp">Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/jam-keyboard">Jam Keyboard</a><span class="sep" aria-hidden="true"> · </span><strong>Duty Arp</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/velo-arp">Velocity Arp</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

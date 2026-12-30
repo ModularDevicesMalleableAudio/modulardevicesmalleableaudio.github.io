@@ -14,7 +14,7 @@ permalink: /documentation/MSEQ/octave-tree
 
 The octave tree view lets you set the base octave per row of a given sequencer.
 It also allows the design of per-row octave patterns that evolve in eight 4-step
-chunks over a 2-bar cycle. So each row on a sequencer can have a **base octave**
+chunks over two passes of the pattern. So each row on a sequencer can have a **base octave**
 different to the other rows and an additional **8-slot octave sequence** that
 shifts the row's pitch up or down during playback.
 
@@ -39,6 +39,11 @@ to the left of centre, four to the right).
 | Columns 5–8 | +1 … +4 octaves | Green |
 | Columns 1–3 | −3 … −1 octaves | Red |
 
+Every row starts at its normal octave, except on the meta-sequencer
+(sequencer 16): there the chord progression starts with its top five rows one
+octave down (one red pad left of centre) and its bottom three at their normal
+octave.
+
 ---
 
 ## Per-row octave sequencing
@@ -51,16 +56,28 @@ the relevant per-row octave modifier for the given step that a sequencer is
 playing.
 
 The octave sequence is eight slots long and each slot covers four steps of the
-bar, so it takes two bars to work through all eight:
+pattern, so it takes two passes of the pattern to work through all eight:
 
-| Bar | Steps 1–4 | Steps 5–8 | Steps 9–12 | Steps 13–16 |
+| Pass | Steps 1–4 | Steps 5–8 | Steps 9–12 | Steps 13–16 |
 |------|-----------|-----------|------------|-------------|
-| Even | RHS slot 1 | RHS slot 2 | RHS slot 3 | RHS slot 4 |
-| Odd | RHS slot 5 | RHS slot 6 | RHS slot 7 | RHS slot 8 |
+| 1st, 3rd, 5th … | RHS slot 1 | RHS slot 2 | RHS slot 3 | RHS slot 4 |
+| 2nd, 4th, 6th … | RHS slot 5 | RHS slot 6 | RHS slot 7 | RHS slot 8 |
 
-So the sequence has two halves. Even bars use the first four slots and odd bars
-the second four, giving an octave pattern that moves within the bar and shifts
-again on alternating bars.
+So the sequence has two halves. The first pass after Start uses the first four
+slots and the second pass the second four, giving an octave pattern that moves
+within the pattern and shifts again on alternating passes (a pass is one time
+through the sequencer's pattern: see
+[Clock division](/documentation/MSEQ/clock#clock-division)). On a triplet division
+the pattern is 12 steps, so slots 4 and 8 never play. Passes count from Start
+on every division, and a clock division change doesn't restart them, so the
+first pattern after a change can start on the second half.
+
+The chord row octaves on sequencer 16 (the octave sequence for the rows that
+follow the chord progression) walk the same way, in each following
+sequencer's own steps and passes. So two sequencers on one chord rate but
+different clock divisions can voice the same chord in different octaves at the
+same moment, and a sequencer on a triplet division never reaches slots 4 and 8
+of the chord row octaves either.
 
 The per row octave setting is the left hand side, and the octave sequencing
 is the right hand side of this image.
@@ -114,9 +131,15 @@ So SHIFT + MUTE are how you get to a value without walking past it, and REC
 ARM is the quickest way to punch a single slot back out of the pattern.
 
 The two pads add up. If the LHS LP puts a row at −3 and the first slot on the
-RHS LP is +1, that row plays at −3 for most of the bar but lifts to −2 for
-steps 1–4 of every even bar. Any slot can take any value, so you can be
-constantly shifting, or shifting in an A/B style pattern over the two bars.
+RHS LP is +1, that row plays at −3 for most of the pattern but lifts to −2
+for steps 1–4 of the 1st, 3rd, 5th … pass. Any slot can take any value, so you
+can be constantly shifting, or shifting in an A/B style pattern over the two
+passes.
+
+A note held on a [legato](/documentation/MSEQ/mutes#legato-behaviour) row moves with the
+octave sequence: each time the playhead enters a new 4-step slot, the held note
+moves to that slot's octave. A [drone](/documentation/MSEQ/mutes#drone-behaviour) starts in
+the octave of the slot the playhead is in and stays there.
 
 ---
 
@@ -135,4 +158,4 @@ constantly shifting, or shifting in an A/B style pattern over the two bars.
 - [Trigs](/documentation/MSEQ/trigs): trig view, where sequencer-level octave is set via SHIFT + top-row and MUTE + top-row LC buttons
 - [Reset and randomise](/documentation/MSEQ/reset): Full reset/randomise matrix across all views
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/selection">Selecting sequencers and views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><strong>Octave tree</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/euclidean">Euclidean trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/reset">Reset and randomise</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/jam-keyboard">Jam keyboard</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/ratchets">Ratchets</a><span class="sep" aria-hidden="true"> · </span><strong>Octave tree</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

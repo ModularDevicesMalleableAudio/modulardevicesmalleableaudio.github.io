@@ -82,17 +82,11 @@ again (tau=0). SHIFT + MUTE is the one-press panic reset.
 to about two seconds at level 8, doubling roughly every level. The whole
 sequencer uses the same time, so every CC row on it moves together.
 
-**Auto** sets the glide from the pattern instead. Each row looks ahead to its
-own next CC target and takes exactly that long to get there, so a row with a
-target every step snaps, and a row with one target per bar glides across the
-whole bar. Rows on the same sequencer can end up sounding quite different, and
-that is the point: a busy filter-cutoff row and a sparse delay-time row each
-get the glide that suits them. Because the glide is measured in steps, it
-follows the tempo and the sequencer's clock division.
-
-A changed glide time takes effect on that row's next step rather than
-immediately, which is not something you will hear at any sensible tempo.
-A glide already in progress finishes with the setting it started on.
+**Auto** sets the glide from the pattern instead. Each value glides over the
+time until the sequencer's next note, so a pattern with a note every step
+snaps, and one with a note per bar glides across the whole bar. As with the
+manual levels, every CC row on the sequencer moves together. Because the glide
+is measured in steps, it follows the tempo and the sequencer's clock division.
 
 ## LC 1-pole filter
 

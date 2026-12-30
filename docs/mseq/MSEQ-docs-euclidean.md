@@ -17,10 +17,11 @@ steps you have left empty and never touches the ones you have written.
 
 Any trig you place on a step wins over the pattern. That makes the trig grid
 your editor for it. Hold MUTE and press a step to silence one hit with a
-TRIGMUTE. Add ON, mod or percentage-chance trigs on the steps in between to
-embellish it.
+trig mute. Add plain, mod or percentage-chance trigs on the steps in between
+to embellish it. A trig parked to keep its [ratchet](/documentation/MSEQ/ratchets) is a trig mute
+too, so a Euclidean hit that later lands on it is silenced.
 
-A Euclidean hit is an ordinary trig. It plays exactly as an ON trig would,
+A Euclidean hit is an ordinary trig. It plays exactly as a plain trig would,
 with its velocity, duty and note coming from the
 [step values](/documentation/MSEQ/step-views), the [velocity and duty arps](/documentation/MSEQ/velo-duty-arps) and
 the row's [note arp](/documentation/MSEQ/note-arp).
@@ -39,7 +40,7 @@ Faders 6, 7 and 8 then control the pattern, as the diagram shows.
 
 - **Density** (fader 6): raise it to add pulses. The MSEQ spreads them as evenly as it can along the row.
 - **Rotation** (fader 7): moves the whole pattern along the row.
-- **Length** (fader 8): sets how many steps the pattern runs before it repeats, from 1 to 16.
+- **Length** (fader 8): sets how many steps the pattern runs before it repeats, from 1 to 16, or 1 to 12 on a triplet division.
 
 The faders edit the **selected row**, which is the last row you
 pressed with 8B. Each player has their own selected row on each sequencer. To
@@ -49,6 +50,10 @@ hold 8B and press the step it starts on.
 Turning a pattern off keeps its density and length. Hold 8B and press a step
 on that row again, and the pattern comes back in the same shape, starting on
 the step you pressed.
+
+On a triplet division the pattern runs over the sequencer's 12 steps. A length
+above 12 plays as 12, and the MSEQ keeps it for when the sequencer swaps back
+to 16 steps.
 
 ---
 
@@ -61,4 +66,4 @@ the step you pressed.
 
 Density, rotation, and length parameters are **not** cleared. They are preserved so re-enabling the row with 8B restores the same pattern shape.
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/selection">Selecting sequencers and views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/trigs">Trigs</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/building-a-pattern">Building a pattern</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/step-views">Step values</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/octave-tree">Octave tree</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><strong>Euclidean trigs</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/reset">Reset and randomise</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/rotation">Pattern rotation</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/jam-keyboard">Jam keyboard</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#playing">Playing</a>: <a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/mutes">Mutes and row states</a><span class="sep" aria-hidden="true"> · </span><strong>Euclidean trigs</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/reset">Reset and randomise</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#playing" title="All 11 pages in Playing">…</a></nav>

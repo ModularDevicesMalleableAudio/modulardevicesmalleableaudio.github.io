@@ -27,12 +27,50 @@ PiSound input, and every bit of sequencer timing runs off it.
 2. Under **MIDI Ports**, turn on **Sync** for the port connected to PiSound.
 3. Press **Play**. The MSEQ starts sequencing.
 
-Live sends its clock early, by roughly the audio output latency, so out of the
-box the MSEQ plays ahead of Live's grid. Fix it with the **MIDI Clock Sync
-Delay** slider on that same preferences page (it is right underneath the port
-list). Nudge it until your hardware lands where Live thinks the beat is. This is
-the one setting worth spending a few minutes on, and once it is right you can
-forget about it.
+### MIDI Clock Sync Delay
+
+With the **MIDI Clock Sync Delay** at 0, the MSEQ plays on Live's grid: record
+its notes into a MIDI track and they land on the beat, about 5 ms after Live's
+clock. What you *hear* arrives later. The notes travel from the MSEQ through
+Live to your instruments, and the sound comes back through your audio interface
+and Live's monitoring. On our rig that round trip takes about 185 ms. Live sends
+its own clips' notes early to cover it, but it can't do that for notes the MSEQ
+plays. It can send the clock early instead, and a negative MIDI Clock Sync
+Delay does exactly that.
+
+The slider is on the same preferences page, under the port list. Tune it by
+ear:
+
+1. Turn on Live's metronome.
+2. On a synth sequencer, write a trig on step 1 on a high row and trigs on steps
+   5, 9 and 13 on a low row. Give it a short, sharp sound and mute everything
+   else.
+3. Press **Play** and listen to the high note against the metronome's
+   downbeat.
+4. Make the delay more negative until the high note lands on the downbeat.
+   Press **Stop** and **Play** again to check.
+
+Don't tune with a trig on every step: shifted by a whole 16th, that pattern
+sounds exactly the same, and you can lock onto the wrong 16th without noticing.
+
+The value holds at every tempo, so tune it once. Tune it again when the
+latency of your Live set changes: a new buffer size, a new audio interface, or
+adding or removing a device that has latency of its own (a lookahead limiter, a
+linear-phase EQ).
+
+A negative delay has two side effects:
+
+- **Recorded MIDI lands early.** Notes from the MSEQ that you record into a MIDI
+  track sit ahead of the grid by the amount of the delay. Set the delay to 0
+  while you record the MSEQ's notes, or move the recorded clip later by the
+  delay afterwards.
+- **The first beat after Play is compressed.** To get its clock ahead, Live
+  sends its first ticks after Start or Continue at about twice the normal rate,
+  and the MSEQ follows them, so the notes in the first beat come closer
+  together than written. The larger the delay, the longer the burst: at
+  −185 ms and 140 BPM it is the first 20 of the beat's 24 ticks. From the second
+  beat on, every note is on time (see
+  [Clock and timing](/documentation/MSEQ/clock)).
 
 ---
 
@@ -59,7 +97,22 @@ running.
 3. Set the track's MIDI output to the PiSound port (the same port the clock
    leaves on), channel 1.
 4. Leave the device's MIDI Channel menu on 16.
-5. Toggle the device's transport switch on.
+
+The MSEQ checks the tempo it receives against the clock and follows the clock
+when they disagree. It says so in its log (`journalctl --user -u mseq` on the
+Pi), once per take:
+
+| Log line | What it means | What to check |
+|---|---|---|
+| `[clkdbg] HINT 138.00 but the clock runs at 140.00 BPM; check bpmdetector.amxd` | The tempo the device sends doesn't match the clock | That the device is on the track and its track plays; that nothing else sends CC 98 or CC 99 on channel 16 |
+| `[clkdbg] HINT 121.00 but the clock runs at 121.65 BPM; the hundredths (CC 98) may not be reaching the Pi` | The whole BPM arrives but the fraction doesn't | That CC 98 isn't filtered out between Live and the Pi |
+| `[clkdbg] HINT ... no tempo CC received, using the patch's test BPM` | No tempo has arrived since the MSEQ started, and the test BPM set in the patch is wrong | That the device is loaded and sending |
+| `[clkdbg] NOHINT no tempo CC received; following the measured tempo; check bpmdetector.amxd` | No tempo at all | That the device is loaded and its track routed to the PiSound |
+
+The MSEQ stays in time in every one of these cases: the device's tempo lets it
+start each take at the right speed, where without it the MSEQ takes a beat or
+two to measure the clock. When the two agree again the log says
+`[clkdbg] HINT ok`.
 
 ---
 

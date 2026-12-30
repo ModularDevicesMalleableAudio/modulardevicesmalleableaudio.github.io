@@ -21,8 +21,13 @@ Program per-row **octave movement** with two layers:
 
 The octave tree has 8 slots. Each slot lasts for **4 playback steps**, so
 the full RHS pattern covers **32 steps**. During playback the engine uses
-slots 1–4 on even bars and slots 5–8 on odd bars, so the row's pitch
+slots 1–4 on the 1st, 3rd, 5th … pass of the pattern and slots 5–8 on the
+2nd, 4th, 6th …, counted from Start (a pass is a bar at Full), so the row's pitch
 register evolves across the cycle instead of staying at a fixed octave.
+
+## Layout
+
+<img src="/assets/mseq/pad-map-03-row-octave.svg" alt="Pad map of the row octave view from a capture. On the LHS LP the columns are octave offsets from −3 to +4 with column 4 as the mustard centre; each row&#x27;s centre pad is labelled with its note, the bottom row carries a red pad labelled C2 at −1 and row 5 has green pads labelled G4 and G5 at +1 and +2. On the RHS LP the columns are slots 1 to 8, each four steps long, every pad labelled with its offset; row 1 reads +1, +2, +1, +2 and row 5 has −2 in slot 4 and −1 in slot 8. A key gives the offset colours" style="display:block;margin-inline:auto">
 
 ## Interaction
 
@@ -72,4 +77,4 @@ Exact LED layout is documented in [Octave tree](/documentation/MSEQ/octave-tree)
 - [Chord progression](/documentation/MSEQ/chords): octave trees stack with chord progression
 - [Reset and randomise](/documentation/MSEQ/reset): reset/randomise matrix
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-velo">Step Velocity</a><span class="sep" aria-hidden="true"> · </span><strong>Row Octave (Octave Tree)</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cp-modulator">Chord Progression Modulator</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/step-velo">Step Velocity</a><span class="sep" aria-hidden="true"> · </span><strong>Row Octave (Octave Tree)</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/cp-modulator">Chord Progression Modulator</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

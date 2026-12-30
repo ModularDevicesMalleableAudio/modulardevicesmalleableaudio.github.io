@@ -150,7 +150,7 @@ To make a peer's material your own, load it, then save it into a local slot.
 
 - [Saving and loading sessions](/documentation/MSEQ/sessions): what a session holds, and the IO view on the
   Launchpads
-- [webapp.md](/documentation/MSEQ/webapp): the rest of the browser surface
+- [Playing from the browser](/documentation/MSEQ/webapp): the rest of the browser surface
 - [Google Drive session sync](/documentation/MSEQ/cloud-sync): setting up the sync
   that fills the Peer tab
 

@@ -19,6 +19,10 @@ edit decides *which of that chord's 8 scale-row notes each sequencer
 actually plays*. A sequencer driving a bass can play just the root while one driving a pad synth
 plays all eight rows.
 
+## Layout
+
+<img src="/assets/mseq/pad-map-13-chord-edit.svg" alt="Pad map of the chord edit view from a capture. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 12 and 15 on the RHS LP, and the rows are bracketed as scale rows 1 at the top to 8 at the bottom. Every sequencer&#x27;s column lights acid yellow on scale rows 1, 4, 6 and 8" style="display:block;margin-inline:auto">
+
 ## Interaction
 
 8×8 grid split into per-sequencer columns of 8 rows. Pressing a pad
@@ -39,4 +43,4 @@ to the same shared masks.
 - [Chord progression view reference](/documentation/MSEQ/views/chord-prog): the progression the mask filters
 - [Reset and randomise](/documentation/MSEQ/reset): records the deliberate no-op
 
-<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-prog">Chord Progression</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Edit (Voicing Mask)</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/clock-div">Clock Division</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 26 pages in View reference">…</a></nav>
+<nav class="docs-page-nav" aria-label="Page navigation"><a href="/documentation/MSEQ/#view-reference">View reference</a>: <a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/chord-prog">Chord Progression</a><span class="sep" aria-hidden="true"> · </span><strong>Chord Edit (Voicing Mask)</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/views/clock-div">Clock Division</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#view-reference" title="All 28 pages in View reference">…</a></nav>

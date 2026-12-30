@@ -38,18 +38,25 @@ different: an unlisted pair behaves as though only the first button were held.
 
 | Button held | trig view behaviour |
 |--------|---------------------|
-| *(none)* | Toggle step ON/OFF |
+| *(none)* | Toggle step on/off |
 | SHIFT | Toggle step to percentage chance |
 | MUTE | Toggle step to trig mute |
 | SOLO | Set sustain start/end points |
-| REC ARM | Mod-chance increment: OFF → MOD1 → MOD2 → MOD4 → MOD8 → MOD16 → OFF; an INVMOD step converts back to its matching MOD |
-| 8A | Inverse mod chance, and INVMOD back to the matching MOD |
+| REC ARM | Cycle the mod trigs: off → 1:2 → 2:2 → 4:4 → 8:8 → 16:16 → off; an inverse goes back to its mod trig |
+| 8A | Inverse: 4:4 → not 4:4 (and 8:8, 16:16 likewise), and an inverse back to its mod trig |
 | 8B | **Euclidean trig overlay**: pressed step sets rotation |
 | SHIFT + MUTE | Reset row (clear trigs + Euclidean overlay) |
 | SHIFT + SOLO | Randomise row (random-density trig fill) |
-| SHIFT + REC ARM | *(reserved)* |
+| SHIFT + REC ARM | *(reserved in the trig view; in Step Duty and Step Velocity it fills every step's [ratchet](/documentation/MSEQ/ratchets) or velocity profile)* |
 | MUTE + SOLO | *(reserved)* |
 | SOLO + REC ARM | *(reserved)* |
-| 8A + 8B | Full mod → inv-mod increment cycle (MOD1 … MOD16 → INVMOD4 … INVMOD16 → OFF) |
+| 8A + 8B | Cycle every mod trig, then every inverse (1:2 … 16:16 → not 4:4 … not 16:16 → off) |
+
+The table is the trig view. Other views give the buttons their own jobs, and
+each view's page lists them. One worth knowing up front: on the right hand
+Launchpad of the [velocity, duty](/documentation/MSEQ/velo-duty-arps#random-steps),
+[CC](/documentation/MSEQ/cc-arps#random-steps) and [note](/documentation/MSEQ/note-arp#random-steps) arps,
+SHIFT makes the pressed step a **random step**, the arp counterpart of
+percentage chance in the trig view. SHIFT on it again makes it fixed.
 
 <nav class="docs-page-nav" aria-label="Page navigation"><span class="prev">← Timing<span class="sep" aria-hidden="true"> › </span><a href="/documentation/MSEQ/clock">Clock</a></span><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/#the-launchcontrol">The LaunchControl</a>: <strong>Modifier buttons</strong><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/lc-knobs">Knobs and faders</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/lc-bottom-row">Bottom row</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/toggles">Toggle views</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/slew">Slew and CC smoothing</a><span class="sep" aria-hidden="true"> · </span><a href="/documentation/MSEQ/autodrops">Autodrops</a></nav>

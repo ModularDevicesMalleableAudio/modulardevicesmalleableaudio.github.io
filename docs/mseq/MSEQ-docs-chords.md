@@ -62,8 +62,18 @@ LHS LP, bars 9–16 on the RHS LP.
   chord 8 at the top.
 
 The lit pad in each column is the chord that plays on that bar, and its colour
-is the inversion applied to it. The bar playing now lights magenta, whatever
+is the inversion applied to it. The column playing now lights magenta, whatever
 its inversion.
+
+The magenta playhead follows the sequencer you came from. Each player's
+Launchpads show the column playing on the synth sequencer that player was on
+before switching to the meta-sequencer, at that sequencer's
+[chord clock division](/documentation/MSEQ/chords-and-scales#chord-clock-division) rate. Come
+from a bass walking one chord every 2 bars and the playhead moves every 2 bars;
+come from a lead on one chord a beat and it moves on every beat. If you came
+from the TR-8, from a sequencer that doesn't follow the progression, or from
+nowhere yet, the playhead moves once a bar. The two players can see different
+playheads at the same moment.
 
 Press a pad to set that bar's chord to the row you pressed. Hold a button on
 the LaunchControl as you press to set the bar's inversion at the same time:
@@ -99,13 +109,15 @@ the fifth just above that, then back down to the tonic. The last bar of each blo
 carries an inversion, which is what the colours are for: blue closes the first
 tonic block, red the fourth, mustard the fifth and green the last. Everything else
 sits in root-position white. The pink pad at bar 1 is not an inversion, it is the
-bar playing right now.*
+column playing right now.*
 
 ---
 
 ## Notes
 
-- The chord progression is global: every sequencer that follows it reads the same chords and the same inversions, each at its own [chord clock division](/documentation/MSEQ/chords-and-scales#chord-clock-division) rate.
+- The chord progression is global: every sequencer that follows it reads the same chords and the same inversions, each at its own [chord clock division](/documentation/MSEQ/chords-and-scales#chord-clock-division) rate. A random inversion is rolled once each time the bar comes round, and followers on the same chord clock division share the roll, so with the same chord rows on they play the same voicing.
+- Progressions slower than a bar per chord count from Start, so pressing Play always starts them from the first chord.
+- A note held on a [legato](/documentation/MSEQ/mutes#legato-behaviour) row follows the progression: when the chord or its inversion changes under it, the note moves to what the row would play on the new chord, on the sequencer's next step. A [drone](/documentation/MSEQ/mutes#drone-behaviour) starts on the chord that is playing and then keeps its note.
 
 ---
 
