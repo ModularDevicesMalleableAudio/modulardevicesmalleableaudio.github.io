@@ -21,6 +21,8 @@ overwritten. What a session holds, and what it leaves out, is described in
 Open it with the disk icon at the top right of the grid, or from
 **Settings**, then **Save / load sessions**.
 
+<nav class="docs-contents" aria-label="On this page"><b>On this page:</b> <a href="#what-you-see">What you see</a><span class="sep" aria-hidden="true"> · </span><a href="#find-a-slot">Find a slot</a><span class="sep" aria-hidden="true"> · </span><a href="#save">Save</a><span class="sep" aria-hidden="true"> · </span><a href="#load">Load</a><span class="sep" aria-hidden="true"> · </span><a href="#utilities">Utilities</a><span class="sep" aria-hidden="true"> · </span><a href="#confirming">Confirming</a><span class="sep" aria-hidden="true"> · </span><a href="#peer-sessions">Peer sessions</a></nav>
+
 ---
 
 ## What you see
@@ -37,8 +39,14 @@ slot number is where that slot sits in the IO view.*
 - **The list** on the left is the catalog. **Local** is your own; **Peer** is a
   synced copy of another MSEQ's (see [Peer sessions](#peer-sessions)). Each
   entry shows its slot number, its name, where it sits in the IO view, a
-  **chord** chip if it holds a chord progression, how many sequencers it holds,
-  and the date it was last saved.
+  **chord** chip if it holds a chord progression, the tempo it was saved at,
+  how many sequencers it holds, and the date it was last saved.
+- **The tempo chip**, such as **124 BPM**, is the tempo the MSEQ was playing at
+  when you saved. While the MSEQ has a live tempo the chip adds how far that
+  is from the current tempo in whole BPM, such as **124 BPM · −4**, and nothing
+  when they match. Loading a session never changes the tempo: the clock sets
+  it. A session saved before any tempo had arrived (straight after a start,
+  with Live stopped) has no tempo chip.
 - **The actions** on the right act on the slot in the **Slot** box, under
   **Save** and **Load** tabs.
 
@@ -46,8 +54,15 @@ slot number is where that slot sits in the IO view.*
 
 Type in the filter box to narrow the list by name or slot number. Type a page,
 such as `P3`, to see just that page. The sort menu puts the list in **Page &
-row** order, which is the order you would read the IO view in, or **Date
-(newest first)**. The **↻** button fetches the list again.
+row** order, which is the order you would read the IO view in, **Date
+(newest first)**, or **Tempo (closest first)**. The **↻** button fetches the
+list again.
+
+**Tempo** puts the sessions saved closest to the current tempo first, and the
+ones with no tempo last. It sorts against the tempo at the moment you choose
+it, so the list holds still while the tempo moves. When the tempo has moved
+since, a **Re-sort at N BPM** button appears beside the menu: press it to sort
+against the tempo now. The choice is greyed out while there is no live tempo.
 
 Pressing an entry puts its slot number in the **Slot** box. You can also type
 any slot from 1 to 98 there directly, which is how you save into an empty slot

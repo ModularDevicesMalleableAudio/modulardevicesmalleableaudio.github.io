@@ -106,6 +106,31 @@ Three links to pages of their own:
   the ratchets, profiles and TR-8 sustain fills. See
   [Arp curves](/documentation/MSEQ/arp-curves) and [Ratchets](/documentation/MSEQ/ratchets).
 
+## Clock
+
+**Tempo** is the tempo the MSEQ is playing at, to a tenth of a BPM. It reads
+**–** until the MSEQ has a live tempo: after a start, that is the moment you
+press Play in Live (or start whatever sends the clock).
+
+**Tempo source** checks the tempo the MSEQ receives from `bpmdetector.amxd`
+against the clock, the same check its log makes (see
+[Ableton setup](/documentation/MSEQ/ableton#bpm-detector-bpmdetectoramxd)):
+
+| Tempo source reads | What it means |
+|---|---|
+| No tempo yet | Nothing has set a tempo since the MSEQ started. Press Play in Live |
+| Checking | A tempo has arrived and the MSEQ is comparing it with the clock, which takes a few beats of playing |
+| OK: the tempo from bpmdetector.amxd matches the clock | Everything is set up |
+| OK: free-running | The MSEQ is running on its own clock (standalone jam) |
+| No tempo CC | A take has run with no tempo from the device. Check that `bpmdetector.amxd` is loaded and its track routed to the PiSound |
+| The tempo from bpmdetector.amxd doesn't match the clock | Check that its track plays, and that nothing else sends CC 98 or CC 99 on channel 16 |
+| The whole BPM arrives but the fraction doesn't | Check that CC 98 isn't filtered out between Live and the Pi |
+| No tempo CC since the MSEQ started: using the test BPM | Check that the device is loaded and sending |
+| Unknown | The webapp has lost touch with the MSEQ |
+
+The warnings stand out in colour. None of them puts the MSEQ out of time: it
+follows the clock whatever the device sends.
+
 ## Connection
 
 **Server mode** shows how the webapp is running. On the Pi it reads **pi**.

@@ -76,8 +76,12 @@ From top to bottom, and left to right:
   sits over the grid column it matches. The selected tab is gold and carries
   the name of the view you are on. The other tabs fill with their sequencer's
   colour as the bars go by, the same bar count the hardware top row shows.
-  In the note-arp view, with note-name overlays on, the current chord is shown
-  above the round buttons (or **none**, when the sequencer is not following the
+  Above the round buttons, past tab 16, is the tempo the MSEQ is playing at,
+  such as **128 BPM**. It reads **– BPM**, dimmed, until the MSEQ has a live
+  tempo (after a start, until you press Play in Live) and while the webapp has
+  lost touch with the MSEQ. A phone has no sequencer tabs, so it shows no
+  tempo. In the note-arp view, with note-name overlays on, the current chord is
+  shown above the tempo (or **none**, when the sequencer is not following the
   chord progression).
 - **The grid** is your two Launchpads side by side: steps 1 to 8 on the left
   half, 9 to 16 on the right, row 1 at the bottom. In the trig view a trig that
@@ -95,6 +99,13 @@ From top to bottom, and left to right:
   between the two banks, sequencers 1 to 8 and 9 to 16, in the same way the
   LaunchControl's user templates do. The corner readout shows the last control
   you moved and its value.
+  The bottom knob of column 8 is your fine-swing knob, in both banks. The
+  caption under it names the sequencer it writes and that sequencer's swing
+  delay at the current tempo, such as **S3 · 29 ms** (or, with no live tempo,
+  as a share of a 16th, such as **S3 · 25%**). It reads **–** while the knob
+  writes no sequencer. Its dial shows that sequencer's fine swing, the way the
+  hardware knob's ring does. Which sequencer it writes follows the same rules
+  as the hardware knob (see [Swing](/documentation/MSEQ/clock#swing)).
 - **The theme button**, bottom left, cycles Dark, Light and Auto.
 
 ---
@@ -256,8 +267,10 @@ The LaunchControl appears in one of two forms.
 - **The drawer** is a panel that slides up over the grid and carries only the
   selected sequencer's column: its fader, its three knobs, its two buttons
   (**A** and **B**), and the four modifiers. Its heading says which sequencer
-  it is controlling. Tap or drag the handle at its top edge to put it away and
-  bring it back.
+  it is controlling. On sequencer 8 or 16 the bottom knob is your fine-swing
+  knob, and the label under it names the sequencer it writes and its swing
+  delay, as the console's caption does. Tap or drag the handle at its top edge
+  to put it away and bring it back.
 
 <img src="/assets/mseq/webapp-drawer.png" alt="The browser control surface on a phone held on its side: the grid fills the screen with the round buttons down its right edge, and a drawer covers the lower half with the heading Seq 1 selected, one fader, three knobs labelled DUTY, VELO and percent, two buttons labelled A and B, and a column of SHIFT, MUTE, SOLO and ARM buttons" style="display:block;margin-inline:auto">
 

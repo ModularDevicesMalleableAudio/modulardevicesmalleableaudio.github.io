@@ -74,7 +74,10 @@ full step:
 
 `T` is a triplet (two thirds of the plain length) and `.` is dotted (one and a
 half times the plain length). In the editor each point has a dropdown of these
-sixteen lengths, with the number of steps that length lasts underneath.
+sixteen lengths, with the number of steps that length lasts underneath and,
+while the MSEQ has a live tempo, how many milliseconds it lasts at that tempo
+on the selected sequencer's division. A length under 10 ms is marked with a
+warning sign, as on the Ratchet tab, since some synths skip notes that short.
 
 <img src="/assets/mseq/arp-curve-duty.png" alt="The editor on its Duty tab, with sequencers 1–7 and 9–12 available: the eight faders, numbered 1 to 8, carry dropdowns reading 1/64, 1/32, 1/16T, 1/32., 1/16, 1/8T, 1/16., 1/8, each with its length in steps beneath, plus a preset slot row and the toggle for whether the duty knob scales note length" style="display:block;margin-inline:auto">
 
@@ -104,6 +107,12 @@ curve:
 - **Off**: you get the exact lengths from the curve, and the knob is ignored
   for note length.
 
+While the switch is on, the milliseconds under each point include the knob.
+When the knob is off its centre detent, a line under the faders says where it
+is and what it does to every length, such as `Duty knob at 80: lengths ×1.23`.
+Turn the knob down far enough and short points fall under 10 ms and pick up
+the warning sign.
+
 ### TB-03 slides
 
 A TB-03 slides whenever a note lasts longer than one step. On the default curve
@@ -119,29 +128,27 @@ Sliding needs the TB-03 slide view on for sequencer 9.
 
 ## Ratchets
 
-The editor has two more tabs, **Ratchet** and **Ratchet profile**, for the
-[ratchets](/documentation/MSEQ/ratchets) and their velocity profiles. The **Set** control at
-the top picks which set you edit: **Synths**, shared by every synth sequencer,
+The editor has two more tabs, **Ratchet** and **Ratchet profile**, for
+control of the [ratchets](/documentation/MSEQ/ratchets) and their velocity profiles. The
+**For** control at the top picks which set you edit: **Synths**, shared by every synth sequencer,
 or **TR-8**. On the Ratchet tab it has a third choice, **TR-8 fills**, for the
 TR-8's sustain fills. Row 1 of each set is fixed (None, Flat), so the tabs list
 rows 2 to 8.
 
 Both tabs work the same way: pick a row in the list, then edit it in the panel
-beside it (under it, on a phone). **Reset** in the panel puts the row back to
+beside it. **Reset** in the panel puts the row back to
 its shipped value. It is greyed out while the row is as shipped, and a dot
 after a row's name in the list marks a row you have changed.
 
 ### The Ratchet tab
 
-<img src="/assets/mseq/arp-curve-ratchet.png" alt="The Ratchet tab with the Synths set chosen. Under the Curve tabs, a Set control reading Synths, TR-8 and TR-8 fills, and a Gaps at box of 128. On the left, rows 2 to 4, Double, Triplet and Burst, under the heading Stay in the step · swing, and rows 5 to 8, Triplet fill, Stutter, Triplet stutter and Roll, under Run on · straight; each has its colour, its rate and hit count, such as 1/32 × 2, and a timeline of its hits over four steps. Row 2, Double, is selected, and its panel on the right reads fills 1 step · follows swing above a larger timeline, gap 59 ms, hit 29 ms, at 128 BPM, then a Rate menu on 1/32, Hits 2 with an ∞ button, Gate 50%, and Library… and a greyed-out Reset. Below, the Sustain and legato strip with sequencers 1 to 7 and 9 to 12 all on, and a Preset slot card with slots 1 to 8, Recall and Store, which acts on row 2" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/arp-curve-ratchet.png" alt="The Ratchet tab with the Synths set chosen. Under the Curve tabs, a For control reading Synths, TR-8 and TR-8 fills, and a Gaps at box of 128. On the left, rows 2 to 8: Double, Triplet, Burst, Triplet fill, Stutter, Triplet stutter and Roll, each with its colour, its rate and hit count, such as 1/32 × 2, and a timeline of its hits over four steps. Row 2, Double, is selected, and its panel on the right reads fills 1 step · follows swing above a larger timeline, gap 59 ms, hit 29 ms, at 128 BPM, then a Rate menu on 1/32, Hits 2 with an ∞ button, Gate 50%, and Library… and a greyed-out Reset. Below, a Presets card with slots 1 to 8, Recall and Store, whose hint says each slot holds one ratchet and that Store saves row 2 and Recall copies onto it" style="display:block;margin-inline:auto">
 
-*The shipped Synths set. Rows 2 to 4 stay inside their step and follow swing;
-rows 5 to 8 run over 2 to 4 steps and play straight.*
+*The default ratchet set for synths. Rows 2 to 4 stay inside their step and
+follow swing; rows 5 to 8 run over 2 to 4 steps and play straight.*
 
-The list groups the rows by what their pad colour promises (see
-[Row colours](#row-colours)). Each row shows its colour, its rate and hit
-count, and a timeline of where its hits fall over four steps, the trig's own
-step shaded. A roll longer than four steps ends in **+N steps**, and an
+Each row in the list shows its colour, its rate and hit count, and a timeline
+of where its hits fall over four steps, the trig's own step shaded. A roll longer than four steps ends in **+N steps**, and an
 open-ended one in **→ trig**.
 
 The selected row's panel has:
@@ -149,16 +156,19 @@ The selected row's panel has:
 - a **rate**, from 1/64T to 1/8., straight, triplet (T), dotted (.) or
   quintuplet (Q: five in the time of four, so 1/16Q is five hits to every four
   steps);
-- a **hit count**, 2 to 16, at most 16 steps long, or **∞** (see
-  [Open-ended ratchets](#open-ended-ratchets));
-- a **gate**, 10% to 95% of the gap between hits, on the Synths set only. TR-8
-  voices are one-shots, so the TR-8 set hides it and its timelines draw each
-  hit as a thin line.
+- a **hit count**, 2 to 16, or **∞** (see
+  [Open-ended ratchets](#open-ended-ratchets)). A roll lasts at most 16
+  steps, so slower rates allow fewer hits: 8 at 1/8, 5 at 1/8.
+- a **gate**, 10% to 95% of the gap between hits, on the Synths set only.
 
 Above them the panel says how far the roll runs and whether it follows swing
 or plays straight, and gives the gap between hits and how long each hit
-sounds, at the tempo in **Gaps at** and the clock division of the sequencer you
-are looking at (the TR-8 always plays Full). A row that stays inside its step
+sounds, at the current tempo and the clock division of the sequencer you
+are looking at (the TR-8 always plays Full). The **Gaps at** line under **For**
+names that tempo, on every tab and view. While the MSEQ has no live tempo
+(nothing has set one since it started, or the webapp has lost touch with it)
+the figures are worked out at 120 BPM and the line reads
+`Gaps at 120 BPM (no live tempo)`. A row that stays inside its step
 follows swing: its hits stretch with the swung step. A row that runs on plays
 straight, so a 1/16 roll keeps even spacing against swung hats.
 
@@ -167,18 +177,13 @@ on the Synths set of hits under 10 ms, which some synths skip. A warning sign
 after a row in the list marks either. The panel also warns when a row no
 longer behaves as its colour promises (see [Row colours](#row-colours)).
 
-With the Synths set chosen, the **Sustain and legato** strip sets each synth
-sequencer: on, a ratchet on a sustain start or a LEGATO row plays its hits and
-then holds; off (Hold only), the long note ignores its ratchet. The ratchet
-stays stored, so switching back brings it back.
-
 Choose **TR-8 fills** and the tab shows one line per TR-8 voice: its fill's
 rate and profile, its **density** in hits per step, and the hits the fill
 plays over a 4-step sustain, drawn at each hit's level in the profile row's
 colour. A fill of 1/16, Flat plays one even hit per step. The profiles are the
 TR-8 set's, which you edit on **Ratchet profile** with TR-8 chosen. A voice
 whose fill differs from the shipped one shows a dot after its name and a
-**Reset**. Fills have no preset slots, so the preset card is hidden here.
+**Reset**. Fills have no presets, so the **Presets** card is hidden here.
 
 <img src="/assets/mseq/arp-curve-ratchet-tr8-fills.png" alt="The TR-8 fills view: a table with the columns Voice, Rate, Profile, Density and On a 4-step sustain, and one line per drum voice from BD1 to RC. BD1 reads 1/16, 5 · Swell, 1 per step, with four rising sand lines, one on each step; the toms LT, MT and HT read 1/16T, 1 · Flat, 3 per 2 steps, with six even grey lines; CH reads 1/32T, 3 · Fade, 3 per step, with twelve falling azure lines" style="display:block;margin-inline:auto">
 
@@ -202,8 +207,7 @@ always peaks just before the next trig.
   A % chance or MOD trig that will not play on this pass does not stop the
   roll.
 - **On a synth sustain start, the roll runs to the end of the sustain**, so
-  the sustain plays as a roll, the way a TR-8 sustain plays a fill. Hold only
-  still keeps the long note instead.
+  the sustain plays as a roll, the way a TR-8 sustain plays a fill.
 - **In a chord, each row rolls to its own next trig.**
 
 ### The Ratchet profile tab
@@ -214,7 +218,7 @@ The selected row's panel holds its mode, its **Length** for a Cycle profile,
 its eight points as faders with number boxes, and previews of the profile over
 2 to 16 hits.
 
-<img src="/assets/mseq/arp-curve-ratchet-profile.png" alt="The Ratchet profile tab with the Synths set chosen. On the left, rows 2 to 4, Ghost, Fade and Decay, under Falls; rows 5 to 7, Swell, Build and Pickup, under Rises; and row 8, Alternate, Cycle 8, under Cycles, each with its colour and its profile as bars. Row 2, Ghost, is selected, and its panel reads Stretch, with a Stretch/Cycle mode switch on Stretch, a Length strip from 2 to 8 greyed out on 8, eight faders with boxes reading 106 then 53 seven times, bar previews over 2, 3, 4, 6, 8 and 16 hits, each a tall first bar followed by short ones, and Library… and a greyed-out Reset. Below, the Preset slot card, acting on row 2" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/arp-curve-ratchet-profile.png" alt="The Ratchet profile tab with the Synths set chosen. On the left, rows 2 to 4, Ghost, Fade and Decay, under Falls; rows 5 to 7, Swell, Build and Pickup, under Rises; and row 8, Alternate, Cycle 8, under Cycles, each with its colour and its profile as bars. Row 2, Ghost, is selected, and its panel reads Stretch, with a Stretch/Cycle mode switch on Stretch, a Length strip from 2 to 8 greyed out on 8, eight faders with boxes reading 106 then 53 seven times, bar previews over 2, 3, 4, 6, 8 and 16 hits, each a tall first bar followed by short ones, and Library… and a greyed-out Reset. Below, the Presets card, whose hint says each slot holds one profile and that Store saves row 2 and Recall copies onto it" style="display:block;margin-inline:auto">
 
 *Ghost: the first hit at the step's own velocity, the rest at half. The
 previews show how that stretches over 2 to 16 hits.*
@@ -300,11 +304,15 @@ slot into the sequencer. They are only copies: editing the curve afterwards
 leaves the preset alone, and editing the preset never changes a sequencer that
 recalled it.
 
-The ratchet tabs have their own eight slots for ratchets and eight for
-profiles, each shared by the Synths and TR-8 sets. **Store** and **Recall** in
-the preset card act on the selected row, and the card names it ("acts on
-row 2"). On a landscape phone the slots, **Store** and **Recall** sit at the
-foot of the row's panel instead, so they stay on screen.
+The ratchet tabs have their own **Presets** card: eight slots on the Ratchet
+tab, each holding one ratchet, and eight on the Ratchet profile tab, each
+holding one profile. A slot holds a single row, not a whole set. **Store**
+saves the selected row into the slot, and **Recall** copies the slot onto the
+selected row, so you can keep a ratchet you like and put it on any row. The
+slots are shared by the Synths and TR-8 sets: store Roll from a synth row and
+you can recall it onto a TR-8 row. On a landscape phone the slots, **Store**
+and **Recall** sit at the foot of the row's panel instead, so they stay on
+screen.
 
 ---
 

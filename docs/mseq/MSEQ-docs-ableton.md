@@ -99,8 +99,10 @@ running.
 4. Leave the device's MIDI Channel menu on 16.
 
 The MSEQ checks the tempo it receives against the clock and follows the clock
-when they disagree. It says so in its log (`journalctl --user -u mseq` on the
-Pi), once per take:
+when they disagree. To see the result, open the webapp's **Settings** page and
+look at **Tempo source** under **Clock** (see
+[Settings and layout](/documentation/MSEQ/webapp-settings#clock)). The MSEQ also says so in its
+log (`journalctl --user -u mseq` on the Pi), once per take:
 
 | Log line | What it means | What to check |
 |---|---|---|

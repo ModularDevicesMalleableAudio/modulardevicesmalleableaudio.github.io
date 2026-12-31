@@ -20,7 +20,7 @@ to step duration. Speed (FULL / HALF / QUARTER) and division type
 
 ## Layout
 
-<img src="/assets/mseq/pad-map-14-clock-div.svg" alt="Pad map of the clock division view from a capture of the rig, every sequencer on full speed and sixteenths. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 12 on the RHS LP. Rows 8, 7 and 6 are full, half and quarter speed, and row 8 lights in each sequencer&#x27;s colour; rows 3, 2 and 1 are triplets, sixteenths and dotted, and row 2 lights in the sixteenths colour, which the webapp draws as its white step overlay. Rows 4 and 5 stay dark, and unselected options are slate. Column 8 on each LP is outlined as the legend, and RHS columns 5 to 7, sequencers 13 to 15, are outlined as fixed and dark" style="display:block;margin-inline:auto">
+<img src="/assets/mseq/pad-map-14-clock-div.svg" alt="Pad map of the clock division view from a capture of the rig, every sequencer on full speed and sixteenths. Each column is a sequencer, 1 to 7 on the LHS LP and 9 to 12 on the RHS LP. Rows 8, 7 and 6 are full, half and quarter speed, and row 8 lights in each sequencer&#x27;s colour; rows 3, 2 and 1 are triplets, sixteenths and dotted, and row 2 lights orange, the playhead colour, which the webapp shows as white. Rows 4 and 5 stay dark, and unselected options are slate. Column 8 on each LP is outlined as the legend, and RHS columns 5 to 7, sequencers 13 to 15, are outlined as fixed and dark" style="display:block;margin-inline:auto">
 
 A change you press is pending until the swap lands: the new option's pad blinks in that option's legend colour while the current one stays lit. The figure shows no pending change.
 
@@ -32,8 +32,8 @@ are dark and ignore presses because the TR-8 always runs at FULL / SIXTEENTHS). 
 are the speed stack, rows 3–1 the division stack, rows 4–5 always dark.
 The active speed lights in the sequencer's own colour; the active division
 lights in that division's colour (the one the legend column shows for it),
-the same for every sequencer. The sixteenths colour is the step-positioner
-index, so the webapp draws it as its white step overlay. A pending change (pressed
+the same for every sequencer. Sixteenths lights orange, the playhead colour, so the webapp
+shows it white, as it shows the playhead. A pending change (pressed
 but not yet applied) **blinks** until the swap lands. The swap lands on the
 first tick where the current and target divisions both start their patterns
 (step 1), counted from transport start, so the blink lasts from under a bar

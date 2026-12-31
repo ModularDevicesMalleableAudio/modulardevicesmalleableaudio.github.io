@@ -90,7 +90,7 @@ corresponding status; with no modifier a press toggles off ↔ on.
 
 | Gesture | Where | Action | Modifiers |
 |---|---|---|---|
-| Press row 1 (bottom row, H) | <span class="cell-label">Where</span> Row mutes, main TR-8 view | <span class="cell-label">Action</span> Boom-TSK toggle: plays a fixed 4-on-the-floor BD (steps 1/5/9/13) + off-beat CH (steps 3/7/11/15) pattern from row 1; immediately mutes every other row of sequencer 13 (main and alt) and force-unmutes the sequencer. No pattern or note array is written. Pressing again re-mutes row 1. | <span class="cell-label">Modifiers</span> none |
+| Press row 1 (bottom row) | <span class="cell-label">Where</span> Row mutes, main TR-8 view | <span class="cell-label">Action</span> Boom-TSK toggle: plays a fixed 4-on-the-floor BD (steps 1/5/9/13) + off-beat CH (steps 3/7/11/15) pattern from row 1; immediately mutes every other row of sequencer 13 (main and alt) and force-unmutes the sequencer. The toggle leaves the pattern untouched. Pressing again re-mutes row 1. | <span class="cell-label">Modifiers</span> none |
 
 ## See also
 

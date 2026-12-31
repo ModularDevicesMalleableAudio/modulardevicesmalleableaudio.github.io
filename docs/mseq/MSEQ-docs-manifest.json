@@ -1,8 +1,8 @@
 {
   "generator": "scripts/build_site_docs.py",
   "files": {
-    "MSEQ-docs-ableton.md": "b28424ad5da7f899b93f2d14e0754b55ce31461baaa7dadb0f0b05474eaccef2",
-    "MSEQ-docs-arp-curves.md": "ed5ca3e76f6f5e5c282ff25ed355e65dc667847d5c6927f682361b5e889629a2",
+    "MSEQ-docs-ableton.md": "5f0d2f8b3c0eee06c6320df1553e87e6132fc34ebe71d691db49b1953d2deedd",
+    "MSEQ-docs-arp-curves.md": "c496a33c37e525c4fc0e3ba8e862d4ac664ed15a8edb5b45d5a93ba6b5828eb2",
     "MSEQ-docs-autodrops.md": "dee3a2331d26bda6dbf26f75ea4be89a5551f6fcd124469376530d9dc34de587",
     "MSEQ-docs-boom-tsk.md": "573793b44ac3098ca013973e20ce8c3f2e1920701f62efec081ddbc78a1f7cf6",
     "MSEQ-docs-building-a-pattern.md": "2ff73455cdf0b4f9904a7b06d6c005726db960f99ce97a18747703f816072783",
@@ -25,7 +25,7 @@
     "MSEQ-docs-mutes.md": "c9f8dd310ef57093e7b3683f44964518f9743a5529908c77f1f9a0877534661b",
     "MSEQ-docs-note-arp.md": "d207476972676c603410c3cb19c0cbf150b914a3229ca2464ea62845d6211c22",
     "MSEQ-docs-octave-tree.md": "76bf13fef2225a5c7d3fd251b8e3fb40a25d694d21b76a34c8ee20c4d5f0a09f",
-    "MSEQ-docs-ratchets.md": "83fe0325021a3fa3160c01218117f07e3eb8c2dfe5fff37034266427cb3e2ab8",
+    "MSEQ-docs-ratchets.md": "af6ffc1d3b3cb86a6e946b19639b6ad143bcbcb63d66bd6281671641618d39a7",
     "MSEQ-docs-reset.md": "4511a0079a3173700be3d570de2eecf06c6d091cbd23e5b0f9046c66700becea",
     "MSEQ-docs-rotation.md": "963d4515f7d9a40545f52d8043e6f0a247d485898effd69a18df8c6fded92e7f",
     "MSEQ-docs-selection.md": "d354c10f9daf24c7d256e67417b57a405d6129f022cff2526b89937808ef117f",
@@ -37,9 +37,9 @@
     "MSEQ-docs-toggles.md": "78ca2908cc681366cd36330199930625e441690aa563c141b6d7d30418b4e306",
     "MSEQ-docs-trigs.md": "2b884c314dcf94849d77652332e2ff527141dfcb75e6f23aa7b15a2b1c4578f1",
     "MSEQ-docs-velo-duty-arps.md": "9b332b73beb784bcd8c1264c97aa03cb103ebd000f9b3b7621796fa9e4605158",
-    "MSEQ-docs-webapp-sessions.md": "45e2ca1ff64ddb7009a4c2e16d43eeba28d70f7dada4528771be5acf4ba29fef",
-    "MSEQ-docs-webapp-settings.md": "8d6bd768df27510e6557c969b3c56a7ad6b6b3631cf7afdf6a97412fca454504",
-    "MSEQ-docs-webapp.md": "d3f7e956291b0e22921f5b58abf1063fb68fe3b70b296a292a1149db525cd7e5",
+    "MSEQ-docs-webapp-sessions.md": "99b57ab572efe10a1a83e5352d1f495d973fd6c2f7a636416ecf6de8340dba35",
+    "MSEQ-docs-webapp-settings.md": "7b2fba895fa28d896ec1af6974f0ea58caaa266ed91f389a78d9fbff175d2503",
+    "MSEQ-docs-webapp.md": "e69faf3a38ea11c355651c94e16991f9a1925b9c49b46fac308123473497bbcd",
     "MSEQ-view-views-autodrop.md": "00b6b87a2c04a136ba3cffed9becd2aafb53ec2bd702e92a797c5ecb7dd4246f",
     "MSEQ-view-views-cc-arp.md": "4b1256bf7fd876d3d2f07b3bf7fef0c8e82d472f715bd0f487eaf3418b635650",
     "MSEQ-view-views-cc-slew.md": "ecb9f2d385e783038f5b9f01066112e24991f861ba6638416341fa2ccf598723",
@@ -47,7 +47,7 @@
     "MSEQ-view-views-chord-edit.md": "60b39f579c7d1b1a255753ff8befa085eb29b7d2a0447c7b7effe3990aa96971",
     "MSEQ-view-views-chord-options.md": "82620532f8b77e3229787f3b4fc59bc7790bd3a421ba7d55ed98d18def211b23",
     "MSEQ-view-views-chord-prog.md": "ec29ca2ad9aa46c7e2c5b15232c114fea0d62124fb11d7758f57964a3cf951ef",
-    "MSEQ-view-views-clock-div.md": "9f03364f2ec72170235d24396b26eaa489a4dfa444e5d2c4db10eebd2850b019",
+    "MSEQ-view-views-clock-div.md": "a5a412f709b644c84ef8d0db16bcb5ac9df54dc03d4549bc8242a9b7b33d207a",
     "MSEQ-view-views-cp-modulator.md": "5dad5ec9ebd26751a0d07cf8eda149c0a80628414d66119fc65196f098164837",
     "MSEQ-view-views-drum-cycler.md": "528289032ef922ae464ed8c0e5e432997ac77da9e9f4c7dae9b6c895602be69a",
     "MSEQ-view-views-duty-arp.md": "2a40b2756b5881fa791ca4995f5739bd1bc156a4ba152b071ec25334bdff1617",
@@ -66,7 +66,7 @@
     "MSEQ-view-views-tr8-ratchet-velo.md": "478eecd840ed94e6ffcfcbf255f68118f5f9ce6240c11a63d4173ffbb0059480",
     "MSEQ-view-views-tr8-ratchet.md": "7a472f6c8d76f29d57b7d7c64d1925d82b48695742b1b270ca14fb5bbc5cbd1c",
     "MSEQ-view-views-tr8-velo-arp.md": "d0daa3ae462243176d530e4cf0c9d602539a562c140de0e108df7941867aea3b",
-    "MSEQ-view-views-trig.md": "4b61065b88f765687bb64e1b3a824c72ef2945fcb030149558d507ef30d3922d",
+    "MSEQ-view-views-trig.md": "e8e984b94025c5a6865afd29eba4a688e7049fe609b9f8eb9e5ff747f423a8c9",
     "MSEQ-view-views-velo-arp.md": "a30449731059bf309b7f0fa386079ac314a448e07686532ca4defc9007e569ff"
   }
 }

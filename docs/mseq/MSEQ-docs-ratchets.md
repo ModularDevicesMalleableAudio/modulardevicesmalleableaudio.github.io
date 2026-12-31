@@ -192,9 +192,7 @@ Every colour and gesture in these views is listed in the view reference:
 ### Synth sustain starts and LEGATO rows
 
 A ratchet on a sustain start or a LEGATO row plays its hits, then the last one
-holds into the long note. To have long notes ignore their ratchet, set that
-sequencer to Hold only in the webapp (see
-[Arp curves](/documentation/MSEQ/arp-curves#the-ratchet-tab)).
+holds into the long note.
 
 ### TR-8 sustains play fills
 
